@@ -202,6 +202,21 @@ one. It contains:
 7. **PRISMA & export.** View the flow diagram and reconciliation checks, download the PRISMA-S appendix, and
    export the evidence packet as a zip.
 
+### Import identity and older reviews
+
+When RIS, CSV, BibTeX or EndNote XML records have no supplied identifier, generated record IDs
+are scoped by the SHA-256 hash of the source file and the row position. Importing the same bytes
+again reuses the records; distinct files with the same row numbers enter the usual report
+deduplication process. Supplied identifiers retain their existing source-specific behavior and
+must be stable within the selected platform. The import logs retain file hashes and row positions.
+
+Older versions used unscoped positional IDs and could incorrectly reuse a record from an earlier
+export. This patch does not change existing records, screening decisions or reports, and cannot
+reconstruct records that were never stored. If a review used multiple identifier-free exports
+from the same platform, retain the original exports, re-import them in a separate audit review
+with the patched version, and compare the record-to-report mappings before changing the original
+review. Do not treat matching aggregate counts alone as evidence of correct import identity.
+
 ## The query language (EDQL)
 
 EDQL is written once and compiled to every enabled source. Full reference:
@@ -533,11 +548,11 @@ tests/              offline pytest suite + live end-to-end and MCP smoke scripts
 .venv/bin/python tests/mcp_smoke.py                              # real stdio MCP client, live search
 ```
 
-The offline suite (42 tests) covers:
+The offline suite (50 tests) covers:
 
 - **Query language:** parser errors and warnings, the no-dropped-clause property, fidelity classes,
   proximity and vocabulary
-- **Dedup and studies:** dedup rules including undo, same-study linking, importers
+- **Dedup and studies:** dedup rules including undo, same-study linking, repeat-import identity and provenance
 - **Screening:** screening resolution, adjudication, passage verification
 - **Reporting:** PRISMA reconciliation, the evidence PDF, TOC and manifest
 - **Analysis:** shared-control splitting, the double-counting block, R metafor REML + Hartung–Knapp, forest

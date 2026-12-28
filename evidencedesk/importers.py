@@ -76,8 +76,10 @@ def _first(r, *tags):
 
 
 def _ris_to_rec(r: dict, platform: str, i: int) -> dict:
-    an = _first(r, "AN", "ID", "U1", "L2") or f"row{i + 1}"
+    accession = _first(r, "AN", "ID", "U1", "L2")
+    an = accession or f"row{i + 1}"
     rec = empty_record(f"import:{platform}", an)
+    rec["_positional_id"] = not bool(accession)
     rec["raw_format"] = "ris"
     rec["raw"] = {k: v for k, v in r.items() if k != "_last"}
     rec["title"] = _first(r, "TI", "T1", "CT", "BT")
@@ -110,7 +112,7 @@ def _ris_to_rec(r: dict, platform: str, i: int) -> dict:
         rec["report_kind"] = "registry"
     rec["language"] = _first(r, "LA")
     rec["url"] = _first(r, "UR", "L1")
-    rec["other_ids"] = {"accession": an, "database": _first(r, "DB", "DP")}
+    rec["other_ids"] = {"accession": accession, "database": _first(r, "DB", "DP")}
     return rec
 
 
@@ -184,8 +186,9 @@ def parse_bibtex(text: str, platform: str) -> list[dict]:
                 v = body[p:p + (q.start() if q else len(body))]
             fields.setdefault(k, re.sub(r"[{}]", "", " ".join(v.split())))
         etype = m.group(1).lower()
-        key = m.group(2).strip() or f"entry{i + 1}"
-        rec = empty_record(f"import:{platform}", key)
+        key = m.group(2).strip()
+        rec = empty_record(f"import:{platform}", key or f"entry{i + 1}")
+        rec["_positional_id"] = not bool(key)
         rec["raw_format"], rec["raw"] = "bibtex", {"type": etype, **fields}
         rec["title"] = fields.get("title")
         rec["abstract"] = fields.get("abstract")
@@ -233,8 +236,10 @@ def parse_csv(text: str, platform: str) -> list[dict]:
                 if low.get(c):
                     return low[c]
             return None
-        sid = g("id") or g("doi") or g("pmid") or f"row{i + 1}"
+        identifier = g("id") or g("doi") or g("pmid")
+        sid = identifier or f"row{i + 1}"
         rec = empty_record(f"import:{platform}", sid)
+        rec["_positional_id"] = not bool(identifier)
         rec["raw_format"], rec["raw"] = "csv", row
         rec["title"], rec["abstract"] = g("title"), g("abstract")
         au = g("authors") or ""
@@ -261,8 +266,9 @@ def parse_endnote_xml(text: str, platform: str) -> list[dict]:
         x = el.find(path)
         return " ".join("".join(x.itertext()).split()) if x is not None else None
     for i, r in enumerate(root.iter("record")):
-        sid = t(r, "rec-number") or t(r, "accession-num") or f"rec{i + 1}"
-        rec = empty_record(f"import:{platform}", sid)
+        identifier = t(r, "rec-number") or t(r, "accession-num")
+        rec = empty_record(f"import:{platform}", identifier or f"rec{i + 1}")
+        rec["_positional_id"] = not bool(identifier)
         rec["raw_format"], rec["raw"] = "endnote_xml", etree.tostring(r, encoding="unicode")
         rec["title"] = t(r, "titles/title")
         rec["abstract"] = t(r, "abstract")
@@ -327,6 +333,11 @@ def import_file(db: DB, review_id: int, name: str, data: bytes, *, platform: str
     d = Deduper(db, review_id)
     new = 0
     for i, rec in enumerate(recs):
+        # Row numbers are provenance within a file, not database accessions.
+        # Scope only generated IDs to these bytes; exact re-imports reuse the
+        # record, while different exports reach the report deduper.
+        if rec.pop("_positional_id", False):
+            rec["source_record_id"] = f"file-sha256:{sha}:row{i + 1}"
         rid, is_new = store_record(db, review_id, rec, run_id=run_id, source_run_id=sr["id"] if sr else None,
                                    import_id=imp, rank=i + 1)
         if is_new:
