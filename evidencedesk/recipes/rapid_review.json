@@ -1,0 +1,136 @@
+{
+ "id": "rapid_review",
+ "version": 1,
+ "name": "Rapid review",
+ "for": "A decision is due soon and a full review is not possible.",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "laboratory",
+  "studio"
+ ],
+ "pools": [
+  "accuracy",
+  "proportion",
+  "estimate",
+  "arms"
+ ],
+ "tools": [
+  "QUADAS-2",
+  "RoB 2",
+  "ROBINS-I"
+ ],
+ "checklist": "PRISMA 2020",
+ "steps": [
+  {
+   "id": "question",
+   "title": "Set the question",
+   "how": "As in a full review, and note() every shortcut: fewer databases, one reviewer, years, language. The shortcuts go in the limitations.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "search",
+   "title": "Search the databases",
+   "how": "plan_search shows what each source will really run. Test the query against the known papers with op('benchmark_recall'). Then search(..., wait=120). Look at op('saturation') before deciding that the search is finished.",
+   "needs": [
+    "question"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "fulltext",
+   "title": "Get the full texts",
+   "how": "fulltext starts the job. Papers that cannot be fetched are for a person to add: list them in a note.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "ft_screen",
+   "title": "Read the full texts",
+   "how": "batch(review_id, 'ft'). An exclusion needs a reason and the passage that shows it.",
+   "needs": [
+    "fulltext"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Take out the main outcome only",
+   "how": "take: the facts and the one or two outcomes the decision needs, with a short appraisal.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "check",
+   "title": "Look for what does not fit",
+   "how": "check. Fix what is wrong in what was entered. flag what a person must judge: abstract against tables, changed outcomes, overlapping patients, maker involvement.",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "claims",
+   "title": "Write the claims",
+   "how": "claim: one careful sentence each, with every piece of evidence for AND against it, and what must not be said.",
+   "needs": [
+    "check"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "grade",
+   "title": "Judge how certain each claim is",
+   "how": "claim(..., grade=...). Answer every doubt the tool raises, or say why it does not apply.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Write the brief",
+   "how": "write(kind='clinical_brief') on two pages, with the shortcuts stated.",
+   "needs": [
+    "grade"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "write"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "two-page brief with its shortcuts stated"
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "id": "diagnostic_accuracy",
+ "version": 1,
+ "name": "Diagnostic test accuracy review",
+ "for": "How well does a test find a condition, compared with a reference standard?",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "laboratory",
+  "studio"
+ ],
+ "pools": [
+  "accuracy",
+  "time",
+  "proportion"
+ ],
+ "tools": [
+  "QUADAS-2"
+ ],
+ "checklist": "PRISMA-DTA additions",
+ "steps": [
+  {
+   "id": "question",
+   "title": "Set the question",
+   "how": "setup_review or protocol: question, criteria with required and optional elements, exclusion reasons, how many reviewers. Write down with note() why each limit was chosen.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "known",
+   "title": "Collect papers that must be found",
+   "how": "Name 3 to 10 papers any good search has to find, and import them with op('import_records'). They test the search in the next step.",
+   "needs": [
+    "question"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "search",
+   "title": "Search the databases",
+   "how": "plan_search shows what each source will really run. Test the query against the known papers with op('benchmark_recall'). Then search(..., wait=120). Look at op('saturation') before deciding that the search is finished.",
+   "needs": [
+    "known"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "registries",
+   "title": "Look for registered and unpublished work",
+   "how": "Search ClinicalTrials.gov for the same question. Finished registrations without a paper are evidence of what is missing: flag them.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "fulltext",
+   "title": "Get the full texts",
+   "how": "fulltext starts the job. Papers that cannot be fetched are for a person to add: list them in a note.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "ft_screen",
+   "title": "Read the full texts",
+   "how": "batch(review_id, 'ft'). An exclusion needs a reason and the passage that shows it.",
+   "needs": [
+    "fulltext"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "chase",
+   "title": "Follow the citations",
+   "how": "op('citation_chase') from the included papers, forwards and backwards; then op('fetch_citations') and op('landmarks') for papers that many cite and the search missed.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Take the numbers out",
+   "how": "take: facts, then the two-by-two table of every comparison with its reference standard and what was counted (patients, samples, tests). Work a table out from percentages only when they fit whole numbers, and say how. Appraise with QUADAS-2, including concern about fit to the question.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "check",
+   "title": "Look for what does not fit",
+   "how": "check. Fix what is wrong in what was entered. flag what a person must judge: abstract against tables, changed outcomes, overlapping patients, maker involvement.",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "pool",
+   "title": "Pool sensitivity and specificity",
+   "how": "pool(kind='accuracy') separately for each target and reference standard. Do not add tables from the same patients twice. Then whatif.",
+   "needs": [
+    "check"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "use",
+   "title": "Turn accuracy into right and wrong answers",
+   "how": "op('predict_use') at two or three realistic prevalences, so that a clinician can see what the numbers mean for 1000 people.",
+   "needs": [
+    "pool"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "claims",
+   "title": "Write the claims",
+   "how": "claim: one careful sentence each, with every piece of evidence for AND against it, and what must not be said.",
+   "needs": [
+    "pool"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "grade",
+   "title": "Judge how certain each claim is",
+   "how": "claim(..., grade=...). Answer every doubt the tool raises, or say why it does not apply.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "gaps",
+   "title": "Name what is not known",
+   "how": "op('add_gap') for each question the evidence leaves open; op('gap_map') shows empty places.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Write the review",
+   "how": "write(kind='manuscript'), then op('reporting_checklist') with PRISMA 2020 and PRISMA-DTA additions, then submit.",
+   "needs": [
+    "grade",
+    "gaps"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "write"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "pooled accuracy with a summary ROC figure",
+  "graded claims",
+  "manuscript with checklist"
+ ]
+}

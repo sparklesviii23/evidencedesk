@@ -12,6 +12,7 @@ suggestions, not duplicates.
 """
 from __future__ import annotations
 
+import functools
 import json
 import re
 import unicodedata
@@ -26,6 +27,7 @@ AUTO_TITLE = 97
 REVIEW_TITLE = 85
 
 
+@functools.lru_cache(maxsize=1 << 16)  # every new record is compared with all titles of its year
 def norm_title(t: str | None) -> str:
     if not t:
         return ""

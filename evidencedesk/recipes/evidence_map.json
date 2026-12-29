@@ -1,0 +1,100 @@
+{
+ "id": "evidence_map",
+ "version": 1,
+ "name": "Evidence gap map",
+ "for": "Where is evidence thick, thin or missing across a field?",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "studio"
+ ],
+ "pools": [],
+ "tools": [],
+ "checklist": null,
+ "steps": [
+  {
+   "id": "question",
+   "title": "Set the question",
+   "how": "The rows are the areas of use, the columns are the kinds of evidence (analytical performance, clinical accuracy, usefulness, patient outcomes, speed, cost). Set both in the question.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "search",
+   "title": "Search the databases",
+   "how": "plan_search shows what each source will really run. Test the query against the known papers with op('benchmark_recall'). Then search(..., wait=120). Look at op('saturation') before deciding that the search is finished.",
+   "needs": [
+    "question"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Describe the studies",
+   "how": "take with facts, from abstracts where that is enough. Say in the summary that only the abstract was read.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "claims",
+   "title": "Write the claims",
+   "how": "One claim for each filled place on the map, linked to its studies.",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "gaps",
+   "title": "Name what is not known",
+   "how": "op('add_gap') for each question the evidence leaves open; op('gap_map') shows empty places.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Show the map",
+   "how": "write(kind='poster') or 'white_paper', with ![[gaps]].",
+   "needs": [
+    "gaps"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "write"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "evidence map figure",
+  "list of open questions"
+ ]
+}

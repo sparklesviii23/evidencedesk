@@ -134,13 +134,13 @@ def parse_medline(text: str, platform: str) -> list[dict]:
         rec = empty_record(f"import:{platform}", pmid)
         rec["raw_format"], rec["raw"] = "medline", fields
         rec["pmid"] = pmid
-        rec["title"] = (fields.get("TI") or [None])[0]
+        rec["title"] = (fields.get("TI") or fields.get("BTI") or fields.get("TT") or [None])[0]  # books and guidelines carry BTI
         rec["abstract"] = (fields.get("AB") or [None])[0]
-        rec["authors"] = fields.get("AU", [])
+        rec["authors"] = fields.get("AU") or fields.get("CN", [])
         dp = (fields.get("DP") or [""])[0]
         rec["year"] = int(dp[:4]) if dp[:4].isdigit() else None
         rec["pub_date"] = dp
-        rec["journal"] = (fields.get("JT") or fields.get("TA") or [None])[0]
+        rec["journal"] = (fields.get("JT") or fields.get("TA") or fields.get("PB") or [None])[0]
         rec["volume"], rec["issue"], rec["pages"] = [(fields.get(k) or [None])[0] for k in ("VI", "IP", "PG")]
         for aid in fields.get("AID", []) + fields.get("LID", []):
             if "[doi]" in aid:

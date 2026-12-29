@@ -1,0 +1,4682 @@
+{
+ "studies": [
+  {
+   "pmid": "31235920",
+   "doi": "10.1038/s41587-019-0156-5",
+   "licence": null,
+   "short": "Charalampous 2019",
+   "field": "infection",
+   "design": "Analytical validation",
+   "setting": "Method development with hospital respiratory samples",
+   "country": "United Kingdom",
+   "years": null,
+   "people": "People with suspected bacterial lung infection whose respiratory samples were sent for testing; 40 samples for the pilot method, then 41 for the improved method",
+   "n": 41,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing after removing human DNA with saponin; about 6 hours from sample to result",
+   "reference": "Routine culture",
+   "target": "Bacterial pathogens in the lower airways",
+   "twoByTwo": [
+    {
+     "label": "Improved method against culture, before any re-testing",
+     "unit": "samples",
+     "tp": 28,
+     "fp": 7,
+     "fn": 1,
+     "tn": 5,
+     "where": "Abstract",
+     "quote": "was 96.6% sensitive and 41.7% specific for pathogen detection compared with culture",
+     "worked": "The abstract gives 41 samples, sensitivity 96.6% and specificity 41.7% but no counts. With 41 samples or fewer, 96.6% can only be 28 of 29. With at most 12 samples left, 41.7% can only be 5 of 12. 29 + 12 = 41, which matches the total. So TP 28, FN 1, TN 5, FP 12 - 5 = 7."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity against culture",
+     "value": 96.6,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "was 96.6% sensitive and 41.7% specific for pathogen detection compared with culture"
+    },
+    {
+     "what": "Specificity against culture",
+     "value": 41.7,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "was 96.6% sensitive and 41.7% specific for pathogen detection compared with culture"
+    },
+    {
+     "what": "Time from sample to result",
+     "value": 6,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Our optimized method (6 h from sample to result)"
+    },
+    {
+     "what": "Sensitivity and specificity after extra PCR and gene checks",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "specificity and sensitivity increased to 100%"
+    }
+   ],
+   "summary": "Nanopore sequencing found almost everything that culture grew, but it also reported bacteria in 7 of the 12 samples that culture called negative.",
+   "limits": [
+    "Only the abstract was read; the full text is not open access",
+    "The 2x2 counts are worked out from percentages and the total, not copied from a table",
+    "After extra PCR and gene checks the authors report 100% for both figures; those checks are not the main comparison used here",
+    "Small sample from a method development study",
+    "The abstract does not say how samples were chosen"
+   ],
+   "money": "Paid for by UK public funders (BBSRC, Medical Research Council, Department of Health) according to the PubMed record. One author's listed address is Oxford Nanopore Technologies. The abstract record has no interests statement.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "The abstract does not say how the 41 samples were picked"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "The abstract does not say whether the reporting threshold was fixed in advance or whether readers knew the culture result"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture alone misses bacteria, especially after antibiotics, so some false positives may be real"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "The derived counts add up to all 41 samples, but timing and exclusions are not in the abstract"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Respiratory samples from people with suspected bacterial lung infection"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "An early in-house method; newer flow cells and software may behave differently"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Growth in culture is not the same as infection"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "34737971",
+   "doi": "10.3389/fcimb.2021.684965",
+   "licence": "CC BY 4.0",
+   "short": "Mu 2021",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "One teaching hospital in Beijing, intensive care and general wards",
+   "country": "China",
+   "years": "2018-2019",
+   "people": "292 adults and older teenagers in hospital with suspected lung infection of six kinds; about half in intensive care and 86% already on antibiotics",
+   "n": 292,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing on site after removing human DNA, on lavage fluid (171) or good-quality sputum (121)",
+   "reference": "Routine microbiology: culture or urinary antigen tests. A second comparison adds PCR or Sanger sequencing of samples that disagreed",
+   "target": "Bacterial pathogens in the lower airways",
+   "twoByTwo": [
+    {
+     "label": "Any pathogen reported, against culture or urinary antigen, before re-testing",
+     "unit": "samples",
+     "tp": 121,
+     "fp": 63,
+     "fn": 10,
+     "tn": 98,
+     "where": "Table 2 and Results",
+     "quote": "rapid metagenomics achieved a concordance ratio of 60.9% (98/161)",
+     "worked": "Culture-positive samples: 75 lavage + 56 sputum = 131; sequencing positive in 69 + 52 = 121, negative in 6 + 4 = 10. Culture-negative samples: 96 + 65 = 161; sequencing negative in 59 + 39 = 98, positive in 37 + 26 = 63. 121/131 = 92.4% and 98/161 = 60.9%, both as stated in the text."
+    },
+    {
+     "label": "After PCR or Sanger re-testing of disagreements",
+     "unit": "samples",
+     "tp": 169,
+     "fp": 14,
+     "fn": 6,
+     "tn": 103,
+     "where": "Table 3",
+     "quote": "rapid metagenomic achived a sensitivity of 96.6%, specificity of 88.0%",
+     "worked": null
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Culture-positive samples also positive by sequencing",
+     "value": 92.4,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "rapid metagenomics achieved a concordance ratio of 92.4% (121/131)"
+    },
+    {
+     "what": "Culture-negative samples also negative by sequencing",
+     "value": 60.9,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "rapid metagenomics achieved a concordance ratio of 60.9% (98/161)"
+    },
+    {
+     "what": "Sensitivity after re-testing",
+     "value": 96.6,
+     "unit": "%",
+     "low": 92.3,
+     "high": 98.6,
+     "where": "Table 3",
+     "quote": "rapid metagenomic achived a sensitivity of 96.6%, specificity of 88.0%"
+    },
+    {
+     "what": "Specificity after re-testing",
+     "value": 88.0,
+     "unit": "%",
+     "low": 80.4,
+     "high": 93.1,
+     "where": "Table 3",
+     "quote": "rapid metagenomic achived a sensitivity of 96.6%, specificity of 88.0%"
+    },
+    {
+     "what": "Mean time to result, sequencing",
+     "value": 6.4,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "was 6.4 ± 1.4 hours, compared to 94.8 ± 34.9 hours for routine culture"
+    },
+    {
+     "what": "Mean time to result, culture",
+     "value": 94.8,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "was 6.4 ± 1.4 hours, compared to 94.8 ± 34.9 hours for routine culture"
+    }
+   ],
+   "summary": "In 292 hospital patients, sequencing was positive in most culture-positive samples and also in 63 of 161 culture-negative samples, of which 50 were backed up by PCR.",
+   "limits": [
+    "The better figures (96.6% and 88.0%) come after re-testing only the samples that disagreed, which tends to flatter the new test",
+    "Of the 121 samples positive by both tests, 10 did not match the organism that culture reported",
+    "Most patients had antibiotics first, which makes culture less reliable",
+    "Finding an organism does not prove that it caused the illness; the authors say so",
+    "Device, flow cell and software details are in a supplement that was not read",
+    "One centre"
+   ],
+   "money": "Paid for by Chinese public funds, a UK-China fund and UK public research funds. Six authors were employed by the testing company Simcere Diagnostics. No Oxford Nanopore link is stated in the paper.",
+   "appraisal": {
+    "selection": {
+     "risk": "low",
+     "why": "Consecutive hospital patients with suspected lung infection, one centre"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Fixed reporting rules were used, but several thresholds were tried and blinding is not described"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture is an imperfect standard and 86% had already had antibiotics; the second comparison re-tests only disagreements"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "All 292 samples appear in the main table"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Hospital patients with suspected lung infection, on wards and in intensive care"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Run on site with an actual turnaround time"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Growth in culture is not the same as infection"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "34784976",
+   "doi": "10.1186/s13073-021-00991-y",
+   "licence": "CC BY 4.0",
+   "short": "Charalampous 2021",
+   "field": "infection",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "Seven intensive care units of one London hospital trust in the first COVID-19 wave",
+   "country": "United Kingdom",
+   "years": "2020",
+   "people": "34 ventilated patients with COVID-19 and a suspected second infection; 43 leftover respiratory samples",
+   "n": 43,
+   "nUnit": "samples",
+   "device": "GridION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy 3.2.10",
+   "test": "Nanopore metagenomic sequencing after removing human DNA, reported from 2 hours of data; about 8 hours in all",
+   "reference": "Routine culture",
+   "target": "Bacterial and Aspergillus pathogens in the lower airways",
+   "twoByTwo": [
+    {
+     "label": "Against culture, before any re-testing",
+     "unit": "samples",
+     "tp": 24,
+     "fp": 3,
+     "fn": 2,
+     "tn": 14,
+     "where": "Results",
+     "quote": "CMg identified 24/26 culture-reported pathogens",
+     "worked": "26 of 43 samples were culture positive and 24 had every cultured pathogen found, so TP 24, FN 2. Extra pathogens were reported in 3 of the 17 culture-negative samples, so FP 3, TN 14. 24/26 = 92% and 14/17 = 82%, as stated. The text describes 24/26 as pathogens but also says accuracy was counted per sample."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity against culture",
+     "value": 92,
+     "unit": "%",
+     "low": 75,
+     "high": 99,
+     "where": "Abstract",
+     "quote": "was 92% sensitive (95% CI, 75–99%) and 82% specific (95% CI, 57–96%)"
+    },
+    {
+     "what": "Specificity against culture, culture-negative samples only",
+     "value": 82,
+     "unit": "%",
+     "low": 57,
+     "high": 96,
+     "where": "Abstract",
+     "quote": "was 92% sensitive (95% CI, 75–99%) and 82% specific (95% CI, 57–96%)"
+    }
+   ],
+   "summary": "In a small group of ventilated COVID-19 patients, sequencing matched culture in 24 of 26 positive samples and reported something extra in 3 of 17 negative ones.",
+   "limits": [
+    "Leftover samples from 34 of 175 ventilated patients; the paper does not say how they were chosen, or whether the study was planned ahead",
+    "Some patients gave more than one sample, so results are not independent",
+    "Counting extra organisms in culture-positive samples as errors lowers specificity to 79%",
+    "Same research group as Charalampous 2019 and 2024",
+    "Only one hospital trust, during an unusual period"
+   ],
+   "money": "Paid for by UK public research funds and a hospital charity. One author had received speaking fees, consultancy fees, in-kind contributions or research funding from Oxford Nanopore, among other companies.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Leftover samples from 34 of 175 patients in a proof-of-concept study"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Thresholds were set beforehand on an earlier data set; the paper does not clearly say whether readers knew the culture results"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture alone, in patients often on antibiotics"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "The same samples had both tests and all 43 are counted"
+    },
+    "applySelection": {
+     "concern": "high",
+     "why": "Only ventilated patients with COVID-19"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method with a realistic turnaround"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Growth in culture is not the same as infection"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "36259361",
+   "doi": "10.1093/bib/bbac453",
+   "licence": null,
+   "short": "Cheng 2022",
+   "field": "infection",
+   "design": "Analytical validation",
+   "setting": "Method development with clinical lavage samples",
+   "country": "China",
+   "years": null,
+   "people": "21 lavage fluid samples from patients; the abstract gives no patient details",
+   "n": 21,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing that rejects human DNA while it runs (adaptive sampling); about 4.5 hours from sample to result",
+   "reference": "Laboratory culture",
+   "target": "Bacterial pathogens in lavage fluid",
+   "twoByTwo": [
+    {
+     "label": "Against culture",
+     "unit": "samples",
+     "tp": 16,
+     "fp": 0,
+     "fn": 0,
+     "tn": 5,
+     "where": "Abstract",
+     "quote": "laboratory culturing was 100% (16/16) and negative percent agreement was 100% (5/5)",
+     "worked": null
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Positive agreement with culture",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "laboratory culturing was 100% (16/16) and negative percent agreement was 100% (5/5)"
+    },
+    {
+     "what": "Negative agreement with culture",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "laboratory culturing was 100% (16/16) and negative percent agreement was 100% (5/5)"
+    },
+    {
+     "what": "Time from sample to result",
+     "value": 4.5,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "(4.5 h from sample to result)"
+    }
+   ],
+   "summary": "In 21 lavage samples, sequencing agreed with culture every time, but the study is too small to show how often it would be wrong.",
+   "limits": [
+    "Only the abstract was read; the full text is not open access",
+    "With 5 culture-negative samples, a perfect score still leaves wide uncertainty",
+    "The abstract does not say how samples were chosen",
+    "The authors say a larger validation is needed"
+   ],
+   "money": "Paid for by Chinese public research funds according to the PubMed record. The record has no interests statement.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "The abstract does not say how the 21 samples were picked"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Threshold and blinding are not described in the abstract"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture alone"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "All 21 are counted, but exclusions are not described"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "No patient details in the abstract"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "A new laboratory method, not a routine test"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Growth in culture is not the same as infection"
+    }
+   },
+   "maker": "unclear"
+  },
+  {
+   "pmid": "36237436",
+   "doi": "10.3389/fcimb.2022.1021320",
+   "licence": "CC BY",
+   "short": "Zhang 2022",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "One hospital in Nanjing",
+   "country": "China",
+   "years": "2021-2022",
+   "people": "66 adults with suspected pneumonia caught outside hospital who had a bronchoscopy; 53 had infection confirmed or ruled out and are in the accuracy tables",
+   "n": 53,
+   "nUnit": "patients",
+   "device": "GridION",
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing of lavage fluid taken within 48 hours of admission",
+   "reference": "Final diagnosis of the cause by a senior doctor using other tests as well",
+   "target": "Bacterial cause of pneumonia, including tuberculosis",
+   "twoByTwo": [
+    {
+     "label": "Bacteria, against the doctor's final diagnosis",
+     "unit": "patients",
+     "tp": 15,
+     "fp": 10,
+     "fn": 11,
+     "tn": 17,
+     "where": "Figure 5B",
+     "quote": "but lower than that of Illumina in bacteria and chlamydia psittaci (0.60 versus 0.73",
+     "worked": "Counts were read by eye from the small tables printed in Figure 5B, which is a picture, so a text search will not find them. 15/26 = 57.7% and 17/27 = 63%, as printed under the table. The mean of the two is 0.60, which matches the area under the curve given in the text."
+    },
+    {
+     "label": "Fungi, against the doctor's final diagnosis",
+     "unit": "patients",
+     "tp": 9,
+     "fp": 12,
+     "fn": 1,
+     "tn": 31,
+     "where": "Figure 5B",
+     "quote": "was higher than that of Illumina in fungus (0.81 versus 0.73)",
+     "worked": "Read by eye from Figure 5B. 9/10 = 90% and 31/43 = 72.1%, as printed under the table. The mean of the two is 0.81, which matches the text."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Area under the curve for bacteria, nanopore sequencing",
+     "value": 0.6,
+     "unit": "area (1 is perfect, 0.5 is chance)",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "but lower than that of Illumina in bacteria and chlamydia psittaci (0.60 versus 0.73"
+    }
+   ],
+   "summary": "Against the doctor's final diagnosis, nanopore sequencing found 15 of 26 bacterial infections and wrongly pointed to bacteria in 10 of 27 other patients.",
+   "limits": [
+    "The accuracy counts come from a picture in the paper, not from text",
+    "13 of 66 patients had no settled diagnosis and are not in the tables",
+    "It is not clear whether the doctor saw the sequencing results before the final diagnosis",
+    "Bacterial infection here includes 7 cases of tuberculosis or related bacteria",
+    "One centre"
+   ],
+   "money": "Paid for by the National Natural Science Foundation of China. Four authors were employed by the testing company Simcere Diagnostics. No Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "Planned ahead, but only patients with enough lavage fluid and complete follow-up were included"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Blinding is not described"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "A senior doctor decided the cause using other tests; it is not stated whether sequencing was among them"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "13 of 66 patients were left out because their diagnosis was not settled"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Adults with suspected pneumonia, tested soon after admission"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Aims at infection rather than growth in culture"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "36814827",
+   "doi": "10.2147/IDR.S397755",
+   "licence": "CC BY-NC 3.0",
+   "short": "Chen 2023",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Intensive care unit of one military hospital in Beijing",
+   "country": "China",
+   "years": "2021-2022",
+   "people": "63 adults on a ventilator for more than 48 hours with suspected ventilator pneumonia",
+   "n": 63,
+   "nUnit": "samples",
+   "device": "MinION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy",
+   "test": "Nanopore metagenomic sequencing of fluid from the windpipe; median 4.4 hours to result",
+   "reference": "Culture. A second comparison combines culture and other tests, PCR and doctors' judgement",
+   "target": "Bacterial and fungal causes of ventilator pneumonia",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Sensitivity against culture, with part marks for partial matches",
+     "value": 91.3,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "showed a sensitivity of 91.3% and a PPV of 88.0%"
+    },
+    {
+     "what": "Specificity against culture",
+     "value": 78.3,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "resulting in a specificity of 78.3% and a NPV of 83.7%"
+    },
+    {
+     "what": "Culture-positive samples with at least one cultured organism found by sequencing",
+     "value": 97.5,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "were also found positive for 97.5% of times (39/40) mNGS"
+    },
+    {
+     "what": "Sensitivity against the combined standard",
+     "value": 97.4,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "were 97.4% and 100%, respectively, based on the composite standard"
+    },
+    {
+     "what": "Median time to result, sequencing",
+     "value": 4.43,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "median turnaround time of mNGS was 4.43 h, while routine culture was 72.00 h"
+    },
+    {
+     "what": "Median time to result, culture",
+     "value": 72,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "median turnaround time of mNGS was 4.43 h, while routine culture was 72.00 h"
+    }
+   ],
+   "summary": "In 63 ventilated patients, sequencing found at least one cultured organism in 39 of 40 culture-positive samples and reported pathogens in 5 of 23 culture-negative ones.",
+   "limits": [
+    "No 2x2 table is given here because the paper scores each sample in fractions (36.5 out of 40), so whole numbers do not reproduce its sensitivity",
+    "The cut-off for calling a pathogen was chosen on the same samples used to measure accuracy, which flatters the result",
+    "The better figures come after re-testing only the samples that disagreed",
+    "74 patients were sampled and 63 were kept",
+    "The paper does not call itself prospective; it is listed that way because samples were taken within 12 hours of suspected pneumonia",
+    "One centre"
+   ],
+   "money": "Paid for by the National Natural Science Foundation of China. The authors report no conflicts of interest; no Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "11 of 74 patients were left out, including those with other infections or missing records"
+    },
+    "index": {
+     "risk": "high",
+     "why": "The positivity cut-off was picked from the same 63 samples"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture alone for the main comparison; the second one uses the sequencing disagreements to decide what to re-test"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "All 63 had both tests"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Ventilated patients with suspected pneumonia"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method with a measured turnaround"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Growth in culture is not the same as infection"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "37260782",
+   "doi": "10.2147/IDR.S410593",
+   "licence": "CC BY-NC 3.0",
+   "short": "Zhao 2023",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Intensive care unit of one hospital in Guangzhou",
+   "country": "China",
+   "years": "2022",
+   "people": "10 adults with severe pneumonia caught in hospital",
+   "n": 10,
+   "nUnit": "patients",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing of lavage fluid after removing human DNA",
+   "reference": "Final combined diagnosis agreed by two doctors after they had the sequencing results",
+   "target": "Bacterial, fungal or parasitic cause of severe pneumonia",
+   "twoByTwo": [
+    {
+     "label": "Against the final combined diagnosis",
+     "unit": "patients",
+     "tp": 7,
+     "fp": 1,
+     "fn": 0,
+     "tn": 2,
+     "where": "Table 3",
+     "quote": "ONT sequencing also had good agreement with the final diagnosis (Kappa value=0.737",
+     "worked": null
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Agreement with the final diagnosis (kappa)",
+     "value": 0.737,
+     "unit": "kappa",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "ONT sequencing also had good agreement with the final diagnosis (Kappa value=0.737"
+    },
+    {
+     "what": "Mean time to result, sequencing",
+     "value": 9.6,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "(9.6±0.7 h versus 24.7±2.7 h versus 132±58 h"
+    },
+    {
+     "what": "Mean time to result, culture",
+     "value": 132,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "(9.6±0.7 h versus 24.7±2.7 h versus 132±58 h"
+    }
+   ],
+   "summary": "In 10 patients, sequencing missed none of the 7 judged to have an identified infection and gave one false alarm among the other 3.",
+   "limits": [
+    "Only 10 patients, so any percentage is very uncertain",
+    "The paper does not state sensitivity or specificity; the table was checked against its kappa value instead",
+    "Two doctors agreed the final diagnosis after receiving the sequencing results, which makes the test look better than it is",
+    "The paper names MinION flow cells but not the instrument or the flow cell version",
+    "One centre, less than one month"
+   ],
+   "money": "Paid for by Chinese public research funds. The authors declare no conflicts of interest; no Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "Prospective, but with 10 patients and no statement that they were consecutive"
+    },
+    "index": {
+     "risk": "high",
+     "why": "The rules for a positive result took culture and symptoms into account"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Doctors agreed the diagnosis after receiving the sequencing results"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "All 10 are counted"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Severe hospital pneumonia in intensive care"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method with a measured turnaround"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Aims at infection rather than growth in culture"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "37938162",
+   "doi": "10.1164/rccm.202305-0901OC",
+   "licence": "CC BY 4.0",
+   "short": "Charalampous 2024",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "A 41-bed intensive care unit in London, offered as a weekday service",
+   "country": "United Kingdom",
+   "years": "2021-2022",
+   "people": "87 ventilated patients chosen by the duty doctor (128 samples); 99 samples counted for accuracy",
+   "n": 99,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing after removing human DNA, reported after 30 minutes and 2 hours of sequencing",
+   "reference": "Routine culture",
+   "target": "Clinically relevant pathogens in the lower airways",
+   "twoByTwo": [
+    {
+     "label": "Against culture, before any re-testing",
+     "unit": "samples",
+     "tp": 39,
+     "fp": 11,
+     "fn": 3,
+     "tn": 46,
+     "where": "Results",
+     "quote": "In 39 of 42 culture-positive samples, RMg was in agreement with culture findings",
+     "worked": "Culture positive 42: 39 agreed, 3 missed. Culture negative for pathogens 57: 46 had nothing relevant by sequencing, 11 did. 39/42 = 93% and 46/57 = 81%, as stated."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity against culture",
+     "value": 93,
+     "unit": "%",
+     "low": 81,
+     "high": 99,
+     "where": "Results",
+     "quote": "93% (95% confidence interval [CI], 81–99%) sensitive and 81% (95% CI, 68–90%) specific"
+    },
+    {
+     "what": "Specificity against culture",
+     "value": 81,
+     "unit": "%",
+     "low": 68,
+     "high": 90,
+     "where": "Results",
+     "quote": "93% (95% confidence interval [CI], 81–99%) sensitive and 81% (95% CI, 68–90%) specific"
+    },
+    {
+     "what": "Specificity after re-testing",
+     "value": 94,
+     "unit": "%",
+     "low": 83,
+     "high": 99,
+     "where": "Results",
+     "quote": "increased the specificity of RMg to 94% (95% CI, 83–99%)"
+    },
+    {
+     "what": "Median time from sample receipt to report",
+     "value": 6.7,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "with a median turnaround time of 6.7 hours (interquartile range = 6.1–7.5 h)"
+    },
+    {
+     "what": "Results that led to a change in antibiotics",
+     "value": 48,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Forty-eight percent of RMg results informed antimicrobial prescribing changes"
+    }
+   ],
+   "summary": "Run as a daily service in intensive care, sequencing agreed with culture in 39 of 42 positive samples and was followed by an antibiotic change after about half of the results.",
+   "limits": [
+    "Doctors chose who was tested, so the patients are not a random sample",
+    "Of 128 samples, 15 failed quality checks, 3 were from other wards and 11 were repeats, so accuracy rests on 99",
+    "After re-testing the 11 disagreements, specificity rose to 94%; that is not the main figure used here",
+    "No comparison group, so the effect of the test on patients cannot be measured",
+    "Counting all extra findings as errors gives a specificity of 74%"
+   ],
+   "money": "Paid for by UK public research funds and a hospital charity. One author's listed address is Oxford Nanopore Technologies. The individual disclosure forms are kept separately and were not read.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Duty doctors picked patients for whom a fast result might help; 30% of eligible samples were tested"
+    },
+    "index": {
+     "risk": "low",
+     "why": "Reporting rules were fixed beforehand and reports went out before culture was final"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture alone for the main comparison"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "29 of 128 samples were not counted, 15 of them because the test failed"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Ventilated patients with suspected lung infection"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Used as a real daily service"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Growth in culture is not the same as infection"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "39205800",
+   "doi": "10.2147/IDR.S475861",
+   "licence": "CC BY-NC 3.0",
+   "short": "Zhang 2024",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "One hospital in Hangzhou",
+   "country": "China",
+   "years": "2023",
+   "people": "29 people over 65 with pneumonia caught outside hospital who had a bronchoscopy",
+   "n": 29,
+   "nUnit": "patients",
+   "device": "GridION",
+   "flowcell": null,
+   "basecaller": "Guppy",
+   "test": "Nanopore metagenomic sequencing of lavage fluid",
+   "reference": "Final diagnosis by two senior doctors, who saw all test results including the sequencing",
+   "target": "Cause of pneumonia (bacteria, fungi or viruses)",
+   "twoByTwo": [
+    {
+     "label": "Against the doctors' final diagnosis",
+     "unit": "patients",
+     "tp": 14,
+     "fp": 3,
+     "fn": 3,
+     "tn": 9,
+     "where": "Table 2",
+     "quote": "Their diagnostic specificities were 91.7%, 50%, and 75%, respectively",
+     "worked": null
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Specificity",
+     "value": 75,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Their diagnostic specificities were 91.7%, 50%, and 75%, respectively"
+    },
+    {
+     "what": "Share of patients with a pathogen found by nanopore sequencing",
+     "value": 48.3,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "sequencing, and Nanopore sequencing were 24.1%, 51.7%, and 48.3%, respectively"
+    }
+   ],
+   "summary": "In 29 older adults, sequencing agreed with the final diagnosis in 14 of 17 with a cause identified and was negative in 9 of 12 without one.",
+   "limits": [
+    "The final diagnosis used the nanopore result itself, which makes the test look better than it is",
+    "Only 29 patients",
+    "The paper prints 82.3% for sensitivity; 14 of 17 rounds to 82.4%",
+    "Another part of the paper reports 18 rather than 17 patients with a true pathogen, so its counts are not fully consistent",
+    "Six enrolled patients were left out of the final group",
+    "DNA only, so RNA viruses would be missed"
+   ],
+   "money": "Paid for by city and provincial science funds. The authors report no conflicts of interest; no Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "Needed bronchoscopy and enough fluid, and 6 of 35 were left out"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Rules for calling a pathogen are given; blinding is not described"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "The doctors used the sequencing results to reach the final diagnosis"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "Six of 35 enrolled patients are not in the table"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Older adults with pneumonia"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Aims at infection rather than growth in culture"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "38638824",
+   "doi": "10.3389/fcimb.2024.1230650",
+   "licence": "CC BY 4.0",
+   "short": "Ma 2024",
+   "field": "infection",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "Respiratory department of one hospital in Shanghai",
+   "country": "China",
+   "years": "2021-2022",
+   "people": "38 patients with suspected lung infection whose routine tests were all negative",
+   "n": 38,
+   "nUnit": "patients",
+   "device": "GridION",
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing after removing human DNA; 36 lavage and 2 sputum samples",
+   "reference": "Final clinical diagnosis by two experienced doctors",
+   "target": "Lung infection of any kind, including tuberculosis",
+   "twoByTwo": [
+    {
+     "label": "Any pathogen found, against a final diagnosis of infection",
+     "unit": "patients",
+     "tp": 29,
+     "fp": 5,
+     "fn": 2,
+     "tn": 2,
+     "where": "Results and Discussion",
+     "quote": "cannot recognize (Illumina: 80.6%, Nanopore: 93.5%)",
+     "worked": "31 patients had infection and 7 did not. 93.5% of 31 is 29 (29/31 = 93.5%), so FN 2. 28.6% of 7 is 2 (2/7 = 28.6%), so FP 5. No other whole numbers fit."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity for infection",
+     "value": 93.5,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "cannot recognize (Illumina: 80.6%, Nanopore: 93.5%)"
+    },
+    {
+     "what": "Specificity for infection",
+     "value": 28.6,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "28.6%, respectively. Among the patients treated with antibiotics"
+    },
+    {
+     "what": "Sensitivity for naming the right pathogen",
+     "value": 77.8,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "77.8% and 42.9% vs"
+    }
+   ],
+   "summary": "Among patients with negative routine tests, sequencing was positive in 29 of 31 with infection but also in 5 of 7 without it.",
+   "limits": [
+    "Only patients with negative routine tests were included, so the result does not carry over to everyone with suspected infection",
+    "Only 7 patients had no infection, so specificity is very uncertain",
+    "11 of the infections were tuberculosis or related bacteria",
+    "Finding any organism counts as a hit; naming the right one was less common (77.8%)",
+    "It is not clear whether the doctors saw the sequencing results before the final diagnosis"
+   ],
+   "money": "Paid for by a city talent programme (Wuxi). Two authors were employed by the testing company Simcere Diagnostics. No Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Looked back at records and kept only patients whose routine tests were all negative"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Rules for calling a pathogen are given; blinding is not described"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "The final diagnosis combined various methods and treatment response, and may have used the sequencing"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "Seven patients with incomplete records were left out"
+    },
+    "applySelection": {
+     "concern": "high",
+     "why": "Everyone had negative routine tests"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Aims at infection rather than growth in culture"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "40349588",
+   "doi": "10.1016/j.ebiom.2025.105752",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Zhang 2025",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Seven hospitals in Zhejiang province",
+   "country": "China",
+   "years": "2023-2025",
+   "people": "313 patients with suspected pneumonia who had a bronchoscopy",
+   "n": 313,
+   "nUnit": "patients",
+   "device": "GridION",
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing of lavage fluid with an improved protocol, without removing human DNA",
+   "reference": "Final diagnosis agreed by five specialists, who saw all test results including the sequencing",
+   "target": "Pneumonia caused by bacteria, fungi, viruses or other germs",
+   "twoByTwo": [
+    {
+     "label": "Improved protocol, against the panel's final diagnosis",
+     "unit": "patients",
+     "tp": 232,
+     "fp": 11,
+     "fn": 42,
+     "tn": 28,
+     "where": "Table 3",
+     "quote": "mTGS showed significantly lower specificity compared with CMTs (71.80% vs. 92.30%",
+     "worked": null
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity",
+     "value": 84.7,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "with a 45.30% increase in sensitivity (84.70% vs. 39.40%"
+    },
+    {
+     "what": "Specificity",
+     "value": 71.8,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "mTGS showed significantly lower specificity compared with CMTs (71.80% vs. 92.30%"
+    },
+    {
+     "what": "Sensitivity of routine tests in the same patients",
+     "value": 39.4,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "with a 45.30% increase in sensitivity (84.70% vs. 39.40%"
+    }
+   ],
+   "summary": "In 313 patients from seven hospitals, sequencing was positive in 232 of 274 with lung infection and in 11 of 39 without it.",
+   "limits": [
+    "The specialists used the sequencing results to reach the final diagnosis, which makes the test look better than it is",
+    "In 33 of the 274 infected patients no pathogen could be named",
+    "18 of the 39 patients counted as not infected had no settled diagnosis",
+    "The authors did not compare time to result or cost between methods",
+    "Covers viruses and other germs as well as bacteria and fungi"
+   ],
+   "money": "Paid for by provincial and national Chinese public funds. Four authors are employees of the testing company Digena, which processed the samples. No Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "low",
+     "why": "Patients were enrolled continuously at seven hospitals"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "The protocol was fixed on other samples first; blinding is not described"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "The panel used the sequencing results to reach the final diagnosis"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "17 of 330 were left out, with reasons given"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Patients with suspected pneumonia at several hospitals"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined protocol; samples were sent on dry ice to a company laboratory"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Aims at infection rather than growth in culture"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "41660499",
+   "doi": "10.1016/j.chpulm.2025.100173",
+   "licence": "CC BY 4.0",
+   "short": "Hensley 2025",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "One university hospital in Pittsburgh",
+   "country": "United States",
+   "years": "2022",
+   "people": "30 adults in hospital with blood cancer and new lung problems who had a bronchoscopy; all had already been given strong antibiotics",
+   "n": 30,
+   "nUnit": "patients",
+   "device": "MinION",
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing of lavage fluid after removing human DNA; a match had to be among the three most common organisms",
+   "reference": "Routine tests: culture or PCR",
+   "target": "Bacterial, fungal or viral cause of a lung problem",
+   "twoByTwo": [
+    {
+     "label": "Same pathogen as routine tests, or no pathogen when routine tests were negative",
+     "unit": "patients",
+     "tp": 1,
+     "fp": 1,
+     "fn": 14,
+     "tn": 7,
+     "where": "Table 1",
+     "quote": "Nanopore demonstrated 6.7% positive and 87.5% negative concordance with CMT",
+     "worked": "Table 1 gives positive agreement 1 of 15 and negative agreement 7 of 8. So TP 1, FN 14, TN 7, FP 1. 1/15 = 6.7% and 7/8 = 87.5%, as stated."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Positive agreement with routine tests",
+     "value": 6.7,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Nanopore demonstrated 6.7% positive and 87.5% negative concordance with CMT"
+    },
+    {
+     "what": "Negative agreement with routine tests",
+     "value": 87.5,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Nanopore demonstrated 6.7% positive and 87.5% negative concordance with CMT"
+    },
+    {
+     "what": "Patients with an extra plausible pathogen reported",
+     "value": 42.3,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "identified additional plausible respiratory pathogens in 42.3% of patients"
+    }
+   ],
+   "summary": "In patients with blood cancer, nanopore sequencing matched routine tests in only 1 of 15 positive cases.",
+   "limits": [
+    "Very different from the other studies: few patients, blood cancer, heavy antibiotic use and many fungal or mixed infections",
+    "Four of 30 samples were almost all human DNA and were dropped, and three more are not in the table",
+    "A match needed the same species, which is stricter than counting any finding",
+    "Includes fungal and viral infections; for bacteria alone the match was 1 of 3",
+    "One centre"
+   ],
+   "money": "Paid for by US public research grants, a lung charity and a hospital foundation. Some authors report money from other diagnostic and drug companies. No Oxford Nanopore link is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "Prospective, but the paper does not say whether patients were consecutive"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "A top-three rule was used; blinding is not described"
+    },
+    "reference": {
+     "risk": "high",
+     "why": "Culture and PCR after strong antibiotics are likely to miss infections"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "Only 23 of 30 patients are in the comparison"
+    },
+    "applySelection": {
+     "concern": "high",
+     "why": "Only people with blood cancer, all on antibiotics"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "A defined method with human DNA removal"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Mixes bacterial, fungal and viral tests"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "38527162",
+   "doi": null,
+   "licence": null,
+   "short": "WHO 2024",
+   "field": "infection",
+   "design": "Guideline",
+   "setting": "Global guidance for tuberculosis programmes",
+   "country": "International",
+   "years": "2024",
+   "people": "Guidance for people with, or at risk of, drug-resistant tuberculosis",
+   "n": null,
+   "nUnit": null,
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Targeted sequencing of tuberculosis resistance genes (several makes)",
+   "reference": null,
+   "target": "Drug-resistant tuberculosis",
+   "twoByTwo": [],
+   "numbers": [],
+   "summary": "WHO's 2024 tuberculosis testing guideline added recommendations on targeted sequencing to find drug resistance.",
+   "limits": [
+    "Only the short PubMed summary was read, so the exact wording and strength of each recommendation are not given here",
+    "The summary covers a class of tests and does not name nanopore sequencing",
+    "No figures are given in the summary"
+   ],
+   "money": "Published by the World Health Organization. The PubMed record does not state funding or interests.",
+   "appraisal": null,
+   "maker": "unclear"
+  },
+  {
+   "pmid": "39486428",
+   "doi": "10.1016/S1473-3099(24)00586-3",
+   "licence": null,
+   "short": "Colman 2025",
+   "field": "infection",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Reference laboratories in three countries",
+   "country": "Georgia, India and South Africa",
+   "years": "2021-2022",
+   "people": "720 adults with confirmed lung tuberculosis who were at risk of rifampicin resistance",
+   "n": 720,
+   "nUnit": "patients",
+   "device": "MinION",
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Oxford Nanopore's targeted tuberculosis drug resistance test, run straight from treated sputum; a second make of test was run alongside",
+   "reference": "Growth-based drug testing combined with whole-genome sequencing",
+   "target": "Resistance to tuberculosis drugs",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Samples giving a full or partial nanopore result",
+     "value": 95,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "684 (95%) of 720 clinical sediment samples producing complete or partial drug resistance profiles"
+    },
+    {
+     "what": "Sensitivity for rifampicin resistance, nanopore test",
+     "value": 95.7,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "ONT, sensitivity ranged from 0% for clofazimine to 95·7% for rifampicin"
+    },
+    {
+     "what": "Sensitivity for clofazimine resistance, nanopore test",
+     "value": 0,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "ONT, sensitivity ranged from 0% for clofazimine to 95·7% for rifampicin"
+    },
+    {
+     "what": "Samples with very few bacteria that gave a nanopore result",
+     "value": 66,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "and lowest (21 [66%] of 32) in the “very low” category"
+    }
+   ],
+   "summary": "The nanopore test found resistance to the main tuberculosis drugs well, but did poorly for clofazimine and often failed when few bacteria were present.",
+   "limits": [
+    "No 2x2 table is given here because the counts by drug are in a figure and an appendix that were not read",
+    "People already had confirmed tuberculosis and a raised risk of resistance, so this does not show how well the test finds tuberculosis itself",
+    "The study was not large enough to judge the newer drugs",
+    "Accuracy is counted only where sequencing worked",
+    "Done in reference laboratories, not local clinics",
+    "The licence allows text mining but is not an open licence"
+   ],
+   "money": "Paid for by Unitaid. Illumina donated sequencing machines and Promega donated an extraction system. Some authors were paid through FIND, and some hold US public grants to develop a similar test. No Oxford Nanopore payment is mentioned in the parts read.",
+   "appraisal": {
+    "selection": {
+     "risk": "low",
+     "why": "Consecutive adults with a positive tuberculosis test at three sites"
+    },
+    "index": {
+     "risk": "low",
+     "why": "Test operators did not have the reference results"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Growth-based testing plus whole-genome sequencing"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "832 were invited and 720 were analysed; samples that failed sequencing are left out of accuracy"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "People already known to have tuberculosis and at higher risk of resistance"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Run in reference laboratories with trained staff"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Matches how resistance is judged in practice"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "39810935",
+   "doi": "10.1016/j.eclinm.2024.103003",
+   "licence": "CC BY 4.0",
+   "short": "Shrestha 2025",
+   "field": "infection",
+   "design": "Cost study",
+   "setting": "Computer model of tuberculosis testing in three countries",
+   "country": "India, South Africa and Georgia",
+   "years": null,
+   "people": "Modelled groups of people with rifampicin-resistant tuberculosis; no real patients were followed",
+   "n": null,
+   "nUnit": null,
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Targeted sequencing for tuberculosis drug resistance (several makes taken together)",
+   "reference": "Each country's current drug testing, or growth-based testing for everyone",
+   "target": "Cost for each year of healthy life gained (2021 US dollars)",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "South Africa: cost per healthy life year gained, against current testing",
+     "value": 15619,
+     "unit": "US$",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "tNGS proved cost-effective in South Africa (ICER: $15,619/DALY averted, WTP: $21,165)"
+    },
+    {
+     "what": "Georgia: cost per healthy life year gained, against current testing",
+     "value": 18375,
+     "unit": "US$",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "but not in Georgia (ICER: $18,375/DALY averted, WTP: $15,069)"
+    }
+   ],
+   "summary": "In this model, sequencing was worth its cost in some countries when it replaced patchy testing, but not when growth-based testing was already available to everyone.",
+   "limits": [
+    "A model, not a trial; it depends on assumed costs and treatment results",
+    "The paper does not name nanopore; the accuracy figures pool several makes of test",
+    "Uncertainty ranges are very wide, from saving money to costing over US$100,000 per healthy life year",
+    "Counts health service costs only",
+    "Says nothing about sequencing for ordinary pneumonia"
+   ],
+   "money": "Paid for by the World Health Organization's tuberculosis programme. Test costs were partly worked out with manufacturers. One author reports US government funding for WHO staff.",
+   "appraisal": null,
+   "maker": "unclear"
+  },
+  {
+   "pmid": "39617907",
+   "doi": "10.1186/s13073-024-01416-2",
+   "licence": "CC BY 4.0",
+   "short": "Liu 2024",
+   "field": "infection",
+   "design": "Analytical validation",
+   "setting": "One hospital in central Taiwan",
+   "country": "Taiwan",
+   "years": null,
+   "people": "458 blood cultures that had already turned positive, from patients with bloodstream infection",
+   "n": 458,
+   "nUnit": "samples",
+   "device": "GridION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy 6.3.9, high accuracy",
+   "test": "Nanopore sequencing straight from positive blood culture bottles, rejecting human DNA while running; 15-hour runs",
+   "reference": "Routine identification by mass spectrometry and automated antibiotic testing",
+   "target": "Species and antibiotic resistance in bloodstream infection",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Antibiotic results agreeing with routine testing (paper says it exceeds this)",
+     "value": 90,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "AMR predictions showed a categorical agreement rate exceeding 90% (3799/4195)"
+    },
+    {
+     "what": "Samples with more than one species, confirmed by a second method",
+     "value": 23,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "which was detected in 23 samples and further confirmed by full-length 16S rRNA amplicon"
+    }
+   ],
+   "summary": "From blood cultures that were already positive, sequencing named the species early and predicted antibiotic results that agreed with routine testing about nine times in ten.",
+   "limits": [
+    "Starts from bottles that have already grown bacteria, so it does not remove the wait for growth",
+    "No negative blood cultures in the main set, so specificity cannot be worked out",
+    "Reliable species results came from the first hour of sequencing, but resistance results used 15-hour runs",
+    "One hospital and one routine comparison machine",
+    "No effect on patients was measured"
+   ],
+   "money": "Paid for by Taiwan's National Health Research Institutes and Taichung Veterans General Hospital. The authors declare no competing interests.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "26840485",
+   "doi": "10.1038/nature16996",
+   "licence": null,
+   "short": "Quick 2016",
+   "field": "infection",
+   "design": "Case series",
+   "setting": "Field laboratories during the West African Ebola outbreak",
+   "country": "Guinea",
+   "years": "2015",
+   "people": "142 leftover diagnostic samples from people with Ebola",
+   "n": 142,
+   "nUnit": "samples",
+   "device": "MinION",
+   "flowcell": null,
+   "basecaller": "Metrichor, 2D basecalling",
+   "test": "Targeted sequencing of the Ebola virus genome with portable equipment carried as airline luggage",
+   "reference": null,
+   "target": "Ebola virus family tree, to follow spread",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Samples sequenced",
+     "value": 142,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "we present sequence data and analysis of 142 Ebola virus (EBOV) samples"
+    },
+    {
+     "what": "Samples sequenced within three days of being taken",
+     "value": 28,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Figure 2 legend",
+     "quote": "Twenty-eight samples were sequenced within three days"
+    },
+    {
+     "what": "Samples left out for quality reasons",
+     "value": 17,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "We excluded 17 samples due to quality control issues"
+    }
+   ],
+   "summary": "A small team sequenced 142 Ebola samples in Guinea with portable devices and shared results during the outbreak.",
+   "limits": [
+    "The abstract says results took under 24 hours; the text says that was the fastest case and two working days was usual",
+    "Shows that field sequencing can be done, not that it shortened the outbreak",
+    "Early chemistry and software, now replaced",
+    "No comparison group",
+    "The licence allows reading and text mining but is not an open licence"
+   ],
+   "money": "Paid for by European Union and other public funds. Oxford Nanopore gave reagents and technical support. One author is an employee of Oxford Nanopore, and three others had travel paid by the company, two of them also speaker fees.",
+   "appraisal": null,
+   "maker": "yes"
+  },
+  {
+   "pmid": "40925069",
+   "doi": "10.1016/j.diagmicrobio.2025.117092",
+   "licence": null,
+   "short": "Ji 2026",
+   "field": "infection",
+   "design": "Cohort",
+   "setting": "One hospital in Suzhou",
+   "country": "China",
+   "years": null,
+   "people": "Hospital patients with infections, some tested with nanopore sequencing and some with culture only; the abstract gives no patient numbers",
+   "n": null,
+   "nUnit": "patients",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore metagenomic sequencing on several sample types",
+   "reference": "Culture",
+   "target": "Death within 28 days, and bacterial infection",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Hazard ratio for death within 28 days, sequencing group against culture group",
+     "value": 0.29,
+     "unit": "ratio",
+     "low": 0.09,
+     "high": 0.91,
+     "where": "Abstract",
+     "quote": "(HR = 0.29, 95 %CI:0.09-0.91, p = 0.033)"
+    }
+   ],
+   "summary": "Patients who had nanopore sequencing died less often within 28 days than those who had culture only, but the study looked back at records and cannot show that the test was the reason.",
+   "limits": [
+    "Patients were not assigned to groups at random; people who get a costly test may differ in ways that records do not show",
+    "The upper end of the uncertainty range (0.91) is close to no effect",
+    "Only the abstract was read; it gives no patient numbers or years",
+    "One hospital, mixed infections and sample types"
+   ],
+   "money": "The authors declare no competing interests. The abstract record does not state who paid.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "41499025",
+   "doi": "10.1007/s10096-025-05387-z",
+   "licence": null,
+   "short": "Cunanan 2026",
+   "field": "infection",
+   "design": "Systematic review",
+   "setting": "Review of published studies",
+   "country": "International",
+   "years": null,
+   "people": "Thirteen studies of people with suspected bacterial pneumonia, eight of them pooled",
+   "n": null,
+   "nUnit": null,
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Nanopore sequencing on MinION or GridION",
+   "reference": "Standard diagnostic procedures",
+   "target": "Bacterial pneumonia",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Pooled sensitivity",
+     "value": 86.08,
+     "unit": "%",
+     "low": 75.96,
+     "high": 92.37,
+     "where": "Abstract",
+     "quote": "MinION and GridION platforms is 86.08% (95% CI 75.96–92.37)"
+    },
+    {
+     "what": "Pooled specificity",
+     "value": 84.97,
+     "unit": "%",
+     "low": 75.94,
+     "high": 91.02,
+     "where": "Abstract",
+     "quote": "while specificity is 84.97% (95% CI 75.94–91.02)"
+    }
+   ],
+   "summary": "Pooling eight studies, this review puts both sensitivity and specificity of nanopore sequencing for bacterial pneumonia at about 85%.",
+   "limits": [
+    "Only the abstract was read, so it is not known which eight studies were pooled or whether tables from before or after re-testing were used",
+    "Its specificity is higher than several of the first comparisons with culture listed here, which may reflect that choice",
+    "It probably includes some of the same studies listed here, so it is not separate evidence"
+   ],
+   "money": "The authors declare no competing interests. The abstract record does not state who paid.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "37821699",
+   "doi": "10.1038/s41586-023-06615-2",
+   "licence": "CC BY 4.0",
+   "short": "Vermeulen 2023",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Two hospitals: a children's cancer centre and a university hospital",
+   "country": "Netherlands",
+   "years": null,
+   "people": "People having brain tumour surgery: 20 children's samples and 5 adult samples tested live; a further 50 stored samples were sequenced afterwards",
+   "n": 25,
+   "nUnit": "samples",
+   "device": "MinION/GridION/PromethION",
+   "flowcell": "R9 and R10.4.1",
+   "basecaller": "Guppy or Megalodon",
+   "test": "Shallow sequencing of fresh tumour tissue, with a neural network (Sturgeon) reading the methylation pattern; an answer is given only at a score of 0.95 or more",
+   "reference": "Final integrated tissue and molecular diagnosis (WHO 2021)",
+   "target": "Type of central nervous system tumour",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Correct and confident during surgery (18 of 25)",
+     "value": 72,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Of these, 18 (72%) diagnoses were correct"
+    },
+    {
+     "what": "No confident answer during surgery (of 25)",
+     "value": 7,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "7 did not reach the required confidence threshold"
+    },
+    {
+     "what": "Stored samples with a correct answer within 40 minutes of sequencing (of 50)",
+     "value": 45,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "45 out of 50 retrospectively sequenced samples"
+    },
+    {
+     "what": "Upper limit of time from sample to answer",
+     "value": 90,
+     "unit": "minutes",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "achieving a diagnostic turnaround time of less than 90 min"
+    }
+   ],
+   "summary": "During 25 operations the test named the right tumour type in 18 and gave no confident answer in the other 7.",
+   "limits": [
+    "Only 25 live cases, mostly children, from two hospitals",
+    "The paper does not say how the 25 operations were chosen",
+    "Failures were put down to low tumour content, unusual tumours or a type missing from the reference set",
+    "Effects on patients were not measured"
+   ],
+   "money": "Part funded by the Oncode Institute and the children's cancer charity KiKa. Three authors are inventors on a patent for the method; one of them directs Cyclomics, which lent the GridION. No payment or supplies from Oxford Nanopore are stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "25 operations at two hospitals, with no account of how they were picked or who was left out"
+    },
+    "index": {
+     "risk": "low",
+     "why": "Run live before the final diagnosis, with a fixed score of 0.95 needed for an answer"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "A full integrated diagnosis was used, but the paper does not say whether those making it knew the sequencing result"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "All 25 live cases are listed, including the seven without an answer"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "People having brain tumour surgery, though mostly children"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Used as intended, in real time"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Current WHO tumour types"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "34729487",
+   "doi": "10.1093/noajnl/vdab149",
+   "licence": "CC BY-NC 4.0",
+   "short": "Djirackor 2021",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "University hospital neurosurgery and biobanks",
+   "country": "Norway",
+   "years": "2005-2020",
+   "people": "50 children and 55 adults with brain tumours, in six groups; some groups were made up of difficult cases or unclear frozen sections, and 20 were tested around the time of surgery",
+   "n": 105,
+   "nUnit": "patients",
+   "device": "MinION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy 4.0.11, fast mode",
+   "test": "Shallow whole-genome sequencing with a random forest classifier trained afresh for each sample, plus copy-number changes",
+   "reference": "Full neuropathology work-up (WHO 2016)",
+   "target": "Type of brain tumour",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Agreement with full neuropathology (93 of 105)",
+     "value": 89,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "a full neuropathological evaluation in 93 of 105 (89%) cases"
+    },
+    {
+     "what": "Clear misclassification (3 of 105)",
+     "value": 2.8,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "Clear misclassification by NDMA was observed for 3/105 samples (2.8%)"
+    },
+    {
+     "what": "Median time to a result in the operating room (range 91 to 161)",
+     "value": 97,
+     "unit": "minutes",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "returned to the operating room at a median of 97 min"
+    },
+    {
+     "what": "Operations still under way when the result was ready (of 20)",
+     "value": 15,
+     "unit": "operations",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "Fifteen of the 20 surgeries were still ongoing when the results were ready"
+    },
+    {
+     "what": "Patients whose surgical plan could have been changed (of 20)",
+     "value": 12,
+     "unit": "patients",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "modification of the surgical strategy in 12 out of 20 patients"
+    }
+   ],
+   "summary": "Sequencing agreed with the full laboratory diagnosis in 93 of 105 people, and results came back in about an hour and a half.",
+   "limits": [
+    "Several groups were chosen because they were hard to diagnose",
+    "The effect on surgery is a judgement of what could have changed, not what did change",
+    "In 5 of 20 operations the result came too late",
+    "All 20 live cases were scored at a broader tumour-family level, which is easier than the exact type"
+   ],
+   "money": "Funded by the Childhood Cancer Society of Norway, a regional health authority, and a Charité and Berlin Institute of Health programme. The authors declare no competing interests.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Several groups were hand-picked, including difficult tumours and unclear frozen sections"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Blinding is described for only one group of 10"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Standard full neuropathology, with hard cases sent for a second opinion"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "107 samples were tested and 2 non-brain tumours were then left out; arrays were run only on the cases that disagreed"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "Enriched with difficult cases, so the mix differs from everyday practice"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Older flow cells, washed and reused"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Uses the 2016 WHO classes, since replaced"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "40133526",
+   "doi": "10.1038/s41591-025-03562-5",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Patel 2025",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Two neuropathology centres, Heidelberg and Nottingham",
+   "country": "Germany and United Kingdom",
+   "years": null,
+   "people": "Fresh and stored brain tumour samples, 139 stored and 162 tested as they arrived; 18 were sequenced during surgery",
+   "n": 301,
+   "nUnit": "samples",
+   "device": "MinION/GridION/PromethION",
+   "flowcell": "R9 and R10",
+   "basecaller": "Guppy, later Dorado",
+   "test": "Adaptive sampling of tumour genes with methylation class, copy number, small variants and fusions in one run (Rapid-CNS2)",
+   "reference": "Methylation array, gene panel sequencing and other routine molecular tests",
+   "target": "Brain tumour type and its key DNA changes",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Correct methylation family (251 of 270 samples that routine methods could classify)",
+     "value": 92.9,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "251 (92.9%) were assigned to the correct methylation family"
+    },
+    {
+     "what": "Correct family when the confidence score was 30% or more (221 of 230)",
+     "value": 96.1,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "221 of 230 (96.1%) samples were correctly predicted"
+    },
+    {
+     "what": "Match at the finer class level (164 of 223)",
+     "value": 73.5,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "164 of 223 samples (73.5%) with that information available were matching"
+    },
+    {
+     "what": "Small variants also found, out of those seen by panel sequencing",
+     "value": 91.67,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "accurately called 91.67% of the SNVs identified by NGS"
+    },
+    {
+     "what": "MGMT promoter methylation agreement (227 of 251)",
+     "value": 90.4,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "concordant in 227 of 251 cases (90.4%)"
+    },
+    {
+     "what": "Average time from tissue receipt to full report",
+     "value": 2,
+     "unit": "days",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "average turnaround time of 2 days from tissue receipt"
+    },
+    {
+     "what": "Surgical cases where the result added detail within 30 minutes (of 18)",
+     "value": 13,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "more precise interpretation of 13 of 18 intraoperative samples within 30 min"
+    }
+   ],
+   "summary": "Across 301 samples the nanopore workflow gave the right tumour family in about 93% of those that standard tests could classify, with a full report in about two days.",
+   "limits": [
+    "The 92.9% leaves out samples that routine methods could not classify",
+    "The 30% score cut-off was set on the same samples it was tested on",
+    "Only 18 samples were sequenced live, and the results were not used to guide the operation",
+    "Agreement fell to 73.5% at the finer class level"
+   ],
+   "money": "Funded by the Schwiete Foundation, the German Research Foundation and Norwegian health authorities. One author had free flow cells and reagents from Oxford Nanopore, four had travel or conference costs paid by it, and several share a patent application filed with it. Several authors own or work for Heidelberg Epignostix.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "A mix of stored and incoming samples; 51 of 62 were run in the later routine period, but earlier choices are not explained"
+    },
+    "index": {
+     "risk": "high",
+     "why": "The score cut-off was derived from the same samples used to judge accuracy"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Established array and panel tests"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "The denominator changes between measures, and samples that routine tests could not classify are left out of the main figure"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Brain tumour samples sent for routine diagnosis"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "The workflow meant for routine use, on several devices"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Tests in current use"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "40392954",
+   "doi": "10.1093/neuonc/noaf103",
+   "licence": "CC BY 4.0",
+   "short": "Deacon 2025",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "One university hospital",
+   "country": "United Kingdom",
+   "years": null,
+   "people": "50 people expected to have a primary brain tumour, tested during surgery; 30 stored samples were used first to check the method",
+   "n": 50,
+   "nUnit": "patients",
+   "device": "PromethION (live cases); GridION with MinION flow cells (stored cases)",
+   "flowcell": "R10.4.1",
+   "basecaller": "Dorado, fast model",
+   "test": "Adaptive sampling with three methylation classifiers run side by side (ROBIN); a confident call needs two of them to agree",
+   "reference": "Methylation array and final integrated diagnosis",
+   "target": "Type of brain tumour",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Confident answer within one hour of sequencing (38 of 50)",
+     "value": 76,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "Thirty-eight cases (76%) within the prospective cohort were classified intraoperatively"
+    },
+    {
+     "what": "Correct after 24 hours of sequencing (45 of 50)",
+     "value": 90,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "24 (80%) and 45 (90%) of the respective cohorts were correctly classified"
+    },
+    {
+     "what": "Upper limit of time to an answer during surgery",
+     "value": 2,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "achieving a diagnostic turnaround time under 2 hours"
+    },
+    {
+     "what": "Average time for the standard array result",
+     "value": 33,
+     "unit": "days",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "mean turnaround time for SoC methylation-based classification was 33 days"
+    },
+    {
+     "what": "Authors' estimate of cost per sample",
+     "value": 400,
+     "unit": "GBP",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "a single sample can be analyzed for approximately £400"
+    }
+   ],
+   "summary": "Three in four operations had a confident tumour type within an hour of sequencing, and nine in ten were right after a full day.",
+   "limits": [
+    "The headline 90% is the result after 24 hours, not during surgery",
+    "One case was counted as correct on its surgical result although the 24-hour result was wrong",
+    "One of the classifiers tended to be confidently wrong early in a run",
+    "The cost is an estimate that assumes flow cells are washed and reused",
+    "One hospital, 50 people"
+   ],
+   "money": "Funded by the Jean Shanks Foundation and Pathological Society, the British Neuropathological Society and the Wellcome Trust. One author received free flow cells and reagents from Oxford Nanopore that were used in the study; two had travel paid by it. Three hold patents in this area.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "Chosen beforehand if a primary brain tumour was expected; whether all such patients were included is not stated"
+    },
+    "index": {
+     "risk": "high",
+     "why": "One case was scored on its surgical result instead of the 24-hour result used for the rest"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Array and final integrated diagnosis"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "Four patients had no further molecular testing, so they were judged against a different standard"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "The people the test is meant for"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Run during surgery as intended"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Current standard of care"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "40983754",
+   "doi": "10.1038/s41588-025-02321-z",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Steinicke 2025",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "Cancer centre pathology laboratory",
+   "country": "United States",
+   "years": null,
+   "people": "34 people with stored bone marrow, blood or other fluid samples, nearly all acute leukaemia, and 5 people tested live with suspected acute leukaemia",
+   "n": 39,
+   "nUnit": "patients",
+   "device": "MinION/GridION/PromethION",
+   "flowcell": "R10.4.1",
+   "basecaller": "Dorado 0.3.2",
+   "test": "Shallow sequencing with a neural network (MARLIN) reading the methylation pattern; an answer is given at a score of 0.8 or more",
+   "reference": "Routine pathology and genetic diagnosis",
+   "target": "Type of acute leukaemia",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Agreement with routine diagnosis among confident answers (25 of 26)",
+     "value": 96.2,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "concordant diagnoses in 25 out of 26 (96.2%) cases"
+    },
+    {
+     "what": "No confident answer in the first group (of 19)",
+     "value": 3,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "in three out of 19 cases, MARLIN yielded a confidence score less than 0.8"
+    },
+    {
+     "what": "Correct in live testing (of 5)",
+     "value": 5,
+     "unit": "patients",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "accurate predictions in five out of five cases"
+    },
+    {
+     "what": "Usual time from sample receipt to answer in live testing",
+     "value": 2,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "typically generated within 2 h of sample receipt"
+    }
+   ],
+   "summary": "When the classifier was confident it matched the usual leukaemia diagnosis in 25 of 26 stored samples, and five live cases were answered in about two hours.",
+   "limits": [
+    "The 25 of 26 leaves out 8 of the 34 stored samples that had no confident answer (3 of 19, then 5 of 15)",
+    "Only five people were tested live",
+    "Conditions that can look like acute leukaemia, and relapse samples, were not in the training set",
+    "All nanopore samples came from one centre"
+   ],
+   "money": "Supported by a Boehringer Ingelheim Fonds fellowship, a Sarnoff fellowship and the Evans MDS Center at Dana-Farber. Two authors report fees from drug companies. No link to Oxford Nanopore is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Stored samples were picked from one laboratory's archive"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "A fixed score of 0.8 was used, but the paper says investigators were not blinded"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Routine pathology and genetics done for care"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "The main figure leaves out the eight stored samples without a confident answer"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "Nearly all had confirmed leukaemia, so people who turn out not to have it are missing"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Can be run live on a benchtop device"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Usual diagnostic work-up"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "40128561",
+   "doi": "10.1038/s41375-025-02565-y",
+   "licence": "CC BY 4.0",
+   "short": "Geyer 2025",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "A university hospital and a children's research hospital",
+   "country": "United States",
+   "years": null,
+   "people": "Children with acute leukaemia: 39 stored samples covering known genetic types and 18 new diagnoses tested in real time",
+   "n": 57,
+   "nUnit": "samples",
+   "device": "MinION/PromethION",
+   "flowcell": null,
+   "basecaller": "Dorado 0.5.1 to 0.6.0, super-accurate duplex",
+   "test": "Whole-genome sequencing with adaptive sampling of leukaemia genes, for chromosome counts, fusions and small variants",
+   "reference": "Chromosome analysis, FISH, microarray, short-read sequencing, or a mix of these",
+   "target": "Genetic type of acute leukaemia",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Sensitivity for genetic type, all samples",
+     "value": 96,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "100% specificity and 96% sensitivity in aggregate for determining genomic subtype"
+    },
+    {
+     "what": "Specificity for genetic type, all samples",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "100% specificity and 96% sensitivity in aggregate for determining genomic subtype"
+    },
+    {
+     "what": "Agreement in the real-time group",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "100% consistent with clinically-derived genomic subtype classification"
+    },
+    {
+     "what": "Longest time from sample receipt to answer (shortest 6)",
+     "value": 9,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "(from sample receipt to classification) took between 6 and 9 h"
+    },
+    {
+     "what": "Materials cost, one sample per flow cell",
+     "value": 934.64,
+     "unit": "USD",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "single specimen, the material costs amounted to $934.64"
+    },
+    {
+     "what": "Materials cost, four samples per flow cell",
+     "value": 249.06,
+     "unit": "USD",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "further reduced to $249.06 when running four specimens per flow cell"
+    }
+   ],
+   "summary": "One nanopore test found the defining genetic change in nearly all of 57 childhood leukaemia samples, with at most two days of sequencing.",
+   "limits": [
+    "Samples were chosen to cover known genetic types, so this is not an everyday mix",
+    "Whole counts behind the specificity are not given, so no two-by-two table could be made",
+    "Both missed chromosome changes were in samples with few leukaemia cells",
+    "Costs cover materials only, not staff or equipment",
+    "Flow cell types varied during the study"
+   ],
+   "money": "Funded by the US National Institutes of Health and the University of North Carolina. Two authors had travel paid to speak at Oxford Nanopore events.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Two thirds were stored samples picked to represent known genetic types"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "No statement on whether those reading the results knew the diagnosis"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "The mix of comparison tests differed between hospitals and samples"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "Not every sample had the same comparison tests"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "Children only, with a selected mix of types"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Library kits, flow cells and pooling varied"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Tests used in routine care"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "42349015",
+   "doi": "10.1182/bloodadvances.2026019960",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Heuser 2026",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "Three university hospitals",
+   "country": "Germany",
+   "years": null,
+   "people": "Adults newly diagnosed with acute myeloid leukaemia: 50 picked because they had known high-risk chromosome changes, and 50 aged 60 or over enrolled as they came",
+   "n": 100,
+   "nUnit": "patients",
+   "device": "GridION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy 3.2, high accuracy",
+   "test": "Shallow whole-genome sequencing to count gains and losses of chromosomes",
+   "reference": "Standard chromosome analysis under the microscope",
+   "target": "Chromosome changes in acute myeloid leukaemia",
+   "twoByTwo": [
+    {
+     "label": "Any chromosome change",
+     "unit": "patients",
+     "tp": 66,
+     "fp": 2,
+     "fn": 5,
+     "tn": 27,
+     "where": "Results, analytical and diagnostic performance",
+     "quote": "Five patients were apparent false negatives and 2 were apparent false positives",
+     "worked": "71 of 100 patients had at least one change by standard analysis, so 29 had none. 5 of the 71 were missed: 71 - 5 = 66 true positives. 2 of the 29 were false alarms: 29 - 2 = 27 true negatives. Check: 66/71 = 93.0%, 27/29 = 93.1%, (66 + 27)/100 = 93%, all as reported. The 68 detected in the paper equals 66 + 2."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity for any chromosome change",
+     "value": 93,
+     "unit": "%",
+     "low": 84,
+     "high": 98,
+     "where": "Results",
+     "quote": "resulting in a sensitivity of 93% (95% confidence interval [CI], 84-98)"
+    },
+    {
+     "what": "Specificity for any chromosome change",
+     "value": 93,
+     "unit": "%",
+     "low": 77,
+     "high": 99,
+     "where": "Results",
+     "quote": "specificity of 93% (95% CI, 77-99)"
+    },
+    {
+     "what": "Median time from receipt to analysis, as given in the abstract",
+     "value": 34,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "turnaround time from sample receipt to bioinformatics interpretation was ∼34 hours"
+    },
+    {
+     "what": "Median total processing time, as given in the results (57 hours 30 minutes)",
+     "value": 57.5,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "a total median processing time of 57 hours 30 minutes"
+    },
+    {
+     "what": "Lowest cost per sample (highest 367)",
+     "value": 233,
+     "unit": "EUR",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "a moderate cost of €233 to €367 per sample"
+    }
+   ],
+   "summary": "Shallow nanopore sequencing agreed with standard chromosome analysis in 93 of 100 people with acute myeloid leukaemia.",
+   "limits": [
+    "Half the group was picked for having chromosome changes, which can flatter the result",
+    "Balanced swaps between chromosomes cannot be seen with this method, and three of the five misses were of this kind",
+    "The abstract gives a median of about 34 hours and the results section 57.5 hours",
+    "An older flow cell type was used",
+    "Missed 7 complex karyotypes and wrongly called 2, by the paper's own count"
+   ],
+   "money": "Funded by German Cancer Aid, the José Carreras Leukaemia Foundation, the European Union and Jazz Pharmaceuticals, which had no role in the work. Several authors report drug company fees. No link to Oxford Nanopore is stated.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Half the patients were selected because standard analysis had already shown a high-risk change"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "No statement on whether the sequencing was read without knowledge of the standard result"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "Chromosome analysis under the microscope can itself miss small changes, and blinding is not described"
+    },
+    "flow": {
+     "risk": "low",
+     "why": "All 100 patients had both tests and all are counted"
+    },
+    "applySelection": {
+     "concern": "high",
+     "why": "Enriched for high-risk disease, so not a typical newly diagnosed group"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Older flow cells and software"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "The usual standard test"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "39783935",
+   "doi": "10.1002/ctm2.70138",
+   "licence": "CC BY 4.0",
+   "short": "Chevrier 2025",
+   "field": "cancer",
+   "design": "Analytical validation",
+   "setting": "Cancer centre genetics laboratory",
+   "country": "France",
+   "years": "2017-2022",
+   "people": "Stored blood DNA from 30 people already tested for inherited cancer risk (breast, ovary, prostate, pancreas or bowel), chosen to cover a range of known changes",
+   "n": 30,
+   "nUnit": "patients",
+   "device": "MinION flow cells on GridION",
+   "flowcell": "R10.4.1",
+   "basecaller": null,
+   "test": "Adaptive sampling of 152 inherited cancer genes",
+   "reference": "Earlier short-read sequencing for small variants and MLPA for large rearrangements",
+   "target": "Inherited changes in BRCA1, BRCA2, Lynch syndrome and other cancer risk genes",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Known large rearrangements found (all of 11)",
+     "value": 11,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "11 samples had large-scale rearrangements (LSR), which were all detected with ONT sequencing"
+    },
+    {
+     "what": "Known disease-causing small variants missed by the automatic analysis",
+     "value": 2,
+     "unit": "variants",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "All pathogenic variants except two were listed in the vcf files"
+    },
+    {
+     "what": "Known variants passing the quality cut-off (11 of 13)",
+     "value": 85,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "Eleven of 13 (85%) variants presented a quality higher than 14"
+    }
+   ],
+   "summary": "All 11 known large rearrangements were found and mapped exactly, but the automatic analysis missed two known disease-causing small variants.",
+   "limits": [
+    "The abstract says all disease-causing small variants were detected, but two were visible only when the raw alignments were checked by eye",
+    "Samples were chosen because their results were known",
+    "The authors say sensitivity and specificity still need a larger comparison",
+    "Ten samples had to be sequenced more than once because of low output"
+   ],
+   "money": "Oxford Nanopore paid for the reagents. Two authors work for SeqOne Genomics and one is a paid consultant to it.",
+   "appraisal": null,
+   "maker": "yes"
+  },
+  {
+   "pmid": "43246085",
+   "doi": "10.3389/fgene.2026.2020344",
+   "licence": "CC BY 4.0",
+   "short": "van Dijk-Bos 2026",
+   "field": "cancer",
+   "design": "Case series",
+   "setting": "University hospital genetics department",
+   "country": "Netherlands",
+   "years": "2020-2025",
+   "people": "10 people with cancers lacking mismatch repair and no cause found by routine tests, out of 675 tested for inherited bowel cancer",
+   "n": 10,
+   "nUnit": "patients",
+   "device": null,
+   "flowcell": "R10.4.1",
+   "basecaller": "MinKNOW 24.06.15",
+   "test": "Adaptive sampling of the inherited cancer gene panel, with methylation, and RNA sequencing where needed",
+   "reference": null,
+   "target": "Hidden inherited causes of Lynch syndrome",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "People given a cause or a clearer result (of 10)",
+     "value": 2,
+     "unit": "patients",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "LRS identified pathogenic structural variants in 2 of the 10 patients"
+    },
+    {
+     "what": "People reviewed to find the group",
+     "value": 675,
+     "unit": "patients",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "We retrospectively reviewed 675 patients who underwent hereditary CRC testing"
+    }
+   ],
+   "summary": "Long reads explained 2 of 10 puzzling cases that routine testing for inherited bowel cancer had left open.",
+   "limits": [
+    "Only 10 people, so the yield is very uncertain",
+    "In one of the two, the change was already known but its meaning was not",
+    "No deep intronic changes or unusual methylation were found",
+    "The study was not designed to measure how often this helps"
+   ],
+   "money": "No financial support was received, and the authors declare no conflicts of interest.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "43114525",
+   "doi": "10.1186/s40478-026-02395-8",
+   "licence": "CC BY 4.0",
+   "short": "Stepien 2026",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "University children's hospitals",
+   "country": "Austria and Czechia",
+   "years": "2012-2025",
+   "people": "42 children with a brain tumour, newly found or suspected to have returned; medulloblastoma was the commonest type",
+   "n": 44,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Sequencing of cell-free DNA from spinal fluid, read by four methylation classifiers built for tumour tissue",
+   "reference": "Tissue diagnosis, available for all but one first-time case",
+   "target": "Type of children's brain tumour",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Correct type before surgery, lowest of four classifiers",
+     "value": 69,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "correct classification rates ranged from 69 to 78%"
+    },
+    {
+     "what": "Correct type before surgery, highest of four classifiers",
+     "value": 78,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "correct classification rates ranged from 69 to 78%"
+    },
+    {
+     "what": "Correct in samples taken during surgery, medulloblastoma left out (2 of 11)",
+     "value": 18,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "only 2/11 (18%) samples of the intraoperative cohort classify correctly"
+    },
+    {
+     "what": "Correct in samples taken before surgery, medulloblastoma left out (10 of 17)",
+     "value": 59,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "from the preoperative cohort 10/17 (59%) classify correctly"
+    },
+    {
+     "what": "Called normal by one classifier although a tumour was plainly there (of 44)",
+     "value": 12,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "12 cases were incorrectly classified as controls by CrossNN"
+    },
+    {
+     "what": "Correct type from MRI alone (32 of 44)",
+     "value": 73,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "correct classification rate by MRI assessment was 73% (32/44)"
+    },
+    {
+     "what": "Median time from start of sequencing to answer",
+     "value": 5,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "median decision time to diagnosis of 5 h from sequencing start"
+    }
+   ],
+   "summary": "Spinal fluid sequencing named the tumour type in about seven in ten children before surgery, mainly those with medulloblastoma.",
+   "limits": [
+    "Results outside medulloblastoma were much weaker",
+    "A clear tumour was called normal in 12 of 44 samples by one classifier",
+    "The clinical team judging usefulness knew the cases",
+    "MRI alone was right about as often as spinal fluid sequencing",
+    "Sequencer and flow cell are not given in the main text"
+   ],
+   "money": "Funded by children's cancer charities (including Imagine for Margo, KickCancer and KiKa) and the Austrian Science Fund. The authors declare no conflicts of interest.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Stored samples from 2012 to 2025 that were judged eligible, with medulloblastoma dominating the group"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Four classifiers were compared, with no statement on whether those reading them knew the diagnosis"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Tissue diagnosis for all but one first-time case"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "Results differ by when the sample was taken, and the figures at five hours cover only samples that met set rules"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "Mostly children whose spinal fluid was being drained before surgery"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Classifiers built for tumour tissue were used on spinal fluid"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Usual tissue diagnosis"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "37624932",
+   "doi": "10.1093/clinchem/hvad115",
+   "licence": null,
+   "short": "Afflerbach 2024",
+   "field": "cancer",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "University hospital and children's cancer research institute",
+   "country": "Germany",
+   "years": null,
+   "people": "99 people with 22 kinds of brain tumour, some with active disease and some with none known to remain; only samples with enough DNA were sequenced",
+   "n": 129,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Sequencing of cell-free DNA from spinal fluid, for copy-number changes and a methylation classifier",
+   "reference": "Clinical diagnosis, and tumour tissue results where there were any",
+   "target": "Presence and type of brain tumour",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Tumour type named exactly (of 110 usable samples)",
+     "value": 22,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "22/110 cases and led to incorrect classification in 2/110 cases"
+    },
+    {
+     "what": "Tumour type named wrongly (of 110 usable samples)",
+     "value": 2,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "22/110 cases and led to incorrect classification in 2/110 cases"
+    }
+   ],
+   "summary": "Spinal fluid sequencing gave an exact tumour type in only one in five usable samples, though it was seldom wrong when it did.",
+   "limits": [
+    "Only the abstract could be read, so details of the method are missing here",
+    "19 of 129 samples failed for technical reasons",
+    "Tumour DNA was found in fewer than half of the usable samples",
+    "Some people had no known tumour left at the time, which lowers the share that could be typed"
+   ],
+   "money": null,
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Only samples with enough DNA were sequenced, which leaves out the hardest ones"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "Not described in the abstract"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "Tissue results were used only where they existed"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "19 of 129 samples failed and are not in the main figures, and not everyone had the same comparison"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "People at very different stages of disease"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Too little detail in the abstract"
+    },
+    "applyReference": {
+     "concern": "unclear",
+     "why": "Too little detail in the abstract"
+    }
+   },
+   "maker": "unclear"
+  },
+  {
+   "pmid": "35020984",
+   "doi": "10.1056/NEJMc2112090",
+   "licence": null,
+   "short": "Gorzynski 2022",
+   "field": "genetics",
+   "design": "Case series",
+   "setting": "Critical care, one university group (from the title and author addresses)",
+   "country": "United States",
+   "years": null,
+   "people": "Critically ill patients who had very fast whole genome sequencing. The open record does not say how many.",
+   "n": null,
+   "nUnit": "patients",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Very fast nanopore sequencing of the whole genome",
+   "reference": null,
+   "target": "Inherited cause of a critical illness",
+   "twoByTwo": [],
+   "numbers": [],
+   "summary": "A landmark letter reporting very fast nanopore genome sequencing for patients in critical care; its figures could not be checked from open sources, so none are given here.",
+   "limits": [
+    "The letter has no abstract in PubMed and no open full text, so every number has been left out rather than quoted from memory",
+    "It is a short letter, so methods are likely to be described only briefly"
+   ],
+   "money": null,
+   "appraisal": null,
+   "maker": "unclear"
+  },
+  {
+   "pmid": "35347328",
+   "doi": "10.1038/s41587-022-01221-5",
+   "licence": "CC BY 4.0",
+   "short": "Goenka 2022",
+   "field": "genetics",
+   "design": "Analytical validation",
+   "setting": "University hospital and research laboratories, critical care",
+   "country": "United States",
+   "years": null,
+   "people": "Two critically ill patients (a 57-year-old man and a 14-month-old infant), plus a widely used reference genome (HG002)",
+   "n": 2,
+   "nUnit": "patients",
+   "device": "PromethION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy 4.2.2",
+   "test": "Whole genome sequencing spread over 48 flow cells at once, with analysis running while sequencing was still going on",
+   "reference": "Published truth set for the HG002 genome; standard clinical genetic testing for the patients",
+   "target": "Small inherited DNA changes across the genome that could explain the illness",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "F1 score for single-letter changes, HG002, barcoded run",
+     "value": 0.9974,
+     "unit": "F1 score (0 to 1)",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "0.9974 SNP, 0.7396 indels"
+    },
+    {
+     "what": "F1 score for small insertions and deletions, HG002, barcoded run",
+     "value": 0.7396,
+     "unit": "F1 score (0 to 1)",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "0.9974 SNP, 0.7396 indels"
+    },
+    {
+     "what": "Time from start of sample preparation to the disease-causing variant, first patient (7 h 18 min)",
+     "value": 7.3,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "In 7:18 h from the start of sample preparation"
+    },
+    {
+     "what": "Time to a candidate variant, second patient (7 h 48 min); its role in the illness stayed unclear",
+     "value": 7.8,
+     "unit": "hours",
+     "low": null,
+     "high": null,
+     "where": "Fig. 3 legend",
+     "quote": "an end-to-end time of 7:48 h"
+    }
+   ],
+   "summary": "A specially built workflow found a candidate variant in under eight hours in two critically ill patients, but only one of the two led to a diagnosis.",
+   "limits": [
+    "Only two patients, chosen as examples",
+    "Used 48 flow cells and heavy cloud computing for one genome, which few hospitals could copy",
+    "Older R9.4.1 flow cells; small insertions and deletions were called poorly",
+    "The infant's candidate variant was later judged to be of unclear importance, and other testing found no genetic cause"
+   ],
+   "money": "National Institutes of Health grants and Stanford University. Oxford Nanopore contributed to the cost of sequencing and reagents, and three authors were its employees and held shares or options. Google and NVIDIA staff were also authors.",
+   "appraisal": null,
+   "maker": "yes"
+  },
+  {
+   "pmid": "41116046",
+   "doi": "10.1038/s41431-025-01959-x",
+   "licence": "CC BY 4.0",
+   "short": "Smits 2026",
+   "field": "genetics",
+   "design": "Cohort",
+   "setting": "Intensive care, one university hospital",
+   "country": "Netherlands",
+   "years": "May 2024 to May 2025",
+   "people": "Critically ill patients, 23 children and three young adults, suspected of having a genetic disorder",
+   "n": 26,
+   "nUnit": "patients",
+   "device": "PromethION",
+   "flowcell": "R10.4.1",
+   "basecaller": "Live base calling in MinKNOW, super accuracy model 4.3.0",
+   "test": "Fast whole genome sequencing, two flow cells per person, also reading DNA methylation",
+   "reference": "Usual genetic care run side by side (on average 1.9 tests per patient)",
+   "target": "Genetic cause of a critical illness",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Patients given a genetic diagnosis by nanopore sequencing (11 of 26)",
+     "value": 42,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "obtained a genetic diagnosis for 11 out of 26 participants (42%"
+    },
+    {
+     "what": "Patients given a genetic diagnosis by usual genetic care (12 of 26)",
+     "value": 46,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "diagnostic yield of 46% (12/26) for standard genomic care"
+    },
+    {
+     "what": "Average time from sample to result, nanopore (range 2.0 to 10.8 days)",
+     "value": 5.3,
+     "unit": "days",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "the average TAT was 5.3 days"
+    },
+    {
+     "what": "Average time from sample to result, usual genetic care (range 6.1 to 29.1 days)",
+     "value": 18.4,
+     "unit": "days",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "and 18.4 days (range"
+    },
+    {
+     "what": "Patients diagnosed by nanopore whose care changed at once (7 of 11)",
+     "value": 64,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "individuals with a genetic diagnosis identified via LR-GS (64%"
+    }
+   ],
+   "summary": "In one intensive care unit, nanopore sequencing gave results about 13 days sooner than usual genetic testing and found almost, but not quite, as many diagnoses.",
+   "limits": [
+    "Small group from a single hospital, with no random allocation",
+    "Two disease-causing variants were missed by the first nanopore analysis",
+    "Change in care was judged by clinicians, and there was no comparison of survival or length of stay",
+    "Results found by nanopore were confirmed by usual care, so the two arms were not fully separate"
+   ],
+   "money": "Dutch charities (including Sophiafonds) and the Dutch health research council ZonMw. The authors state they have no competing interests.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "39516456",
+   "doi": "10.1038/s41525-024-00445-5",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Nyaga 2024",
+   "field": "genetics",
+   "design": "Diagnostic accuracy, prospective",
+   "setting": "Newborn and children's intensive care, one specialist hospital",
+   "country": "New Zealand",
+   "years": "November 2023 to August 2024",
+   "people": "Fourteen seriously ill babies and children sequenced with both parents; ten were also tested by an accredited short-read service. Six reference genomes and sixteen cell lines with known large changes were used as well.",
+   "n": 14,
+   "nUnit": "patients",
+   "device": "PromethION",
+   "flowcell": "R10.4",
+   "basecaller": "Dorado 0.3.3, high accuracy model",
+   "test": "Whole genome sequencing on a small benchtop device (PromethION 2 Solo)",
+   "reference": "Accredited short-read genome service for ten families; published truth sets for the reference genomes",
+   "target": "Genetic cause of severe illness in babies and children",
+   "twoByTwo": [
+    {
+     "label": "Genetic diagnosis made or not, nanopore against accredited short-read service",
+     "unit": "patients",
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "tn": 4,
+     "where": "Results, Table 5",
+     "quote": "Six received a genomic diagnosis, while four did not",
+     "worked": "The paper says the ten families had identical results by both methods, and that six received a diagnosis and four did not. So 6 were positive by both, 4 were negative by both, and none disagreed. Table 5 lists families 1, 3, 4, 5, 6 and 10 as positive and 2, 7, 8 and 9 as negative. The paper does not itself state a sensitivity or specificity for these ten."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Precision for single-letter changes, reference genomes",
+     "value": 0.997,
+     "unit": "proportion",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "precision and recall of 0.997 and 0.992, respectively"
+    },
+    {
+     "what": "Recall (sensitivity) for single-letter changes, reference genomes",
+     "value": 0.992,
+     "unit": "proportion",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "precision and recall of 0.997 and 0.992, respectively"
+    },
+    {
+     "what": "Precision for small insertions and deletions, reference genomes",
+     "value": 0.922,
+     "unit": "proportion",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "approached a precision of 0.922 and recall of 0.838"
+    },
+    {
+     "what": "Recall (sensitivity) for small insertions and deletions, reference genomes",
+     "value": 0.838,
+     "unit": "proportion",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "approached a precision of 0.922 and recall of 0.838"
+    },
+    {
+     "what": "Average time to result, working days only",
+     "value": 5,
+     "unit": "working days",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "the 5-day average turnaround time from our study"
+    }
+   ],
+   "summary": "A hospital in New Zealand matched an accredited short-read service in all ten families compared, while reference genomes showed that small insertions and deletions were still missed fairly often.",
+   "limits": [
+    "Only ten families had both tests, so a perfect match says little about rarer errors",
+    "The comparison test was short-read sequencing, which has blind spots of its own",
+    "The abstract and the results section give slightly different averages for small insertions and deletions (recall 0.838 and 0.831)",
+    "Time to result leaves out weekends and public holidays"
+   ],
+   "money": "Donations from New Zealand family trusts. The authors state no conflict of interest, apart from one who is an editor of the journal.",
+   "appraisal": {
+    "selection": {
+     "risk": "unclear",
+     "why": "Families were recruited as they came through intensive care and approved by a panel, but the paper does not say whether all eligible children were included"
+    },
+    "index": {
+     "risk": "low",
+     "why": "The nanopore team did not know the short-read results until their own had been presented"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "The short-read service was accredited, but it can miss the same kinds of change that nanopore is meant to find"
+    },
+    "flow": {
+     "risk": "high",
+     "why": "Four of the fourteen families did not have the comparison test"
+    },
+    "applySelection": {
+     "concern": "low",
+     "why": "Seriously ill babies and children with a suspected genetic disorder are the people the test is meant for"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Benchtop device and recent chemistry, as a hospital might use"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Accredited clinical service reporting clinical diagnoses"
+    }
+   },
+   "maker": "no"
+  },
+  {
+   "pmid": "35245110",
+   "doi": "10.1126/sciadv.abm5386",
+   "licence": "CC BY-NC 4.0",
+   "short": "Stevanovski 2022",
+   "field": "genetics",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "Research institute with samples from neurology clinics and cell banks",
+   "country": "Australia",
+   "years": null,
+   "people": "37 people: 25 with a known repeat expansion disease, six known carriers of a premutation and six unaffected people",
+   "n": 37,
+   "nUnit": "patients",
+   "device": "MinION/GridION",
+   "flowcell": "R9.4.1",
+   "basecaller": "Guppy 4.4.1",
+   "test": "Targeted sequencing in which the device keeps only DNA from chosen genes, covering all known disease-causing repeats in one run",
+   "reference": "Standard molecular tests in accredited laboratories, such as PCR and Southern blot",
+   "target": "Repeat expansions that cause inherited nerve and muscle disease",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Patients with CANVAS in whom the usual harmful expansion was found on both gene copies",
+     "value": 5,
+     "unit": "of 6 patients",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "detected in five of six patients with CANVAS but not in unaffected individuals"
+    },
+    {
+     "what": "Price drop per sample compared with whole genome nanopore sequencing (more than)",
+     "value": 3,
+     "unit": "fold",
+     "low": null,
+     "high": null,
+     "where": "Discussion",
+     "quote": "delivering a >3-fold price reduction per sample"
+    }
+   ],
+   "summary": "One targeted nanopore run measured and read the sequence of known disease-causing repeats, and agreed closely with standard tests in a small group of people whose diagnosis was already known.",
+   "limits": [
+    "Most patients were picked because their diagnosis was already known, which flatters accuracy",
+    "Many of the genes had only one or two patients each",
+    "Older R9.4.1 flow cells; the authors say small insertions and deletions were called poorly",
+    "The paper gives no overall sensitivity or specificity, and does not show that every person had a standard test for every gene"
+   ],
+   "money": "Australian public research funds and charities; NVIDIA gave a graphics card. One author runs a sequencing service that buys from Oxford Nanopore, and two have had travel costs paid to speak at its meetings.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "People with known disease were compared with carriers and unaffected people, rather than a run of patients with an open question"
+    },
+    "index": {
+     "risk": "unclear",
+     "why": "The paper does not say whether those reading the nanopore results knew the diagnosis"
+    },
+    "reference": {
+     "risk": "low",
+     "why": "Accredited laboratories or standard methods were used"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "It is not clear that all people had the standard test for each gene"
+    },
+    "applySelection": {
+     "concern": "high",
+     "why": "Mostly clear-cut known cases, not the uncertain cases seen in clinic"
+    },
+    "applyIndex": {
+     "concern": "unclear",
+     "why": "Uses older chemistry and research software"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "The standard tests are those used in clinical laboratories"
+    }
+   },
+   "maker": "yes"
+  },
+  {
+   "pmid": "42373670",
+   "doi": "10.1038/s41525-026-00593-w",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Chan 2026",
+   "field": "genetics",
+   "design": "Cohort",
+   "setting": "Population genome project recruiting through public hospitals",
+   "country": "Hong Kong",
+   "years": "2021 to 2024",
+   "people": "310 people with an undiagnosed neurological disorder thought to be genetic, most sequenced with their parents",
+   "n": 310,
+   "nUnit": "patients",
+   "device": "PromethION",
+   "flowcell": "R10.4.1",
+   "basecaller": "Dorado 7.3.9, high accuracy model",
+   "test": "Whole genome sequencing by nanopore, read by a separate team",
+   "reference": "Short-read whole genome sequencing of the same people; all disease-causing variants found by either method were taken as the full set",
+   "target": "Genetic cause of a neurological disorder",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Families given a diagnosis by either method (70 of 310)",
+     "value": 22.6,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Genome sequencing showed an overall diagnostic yield of 22.6%"
+    },
+    {
+     "what": "Share of 77 disease-causing variants found by nanopore",
+     "value": 92.2,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "lrGS and srGS showed comparable variant detection rates at 92.2%"
+    },
+    {
+     "what": "Share of 77 disease-causing variants found by short reads",
+     "value": 96.1,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "and 96.1% (n = 74/77), respectively"
+    },
+    {
+     "what": "Share of the 70 solved families that nanopore alone would have solved",
+     "value": 91.4,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "ONT lrGS diagnosed 91.4%"
+    },
+    {
+     "what": "Share of the 70 solved families that short reads alone would have solved",
+     "value": 88.6,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "Illumina srGS alone diagnosed 88.6%"
+    },
+    {
+     "what": "Estimated cost per nanopore genome",
+     "value": 1580.0,
+     "unit": "US dollars",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "USD1,580.00 for lrGS on PromethION 24"
+    },
+    {
+     "what": "Estimated cost per short-read genome",
+     "value": 1545.97,
+     "unit": "US dollars",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "estimated cost per sample was USD1,545.97 for srGS"
+    }
+   ],
+   "summary": "In the largest head-to-head comparison here, nanopore and short-read genomes solved similar numbers of families but each missed cases the other found, at a similar cost per sample.",
+   "limits": [
+    "Each method was judged against what the two found together, so variants missed by both cannot be counted",
+    "Six variants lying in runs of the same DNA letter were missed by nanopore; the faster, less exact base calling model was used",
+    "Costs come from a large government programme and, as the authors say, may not fit a single hospital",
+    "Newer short-read machines are expected to cut the short-read cost by more than half, which would change the comparison"
+   ],
+   "money": "Funded and owned by the Hong Kong government's Health Bureau. One author is an editor of the journal; the others declare no competing interests.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "39862869",
+   "doi": "10.1016/j.ajhg.2025.01.002",
+   "licence": null,
+   "short": "Negi 2025",
+   "field": "genetics",
+   "design": "Cohort",
+   "setting": "Rare disease research programme",
+   "country": "United States",
+   "years": null,
+   "people": "98 samples from 41 families with a suspected rare inherited disease",
+   "n": 98,
+   "nUnit": "samples",
+   "device": null,
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Whole genome sequencing by nanopore from a single flow cell per sample, with assembly, phasing and methylation",
+   "reference": "Short-read sequencing of the same group",
+   "target": "Genetic cause of a suspected rare inherited disease",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Index patients in whom nanopore established a diagnosis",
+     "value": 11,
+     "unit": "patients",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "Diagnostic variants were established by LRS in 11 probands"
+    },
+    {
+     "what": "Protein-coding genes for which the two copies could be fully told apart",
+     "value": 87,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "completely phased 87% of protein-coding genes"
+    }
+   ],
+   "summary": "Nanopore genomes led to a diagnosis in 11 index patients from 41 families with rare disease, through changes such as large rearrangements and altered methylation.",
+   "limits": [
+    "Only the abstract could be checked, so device, flow cell and selection of families are not recorded here",
+    "The abstract does not say how many of the 11 would also have been solved by looking at the short-read data again",
+    "Research families, not a run of patients from a clinic"
+   ],
+   "money": "National Institutes of Health grants. The PubMed statement lists drug company consultancy for one author, and reagents from Illumina and Pacific Biosciences; it does not mention Oxford Nanopore.",
+   "appraisal": null,
+   "maker": "unclear"
+  },
+  {
+   "pmid": "43133709",
+   "doi": "10.1002/mgg3.70362",
+   "licence": null,
+   "short": "van Coller 2026",
+   "field": "genetics",
+   "design": "Analytical validation",
+   "setting": "National research and laboratory services",
+   "country": "South Africa",
+   "years": null,
+   "people": "Nine patients with a confirmed imprinting disorder and three controls",
+   "n": 12,
+   "nUnit": "patients",
+   "device": "GridION",
+   "flowcell": null,
+   "basecaller": "Dorado",
+   "test": "Targeted sequencing of imprinted regions, reading methylation and DNA changes in one run",
+   "reference": "Diagnosis already confirmed before the study",
+   "target": "Imprinting disorders such as Angelman, Prader-Willi, Beckwith-Wiedemann and Silver-Russell syndromes",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Patients with a confirmed imprinting disorder, all showing the expected methylation pattern",
+     "value": 9,
+     "unit": "patients",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "nine patients with confirmed imprinting disorders and three controls"
+    }
+   ],
+   "summary": "In a very small study, one targeted nanopore run showed the expected methylation pattern in all nine patients with a known imprinting disorder.",
+   "limits": [
+    "Twelve people in all, with the diagnosis known beforehand",
+    "Only the abstract could be checked, and it does not state the result for the three controls",
+    "A study of feasibility, not of accuracy in new patients"
+   ],
+   "money": "The authors declare no conflicts of interest; the funder is not given in the abstract record.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "42387636",
+   "doi": "10.1002/cpt.70370",
+   "licence": "CC BY-NC-ND 4.0",
+   "short": "Boonyuen 2026",
+   "field": "genetics",
+   "design": "Cohort",
+   "setting": "National cancer hospital",
+   "country": "Thailand",
+   "years": "2023 to 2025",
+   "people": "492 people with breast cancer; 361 taking the standard dose of tamoxifen were used to compare gene type with drug level",
+   "n": 492,
+   "nUnit": "patients",
+   "device": "MinION/PromethION",
+   "flowcell": "R10.4.1",
+   "basecaller": "Dorado, super accuracy model",
+   "test": "Sequencing of the whole CYP2D6 gene after PCR, including joined and duplicated copies",
+   "reference": "Sanger sequencing for 13 rare alleles only; blood level of endoxifen as a measure of gene activity",
+   "target": "CYP2D6 types that slow the conversion of tamoxifen to its active form",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Patients whose gene type predicts reduced enzyme activity",
+     "value": 46.55,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "46.55% of patients were classified as having decreased enzyme function"
+    },
+    {
+     "what": "Different pairs of CYP2D6 types found",
+     "value": 82,
+     "unit": "pairs",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "sequencing identified 82 distinct diplotypes"
+    },
+    {
+     "what": "Rare alleles checked with a second method",
+     "value": 13,
+     "unit": "alleles",
+     "low": null,
+     "high": null,
+     "where": "Methods",
+     "quote": "validation was performed for 13 selected rare alleles"
+    }
+   ],
+   "summary": "Nanopore sequencing sorted out complex forms of the CYP2D6 gene in 492 patients, and lower predicted enzyme activity went with lower levels of active tamoxifen in the blood.",
+   "limits": [
+    "The paper shows no head-to-head comparison with a standard CYP2D6 test in these patients, so its claim that standard tests misclassify was not directly tested",
+    "Only 13 rare alleles were confirmed by another method",
+    "No follow-up of cancer recurrence or survival",
+    "One country and one gene"
+   ],
+   "money": "Thai public funds (Genomics Thailand and the Health Systems Research Institute). The authors declare no competing interests.",
+   "appraisal": null,
+   "maker": "no"
+  },
+  {
+   "pmid": "41905555",
+   "doi": "10.1016/j.jmoldx.2026.03.003",
+   "licence": null,
+   "short": "Martin 2026",
+   "field": "genetics",
+   "design": "Analytical validation",
+   "setting": "University hospital laboratory",
+   "country": "United States",
+   "years": null,
+   "people": "75 stored DNA samples: 53 from clinical blood samples, 19 from cell lines and three from quality testing schemes",
+   "n": 75,
+   "nUnit": "samples",
+   "device": "MinION",
+   "flowcell": null,
+   "basecaller": null,
+   "test": "Commercial PCR and nanopore kit covering the genes for cystic fibrosis, spinal muscular atrophy and fragile X syndrome",
+   "reference": "The laboratory's own PCR and fragment length tests",
+   "target": "Carrier status for cystic fibrosis, spinal muscular atrophy and fragile X syndrome",
+   "twoByTwo": [],
+   "numbers": [
+    {
+     "what": "Agreement with other tests for spinal muscular atrophy and fragile X genes",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "FMR1 showed 100% concordance with orthogonal methods"
+    },
+    {
+     "what": "Agreement with other tests for the cystic fibrosis gene",
+     "value": 97,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "and 97% for CFTR"
+    },
+    {
+     "what": "Lowest share of mixed cells detected for the fragile X gene",
+     "value": 10,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "detect mosaicism as low as 10% for FMR1"
+    }
+   ],
+   "summary": "A single kit for three common carrier tests agreed with existing tests in 75 samples, fully for two of the genes and in 97% for the third.",
+   "limits": [
+    "Stored samples and cell lines, not people coming for screening",
+    "Only the abstract could be checked, and it does not give counts of carriers and non-carriers",
+    "Reports agreement, not sensitivity and specificity",
+    "Reagents and consumables were given free by the makers of the kit and of the device"
+   ],
+   "money": "Reagents and consumables were given free by Asuragen and Oxford Nanopore. One author received a fee and travel costs for presenting the results.",
+   "appraisal": null,
+   "maker": "yes"
+  },
+  {
+   "pmid": "41300778",
+   "doi": "10.3390/genes16111325",
+   "licence": "CC BY 4.0",
+   "short": "Urtis 2025",
+   "field": "genetics",
+   "design": "Diagnostic accuracy, retrospective",
+   "setting": "Hospital genetics laboratory",
+   "country": "Italy",
+   "years": null,
+   "people": "509 stored samples already tested for inherited heart disease, connective tissue disease or cancer risk: 393 with a disease-causing variant and 116 without",
+   "n": 509,
+   "nUnit": "samples",
+   "device": "MinION/GridION/PromethION",
+   "flowcell": "R10 (exact version not stated)",
+   "basecaller": "Dorado server 7.2.13 and 7.6.8, super accuracy model",
+   "test": "Commercial gene panels sequenced by nanopore",
+   "reference": "Short-read sequencing, with positive findings confirmed by Sanger sequencing, MLPA or quantitative PCR",
+   "target": "Disease-causing or probably disease-causing inherited variants in the panel genes",
+   "twoByTwo": [
+    {
+     "label": "Sample with or without a disease-causing variant, nanopore panels against earlier testing",
+     "unit": "samples",
+     "tp": 393,
+     "fp": 0,
+     "fn": 0,
+     "tn": 116,
+     "where": "Abstract; Results 3.2 and 3.3",
+     "quote": "393 with P/LP variants and 116 negative controls",
+     "worked": "393 samples had a known disease-causing variant and the paper says nanopore found all of them, giving 393 true positives and 0 missed (100% sensitivity, as the paper states). For the 116 negative samples the paper says that in none of them did nanopore report a disease-causing variant within the panel genes, giving 116 true negatives and 0 false positives. The paper does not itself state a specificity."
+    }
+   ],
+   "numbers": [
+    {
+     "what": "Sensitivity for known disease-causing variants",
+     "value": 100,
+     "unit": "%",
+     "low": null,
+     "high": null,
+     "where": "Abstract",
+     "quote": "successfully identified all P/LP variants across the panels (sensitivity 100%)"
+    },
+    {
+     "what": "Negative samples in which nanopore reported no extra disease-causing variant",
+     "value": 116,
+     "unit": "samples",
+     "low": null,
+     "high": null,
+     "where": "Results",
+     "quote": "A total of 116 negative samples (VUS and LB/B variants)"
+    }
+   ],
+   "summary": "Nanopore gene panels found every known disease-causing variant in 393 stored samples and added none in 116 negative ones, though the laboratory was looking for variants it already knew about.",
+   "limits": [
+    "Known variants were looked for in each positive sample, which makes a perfect score easier to reach",
+    "Samples counted as negative were negative by short-read testing, so the comparison cannot show what short reads missed",
+    "Covers only the genes on the panels, not the whole genome",
+    "One table gives 32 negative and 215 positive heart panel samples while the text gives 31 negative; the totals of 393 and 116 fit the text"
+   ],
+   "money": "Italian Ministry of Health. Three authors are linked to 4bases, the company that makes the panels and analysis software (the paper says 'employers of 4bases'). No Oxford Nanopore funding is mentioned.",
+   "appraisal": {
+    "selection": {
+     "risk": "high",
+     "why": "Stored samples were drawn at random but to a fixed mix of about four positives to one negative"
+    },
+    "index": {
+     "risk": "high",
+     "why": "For each positive sample the laboratory checked for the variant already known to be there"
+    },
+    "reference": {
+     "risk": "unclear",
+     "why": "Positive findings were confirmed by a second method, but negative samples relied on short reads alone"
+    },
+    "flow": {
+     "risk": "unclear",
+     "why": "Positive and negative samples were not checked in the same way"
+    },
+    "applySelection": {
+     "concern": "unclear",
+     "why": "Real patient samples, but with far more positives than a clinic would see"
+    },
+    "applyIndex": {
+     "concern": "low",
+     "why": "Commercial panels and devices that a clinical laboratory could buy"
+    },
+    "applyReference": {
+     "concern": "low",
+     "why": "Usual clinical testing"
+    }
+   },
+   "maker": "yes"
+  }
+ ],
+ "claims": [
+  {
+   "text": "In people with suspected bacterial lung infection, nanopore metagenomic sequencing usually finds what culture finds, but in most studies it also reports organisms in roughly one in five to more than half of culture-negative samples.",
+   "field": "infection",
+   "kind": "Clinical accuracy",
+   "links": [
+    {
+     "pmid": "34737971",
+     "how": "supports",
+     "quote": "rapid metagenomics achieved a concordance ratio of 60.9% (98/161)",
+     "where": "Results",
+     "why": "The largest study against culture: positive in 121 of 131 culture-positive samples, and also in 63 of 161 culture-negative ones"
+    },
+    {
+     "pmid": "37938162",
+     "how": "supports",
+     "quote": "93% (95% confidence interval [CI], 81–99%) sensitive and 81% (95% CI, 68–90%) specific",
+     "where": "Results",
+     "why": "Similar pattern in day-to-day intensive care use"
+    },
+    {
+     "pmid": "34784976",
+     "how": "supports",
+     "quote": "was 92% sensitive (95% CI, 75–99%) and 82% specific (95% CI, 57–96%)",
+     "where": "Abstract",
+     "why": "Same pattern in a small group with COVID-19"
+    },
+    {
+     "pmid": "31235920",
+     "how": "supports",
+     "quote": "was 96.6% sensitive and 41.7% specific for pathogen detection compared with culture",
+     "where": "Abstract",
+     "why": "High sensitivity, but 7 of 12 culture-negative samples were called positive"
+    },
+    {
+     "pmid": "36814827",
+     "how": "supports",
+     "quote": "resulting in a specificity of 78.3% and a NPV of 83.7%",
+     "where": "Results",
+     "why": "Positive in 5 of 23 culture-negative samples from ventilated patients"
+    },
+    {
+     "pmid": "36259361",
+     "how": "partly",
+     "quote": "laboratory culturing was 100% (16/16) and negative percent agreement was 100% (5/5)",
+     "where": "Abstract",
+     "why": "Agrees on sensitivity; no extra findings, but only 5 culture-negative samples"
+    },
+    {
+     "pmid": "36237436",
+     "how": "against",
+     "quote": "but lower than that of Illumina in bacteria and chlamydia psittaci (0.60 versus 0.73",
+     "where": "Results",
+     "why": "Measured against the doctor's diagnosis instead of culture, it found only 15 of 26 bacterial infections"
+    },
+    {
+     "pmid": "41660499",
+     "how": "against",
+     "quote": "Nanopore demonstrated 6.7% positive and 87.5% negative concordance with CMT",
+     "where": "Abstract",
+     "why": "In heavily treated patients with blood cancer it missed 14 of 15 positives"
+    },
+    {
+     "pmid": "41499025",
+     "how": "partly",
+     "quote": "while specificity is 84.97% (95% CI 75.94–91.02)",
+     "where": "Abstract",
+     "why": "A review with a higher pooled specificity; it overlaps with these studies"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "Culture is a weak standard after antibiotics, several studies picked their patients or samples, and some set cut-offs on the same data",
+    "inconsistency": "Specificity runs from about 42% to 100%, and two studies found low sensitivity",
+    "indirectness": "",
+    "imprecision": "Most studies have fewer than 100 samples",
+    "publication": "Seven of the twelve lung studies have authors employed or paid by sequencing or testing companies; no formal check was done"
+   },
+   "gaps": [
+    "Large studies with consecutive patients and rules fixed in advance",
+    "How often the extra organisms are truly the cause of illness",
+    "Accuracy in people with weak immune systems"
+   ],
+   "avoid": "Nanopore sequencing is close to 100% accurate for pneumonia. Those figures come from re-testing only the samples that disagreed with culture."
+  },
+  {
+   "text": "In hospitals that ran it on site, nanopore metagenomic sequencing of lung samples gave results in about 4 to 10 hours, against roughly two to five days for culture.",
+   "field": "infection",
+   "kind": "Speed and workflow",
+   "links": [
+    {
+     "pmid": "37938162",
+     "how": "supports",
+     "quote": "with a median turnaround time of 6.7 hours (interquartile range = 6.1–7.5 h)",
+     "where": "Abstract",
+     "why": "Measured in a real weekday service; final culture reports took a median of 40 hours"
+    },
+    {
+     "pmid": "34737971",
+     "how": "supports",
+     "quote": "was 6.4 ± 1.4 hours, compared to 94.8 ± 34.9 hours for routine culture",
+     "where": "Abstract",
+     "why": "Measured in 292 patients on site"
+    },
+    {
+     "pmid": "36814827",
+     "how": "supports",
+     "quote": "median turnaround time of mNGS was 4.43 h, while routine culture was 72.00 h",
+     "where": "Abstract",
+     "why": "Measured in 63 ventilated patients"
+    },
+    {
+     "pmid": "37260782",
+     "how": "supports",
+     "quote": "(9.6±0.7 h versus 24.7±2.7 h versus 132±58 h",
+     "where": "Abstract",
+     "why": "Slower than the others but still far faster than culture; only 10 patients"
+    },
+    {
+     "pmid": "26840485",
+     "how": "context",
+     "quote": "the protocol was more usually performed over two working days",
+     "where": "Results",
+     "why": "An outbreak example in which the best case was under a day but the usual time was longer"
+    }
+   ],
+   "certainty": "moderate",
+   "reasons": {
+    "bias": "",
+    "inconsistency": "",
+    "indirectness": "Mostly single, well-staffed centres with trained teams; one service ran on weekdays only",
+    "imprecision": "",
+    "publication": ""
+   },
+   "gaps": [
+    "Times when samples arrive at night or at weekends",
+    "Times when samples are sent to a distant laboratory",
+    "How failed runs affect the average"
+   ],
+   "avoid": "Every patient gets an answer the same day. In the London service 18 of 128 samples had no same-day result."
+  },
+  {
+   "text": "In one London intensive care unit, about half of nanopore metagenomic results were followed by an antibiotic change, but no study here shows that patients did better because of it.",
+   "field": "infection",
+   "kind": "Clinical usefulness",
+   "links": [
+    {
+     "pmid": "37938162",
+     "how": "supports",
+     "quote": "Forty-eight percent of RMg results informed antimicrobial prescribing changes",
+     "where": "Abstract",
+     "why": "Direct count in a real service: 22% stepped up and 26% stepped down; no comparison group"
+    },
+    {
+     "pmid": "34737971",
+     "how": "context",
+     "quote": "proposed antibiotic de-escalation in 34 patients compared to 1 using routine culture",
+     "where": "Abstract",
+     "why": "A paper exercise: treatment was not actually changed"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "No comparison group, and doctors chose whom to test",
+    "inconsistency": "",
+    "indirectness": "A change in prescribing is not the same as a better result for the patient",
+    "imprecision": "One unit and 110 samples",
+    "publication": ""
+   },
+   "gaps": [
+    "Trials that assign patients to have the test or not",
+    "Whether stopping antibiotics on a negative result is safe in larger numbers",
+    "Effect on length of stay and side effects"
+   ],
+   "avoid": "Nanopore sequencing improves antibiotic treatment."
+  },
+  {
+   "text": "Not supported: that using nanopore metagenomic sequencing lowers deaths from infection. The one study here that reports this looked back at records and cannot separate the test from other differences between patients.",
+   "field": "infection",
+   "kind": "Clinical usefulness",
+   "links": [
+    {
+     "pmid": "40925069",
+     "how": "partly",
+     "quote": "(HR = 0.29, 95 %CI:0.09-0.91, p = 0.033)",
+     "where": "Abstract",
+     "why": "Reports fewer deaths, but patients were not assigned at random and the range is wide"
+    },
+    {
+     "pmid": "37938162",
+     "how": "context",
+     "quote": "No adverse consequences were identified when deescalation took place",
+     "where": "Discussion",
+     "why": "Reassuring, but the study had no comparison group and did not test survival"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "Records-based comparison in which sicker or less sick patients may have been tested",
+    "inconsistency": "",
+    "indirectness": "Mixed infections and sample types, not lung infection alone",
+    "imprecision": "The range runs from a very large effect to almost none",
+    "publication": "A single positive report; studies with no effect may not have been published"
+   },
+   "gaps": [
+    "A randomised trial that measures deaths; a PubMed search in December 2026 found none for nanopore metagenomic sequencing",
+    "Results from more than one hospital"
+   ],
+   "avoid": "Nanopore sequencing cuts deaths by 71%."
+  },
+  {
+   "text": "For people already known to have tuberculosis, targeted nanopore sequencing from sputum finds resistance to the main drugs well, but it is not yet reliable for some newer or repurposed drugs or when few bacteria are present.",
+   "field": "infection",
+   "kind": "Clinical accuracy",
+   "links": [
+    {
+     "pmid": "39486428",
+     "how": "supports",
+     "quote": "For isoniazid, rifampicin, levofloxacin, and moxifloxacin, ONT sensitivity was more than 94%",
+     "where": "Results",
+     "why": "Three-country study with 720 people"
+    },
+    {
+     "pmid": "39486428",
+     "how": "partly",
+     "quote": "and lowest (21 [66%] of 32) in the “very low” category",
+     "where": "Results",
+     "why": "A third of samples with very few bacteria gave no result"
+    },
+    {
+     "pmid": "38527162",
+     "how": "context",
+     "quote": "This latest edition includes new recommendations on the use of a new class",
+     "where": "Abstract",
+     "why": "WHO now makes recommendations on this class of test; the summary does not single out nanopore"
+    }
+   ],
+   "certainty": "moderate",
+   "reasons": {
+    "bias": "",
+    "inconsistency": "",
+    "indirectness": "Done in reference laboratories, in people at higher risk of resistance",
+    "imprecision": "Few samples were resistant to the newer drugs",
+    "publication": ""
+   },
+   "gaps": [
+    "Accuracy for bedaquiline, linezolid and clofazimine in larger groups",
+    "Performance in local clinics",
+    "Whether faster results lead to more cures"
+   ],
+   "avoid": "Targeted nanopore sequencing can replace growth-based drug testing for tuberculosis."
+  },
+  {
+   "text": "Once a blood culture is positive, nanopore sequencing can name the species early and predict most antibiotic results, but it does not yet replace routine antibiotic testing.",
+   "field": "infection",
+   "kind": "Analytical performance",
+   "links": [
+    {
+     "pmid": "39617907",
+     "how": "supports",
+     "quote": "AMR predictions showed a categorical agreement rate exceeding 90% (3799/4195)",
+     "where": "Abstract",
+     "why": "458 positive blood cultures from one hospital; roughly one result in ten disagreed with routine testing"
+    },
+    {
+     "pmid": "34784976",
+     "how": "context",
+     "quote": "only two pathogens were missed in 2 culture-positive samples",
+     "where": "Discussion",
+     "why": "Lung samples rather than blood; shows that organisms present in small amounts can be missed"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "Only positive cultures were included",
+    "inconsistency": "",
+    "indirectness": "Agreement with a laboratory machine is not the same as helping patients",
+    "imprecision": "",
+    "publication": ""
+   },
+   "gaps": [
+    "Results from several hospitals",
+    "Samples taken straight from blood, before growth",
+    "Effect on time to the right antibiotic"
+   ],
+   "avoid": "Nanopore sequencing diagnoses bloodstream infection within an hour. The hour starts only after the culture has grown and the sample has been prepared."
+  },
+  {
+   "text": "Whether sequencing is worth its cost is unsettled. For tuberculosis drug resistance, one model found it depends on the country and on what testing it replaces; the lung infection studies here give no proper cost comparison.",
+   "field": "infection",
+   "kind": "Cost",
+   "links": [
+    {
+     "pmid": "39810935",
+     "how": "supports",
+     "quote": "tNGS was dominated by pDST in all three countries",
+     "where": "Abstract",
+     "why": "When growth-based testing was available to all, sequencing cost more and gave slightly worse health results"
+    },
+    {
+     "pmid": "39810935",
+     "how": "partly",
+     "quote": "tNGS proved cost-effective in South Africa (ICER: $15,619/DALY averted, WTP: $21,165)",
+     "where": "Abstract",
+     "why": "Against current patchy testing it looked worthwhile in South Africa and India, but not in Georgia"
+    },
+    {
+     "pmid": "40349588",
+     "how": "context",
+     "quote": "we did not perform a comparison of the timeliness and cost of testing",
+     "where": "Discussion",
+     "why": "A large lung infection study says plainly that cost was not compared"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "The model rests on assumed costs and treatment results",
+    "inconsistency": "The answer changes with the country and the comparison",
+    "indirectness": "The model covers several makes of targeted test for tuberculosis, not nanopore alone and not pneumonia",
+    "imprecision": "Ranges run from saving money to more than US$100,000 per healthy life year",
+    "publication": ""
+   },
+   "gaps": [
+    "Cost per patient of nanopore testing for lung infection, including staff and failed runs",
+    "Whether shorter antibiotic courses pay for the test"
+   ],
+   "avoid": "Nanopore sequencing saves hospitals money."
+  },
+  {
+   "text": "In fresh brain tumour tissue, a confident nanopore methylation result usually matches the final laboratory diagnosis, but up to about one in four operations ends without a confident result in time.",
+   "field": "cancer",
+   "kind": "Clinical accuracy",
+   "links": [
+    {
+     "pmid": "37821699",
+     "how": "supports",
+     "quote": "7 did not reach the required confidence threshold",
+     "where": "Abstract",
+     "why": "All 18 confident answers were right and 7 of 25 cases had none"
+    },
+    {
+     "pmid": "40392954",
+     "how": "supports",
+     "quote": "Thirty-eight cases (76%) within the prospective cohort were classified intraoperatively",
+     "where": "Results",
+     "why": "About a quarter of cases were not settled within an hour of sequencing"
+    },
+    {
+     "pmid": "34729487",
+     "how": "supports",
+     "quote": "a full neuropathological evaluation in 93 of 105 (89%) cases",
+     "where": "Abstract",
+     "why": "Similar agreement in a separate, mostly stored group"
+    },
+    {
+     "pmid": "40133526",
+     "how": "partly",
+     "quote": "251 (92.9%) were assigned to the correct methylation family",
+     "where": "Results",
+     "why": "Strong at family level, but the figure leaves out samples routine tests could not classify"
+    }
+   ],
+   "certainty": "moderate",
+   "reasons": {
+    "bias": "Most groups were not clearly consecutive, two were enriched with difficult or stored samples, and two scored the test in ways that could flatter it.",
+    "inconsistency": "",
+    "indirectness": "",
+    "imprecision": "About 113 live cases in total across the four studies, 50 at most in any one.",
+    "publication": "Several authors of three of the studies hold patents or have company links in this area."
+   },
+   "gaps": [
+    "Larger groups of consecutive patients from hospitals that did not develop the classifiers",
+    "A shared rule for what counts as no answer",
+    "Results for rare tumour types and samples with few tumour cells"
+   ],
+   "avoid": "Nanopore sequencing diagnoses brain tumours during surgery with 90% accuracy."
+  },
+  {
+   "text": "A methylation result can be ready within about 90 minutes to two hours of taking the tissue, which is soon enough for many brain operations but not all of them.",
+   "field": "cancer",
+   "kind": "Speed and workflow",
+   "links": [
+    {
+     "pmid": "34729487",
+     "how": "supports",
+     "quote": "Fifteen of the 20 surgeries were still ongoing when the results were ready",
+     "where": "Results",
+     "why": "Shows both the speed and that a quarter of results came too late"
+    },
+    {
+     "pmid": "37821699",
+     "how": "supports",
+     "quote": "achieving a diagnostic turnaround time of less than 90 min",
+     "where": "Abstract",
+     "why": "Measured during 25 real operations"
+    },
+    {
+     "pmid": "40392954",
+     "how": "supports",
+     "quote": "achieving a diagnostic turnaround time under 2 hours",
+     "where": "Abstract",
+     "why": "Measured during 50 real operations"
+    },
+    {
+     "pmid": "40133526",
+     "how": "supports",
+     "quote": "classification and CNVs within 90 min of sample receipt",
+     "where": "Results",
+     "why": "Same range in 18 live samples at two centres"
+    },
+    {
+     "pmid": "40983754",
+     "how": "context",
+     "quote": "typically generated within 2 h of sample receipt",
+     "where": "Abstract",
+     "why": "Similar speed for acute leukaemia, in five people"
+    }
+   ],
+   "certainty": "moderate",
+   "reasons": {
+    "bias": "Times come from the teams that built the tests, working in expert centres.",
+    "inconsistency": "",
+    "indirectness": "Hospitals without staff on site for sequencing may be slower.",
+    "imprecision": "",
+    "publication": ""
+   },
+   "gaps": [
+    "Times in ordinary hospitals, at night and at weekends",
+    "How often a result is late or the run fails"
+   ],
+   "avoid": "Every surgeon can have a molecular diagnosis before deciding how much to remove."
+  },
+  {
+   "text": "Not supported: that sequencing brain tumours during surgery helps people live longer or spares them brain damage. No study here measured this; they report only what surgeons might have done differently.",
+   "field": "cancer",
+   "kind": "Clinical usefulness",
+   "links": [
+    {
+     "pmid": "40133526",
+     "how": "against",
+     "quote": "Although these results are not yet used for surgical decision-making",
+     "where": "Results",
+     "why": "The results did not guide treatment, so no benefit could be shown"
+    },
+    {
+     "pmid": "34729487",
+     "how": "partly",
+     "quote": "would have supported modification of the surgical strategy in 12 out of 20",
+     "where": "Abstract",
+     "why": "A judgement of what could have changed, with no follow-up of patients"
+    },
+    {
+     "pmid": "37821699",
+     "how": "context",
+     "quote": "potentially preventing neurological comorbidity and avoiding additional surgeries",
+     "where": "Abstract",
+     "why": "The benefit is put forward as a possibility, not as a finding"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "There was no comparison group in any study.",
+    "inconsistency": "",
+    "indirectness": "Changes to a plan are not the same as better health.",
+    "imprecision": "Based on 20 people for the plan changes.",
+    "publication": ""
+   },
+   "gaps": [
+    "Studies comparing surgery with and without the result",
+    "Survival, disability and repeat operations",
+    "Harm from acting on a wrong or late result"
+   ],
+   "avoid": "Sequencing during surgery improves survival and protects brain function."
+  },
+  {
+   "text": "Not supported: that a spinal fluid nanopore test can replace a biopsy for brain tumours. It can name some tumours, mostly medulloblastoma in children, but a result with no tumour found does not rule one out.",
+   "field": "cancer",
+   "kind": "Clinical accuracy",
+   "links": [
+    {
+     "pmid": "37624932",
+     "how": "against",
+     "quote": "22/110 cases and led to incorrect classification in 2/110 cases",
+     "where": "Abstract",
+     "why": "Four in five usable samples had no exact tumour type"
+    },
+    {
+     "pmid": "43114525",
+     "how": "against",
+     "quote": "only 2/11 (18%) samples of the intraoperative cohort classify correctly",
+     "where": "Discussion",
+     "why": "Weak results once medulloblastoma was left out"
+    },
+    {
+     "pmid": "43114525",
+     "how": "against",
+     "quote": "12 cases were incorrectly classified as controls by CrossNN",
+     "where": "Results",
+     "why": "Clear tumours were read as normal"
+    },
+    {
+     "pmid": "43114525",
+     "how": "partly",
+     "quote": "correct classification rates ranged from 69 to 78%",
+     "where": "Abstract",
+     "why": "Better before surgery, with medulloblastoma the commonest tumour"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "Samples were stored and picked for having enough DNA.",
+    "inconsistency": "The share named correctly ranged from one in five to about three in four, probably because the patients differed.",
+    "indirectness": "Nearly all evidence is in children or people already known to have a tumour.",
+    "imprecision": "Few samples for any tumour type other than medulloblastoma.",
+    "publication": ""
+   },
+   "gaps": [
+    "Adults with a newly found brain tumour",
+    "Classifiers built for spinal fluid",
+    "How doctors should act on a result with no tumour found"
+   ],
+   "avoid": "A liquid biopsy can diagnose brain tumours without surgery."
+  },
+  {
+   "text": "For leukaemia chromosome changes and large inherited rearrangements, nanopore results closely match standard tests, but some small insertions and deletions, and balanced swaps between chromosomes in shallow runs, are still missed.",
+   "field": "cancer",
+   "kind": "Analytical performance",
+   "links": [
+    {
+     "pmid": "42349015",
+     "how": "supports",
+     "quote": "resulting in a sensitivity of 93% (95% confidence interval [CI], 84-98)",
+     "where": "Results",
+     "why": "Compared with standard chromosome analysis in 100 adults"
+    },
+    {
+     "pmid": "42349015",
+     "how": "partly",
+     "quote": "3 false negatives involved sole translocations",
+     "where": "Results",
+     "why": "Shows the gap for balanced swaps in shallow sequencing"
+    },
+    {
+     "pmid": "40128561",
+     "how": "supports",
+     "quote": "100% specificity and 96% sensitivity in aggregate for determining genomic subtype",
+     "where": "Results",
+     "why": "With deeper reading of chosen genes, known fusions were found too"
+    },
+    {
+     "pmid": "39783935",
+     "how": "supports",
+     "quote": "11 samples had large-scale rearrangements (LSR), which were all detected with ONT sequencing",
+     "where": "Abstract",
+     "why": "Every known large rearrangement was found and mapped"
+    },
+    {
+     "pmid": "39783935",
+     "how": "against",
+     "quote": "All pathogenic variants except two were listed in the vcf files",
+     "where": "Results",
+     "why": "Two known small variants were missed by the automatic analysis"
+    },
+    {
+     "pmid": "43246085",
+     "how": "context",
+     "quote": "LRS identified pathogenic structural variants in 2 of the 10 patients",
+     "where": "Abstract",
+     "why": "Long reads can also explain a few cases that routine tests leave open"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "Most samples were picked because the answer was already known.",
+    "inconsistency": "",
+    "indirectness": "Flow cells, software and depth of sequencing differed, and some are now out of date.",
+    "imprecision": "Only 30 people for inherited cancer genes, and 11 with large rearrangements.",
+    "publication": "One study had its reagents paid for by Oxford Nanopore."
+   },
+   "gaps": [
+    "A large blinded comparison for BRCA and Lynch genes in people with unknown results",
+    "False alarm rates for small variants",
+    "Performance with current flow cells in ordinary laboratories"
+   ],
+   "avoid": "Nanopore sequencing can replace all standard genetic tests for cancer."
+  },
+  {
+   "text": "Published estimates put materials at a few hundred pounds, euros or dollars per sample, but no study here worked out whether the test is good value once staff, equipment, failed runs and patient benefit are counted.",
+   "field": "cancer",
+   "kind": "Cost",
+   "links": [
+    {
+     "pmid": "40128561",
+     "how": "supports",
+     "quote": "further reduced to $249.06 when running four specimens per flow cell",
+     "where": "Results",
+     "why": "Materials only; one sample per flow cell cost 934.64 dollars"
+    },
+    {
+     "pmid": "42349015",
+     "how": "supports",
+     "quote": "a moderate cost of €233 to €367 per sample",
+     "where": "Discussion",
+     "why": "A per-sample figure given by the authors, not a full costing"
+    },
+    {
+     "pmid": "40392954",
+     "how": "supports",
+     "quote": "a single sample can be analyzed for approximately £400",
+     "where": "Discussion",
+     "why": "An estimate that relies on washing and reusing flow cells"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "The figures are the authors' own estimates, with no outside check.",
+    "inconsistency": "Costs vary nearly fourfold with how many samples share a flow cell.",
+    "indirectness": "Price of materials is not the same as cost to a health service.",
+    "imprecision": "",
+    "publication": ""
+   },
+   "gaps": [
+    "Full costs including staff, equipment and repeat runs",
+    "Whether faster answers save money or improve health",
+    "Costs in hospitals with few samples"
+   ],
+   "avoid": "Nanopore testing saves hospitals money."
+  },
+  {
+   "text": "Nanopore whole genomes read single-letter changes almost as well as reference data, but still miss more small insertions and deletions, above all in runs of the same DNA letter.",
+   "field": "genetics",
+   "kind": "Analytical performance",
+   "links": [
+    {
+     "pmid": "39516456",
+     "how": "supports",
+     "quote": "approached a precision of 0.922 and recall of 0.838",
+     "where": "Abstract",
+     "why": "Recent chemistry against six reference genomes: about one in six small insertions or deletions was missed, against fewer than one in a hundred single-letter changes"
+    },
+    {
+     "pmid": "35347328",
+     "how": "supports",
+     "quote": "0.9974 SNP, 0.7396 indels",
+     "where": "Results",
+     "why": "The same gap, wider, with older flow cells"
+    },
+    {
+     "pmid": "42373670",
+     "how": "supports",
+     "quote": "srGS detected six variants in homopolymeric regions that were missed by lrGS",
+     "where": "Abstract",
+     "why": "Shows that the weakness costs real diagnoses in patients"
+    },
+    {
+     "pmid": "41116046",
+     "how": "supports",
+     "quote": "distinguishing true from false positive truncating variants in homopolymer repeats",
+     "where": "Results",
+     "why": "A hospital team met the same problem and had to repeat base calling by hand for some variants"
+    },
+    {
+     "pmid": "41300778",
+     "how": "partly",
+     "quote": "successfully identified all P/LP variants across the panels (sensitivity 100%)",
+     "where": "Abstract",
+     "why": "Known insertions and deletions were all found, but in gene panels read deeply and with the answer known beforehand"
+    }
+   ],
+   "certainty": "moderate",
+   "reasons": {
+    "bias": "",
+    "inconsistency": "One panel study found no misses, while whole genome studies did; the methods differ",
+    "indirectness": "Much of the evidence comes from reference cell lines, not patient samples",
+    "imprecision": "",
+    "publication": ""
+   },
+   "gaps": [
+    "Accuracy in patient samples for genes that are rich in repeated letters",
+    "Repeat measurements with the newest base calling models in clinical laboratories"
+   ],
+   "avoid": "Nanopore sequencing is now as accurate as short-read sequencing for all types of variant."
+  },
+  {
+   "text": "For critically ill babies and children, nanopore genome sequencing can often give a result within about a week, and in one hospital it was much quicker than usual genetic testing.",
+   "field": "genetics",
+   "kind": "Speed and workflow",
+   "links": [
+    {
+     "pmid": "41116046",
+     "how": "supports",
+     "quote": "the average TAT was 5.3 days",
+     "where": "Abstract",
+     "why": "Run side by side with usual testing, which took 18.4 days on average"
+    },
+    {
+     "pmid": "39516456",
+     "how": "supports",
+     "quote": "the 5-day average turnaround time from our study",
+     "where": "Discussion",
+     "why": "A second hospital had a similar time, though counted in working days only"
+    },
+    {
+     "pmid": "35347328",
+     "how": "partly",
+     "quote": "an end-to-end time of 7:48 h",
+     "where": "Fig. 3 legend",
+     "why": "Shows what is possible, but in two patients and with 48 flow cells for one genome"
+    },
+    {
+     "pmid": "35020984",
+     "how": "context",
+     "quote": "Ultrarapid Nanopore Genome Sequencing in a Critical Care Setting",
+     "where": "Title",
+     "why": "Landmark letter on the same approach; its figures could not be checked from open sources"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "Patients were not randomly allocated, and usual care often meant several tests one after another",
+    "inconsistency": "",
+    "indirectness": "",
+    "imprecision": "Fewer than 50 patients in the three studies that could be checked",
+    "publication": "Centres with slow or failed set-ups may be less likely to publish"
+   },
+   "gaps": [
+    "Comparison with fast short-read sequencing rather than with usual testing",
+    "How often runs fail or have to be repeated",
+    "Times achieved outside specialist centres and at weekends"
+   ],
+   "avoid": "Nanopore sequencing gives critically ill patients a genetic diagnosis within eight hours."
+  },
+  {
+   "text": "One nanopore test can read repeat length, methylation and hard-to-map genes that usually need separate tests, and it has agreed well with earlier results in small groups of known cases.",
+   "field": "genetics",
+   "kind": "Clinical accuracy",
+   "links": [
+    {
+     "pmid": "35245110",
+     "how": "supports",
+     "quote": "detected in five of six patients with CANVAS but not in unaffected individuals",
+     "where": "Results",
+     "why": "Known repeat expansions were found and sized; the sixth patient had an unusual form"
+    },
+    {
+     "pmid": "43133709",
+     "how": "supports",
+     "quote": "consistent with known imprinting signatures were identified in all patients",
+     "where": "Abstract",
+     "why": "Expected methylation seen in nine known imprinting cases"
+    },
+    {
+     "pmid": "41905555",
+     "how": "supports",
+     "quote": "FMR1 showed 100% concordance with orthogonal methods",
+     "where": "Abstract",
+     "why": "Agreement with existing tests for spinal muscular atrophy and fragile X in stored samples"
+    },
+    {
+     "pmid": "42387636",
+     "how": "partly",
+     "quote": "validation was performed for 13 selected rare alleles",
+     "where": "Methods",
+     "why": "Complex CYP2D6 forms were read in many patients, but few were checked by another method"
+    },
+    {
+     "pmid": "41116046",
+     "how": "supports",
+     "quote": "DNA methylation analysis from LR-GS expedited the diagnosis in 3/26 cases",
+     "where": "Abstract",
+     "why": "Methylation from the same run helped in real patients"
+    }
+   ],
+   "certainty": "low",
+   "reasons": {
+    "bias": "Most samples were chosen because the answer was already known",
+    "inconsistency": "",
+    "indirectness": "Known cases are easier than the uncertain ones seen in clinic",
+    "imprecision": "Often only a handful of patients for each condition",
+    "publication": "Small studies of new methods are more often published when they work"
+   },
+   "gaps": [
+    "Studies in patients whose diagnosis is not yet known, read without knowledge of other tests",
+    "Clear counts of false positives in people without the condition",
+    "Carrier screening in the general population"
+   ],
+   "avoid": "A single nanopore test can safely replace the separate tests for repeat expansions, imprinting disorders, carrier status and drug-response genes."
+  },
+  {
+   "text": "Not supported by the evidence: nanopore genome sequencing finds more diagnoses than current testing and can replace it as the only test for rare disease.",
+   "field": "genetics",
+   "kind": "Clinical usefulness",
+   "links": [
+    {
+     "pmid": "42373670",
+     "how": "against",
+     "quote": "lrGS and srGS showed comparable variant detection rates at 92.2%",
+     "where": "Abstract",
+     "why": "Nanopore found 71 of 77 variants and short reads 74; each method solved families the other did not"
+    },
+    {
+     "pmid": "41116046",
+     "how": "against",
+     "quote": "diagnostic yield of 46% (12/26) for standard genomic care",
+     "where": "Results",
+     "why": "Usual care solved one more patient than nanopore did (11 of 26)"
+    },
+    {
+     "pmid": "39516456",
+     "how": "partly",
+     "quote": "Identical results were obtained across the ten proband-parent trios",
+     "where": "Results",
+     "why": "Equal, not better, and only ten families"
+    },
+    {
+     "pmid": "39862869",
+     "how": "partly",
+     "quote": "Diagnostic variants were established by LRS in 11 probands",
+     "where": "Abstract",
+     "why": "Shows that nanopore can solve further families, but not that it can stand alone"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "In the largest study the full set of variants was simply what the two methods found together",
+    "inconsistency": "Research groups with hard-to-solve families report added diagnoses, while head-to-head studies show about equal numbers",
+    "indirectness": "Several groups had been tested before, so results may not hold for a first test",
+    "imprecision": "Differences rest on a few patients",
+    "publication": "Cases solved by a new method are more likely to be reported than cases that stay unsolved"
+   },
+   "gaps": [
+    "A trial or large side-by-side study using nanopore as the first test",
+    "How many added diagnoses would come from simply looking again at older short-read data"
+   ],
+   "avoid": "Nanopore sequencing solves rare diseases that short reads cannot, so laboratories should switch to it."
+  },
+  {
+   "text": "Fast nanopore results changed treatment decisions for some critically ill patients, but none of these studies shows that patients lived longer, recovered better or left hospital sooner.",
+   "field": "genetics",
+   "kind": "Clinical usefulness",
+   "links": [
+    {
+     "pmid": "41116046",
+     "how": "supports",
+     "quote": "led to immediate adjustments in patient care",
+     "where": "Abstract",
+     "why": "Care changed at once for seven of the 11 patients diagnosed, but later outcomes were not compared"
+    },
+    {
+     "pmid": "39516456",
+     "how": "context",
+     "quote": "Three families used the results for reproductive risk assessment",
+     "where": "Discussion",
+     "why": "Describes how results were used, without measuring outcomes"
+    },
+    {
+     "pmid": "42387636",
+     "how": "context",
+     "quote": "the absence of longitudinal clinical outcome data precludes",
+     "where": "Discussion",
+     "why": "In drug-response testing too, the link stops at blood levels of the drug"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "Change in care was judged by the treating teams, with no comparison group",
+    "inconsistency": "",
+    "indirectness": "Change in care stands in for what matters to patients",
+    "imprecision": "Seven patients in one hospital",
+    "publication": ""
+   },
+   "gaps": [
+    "Survival, length of stay and quality of life compared with usual testing",
+    "The value to families of a clear negative result",
+    "Harm from uncertain or wrong results"
+   ],
+   "avoid": "Rapid nanopore sequencing improves outcomes for critically ill children."
+  },
+  {
+   "text": "In one large government programme a nanopore genome cost about the same as a short-read genome; evidence on cost is otherwise thin, and none of these studies tests value for money.",
+   "field": "genetics",
+   "kind": "Cost",
+   "links": [
+    {
+     "pmid": "42373670",
+     "how": "supports",
+     "quote": "USD1,580.00 for lrGS on PromethION 24",
+     "where": "Results",
+     "why": "The only study here with a worked-out cost, against 1,545.97 US dollars for short reads"
+    },
+    {
+     "pmid": "41116046",
+     "how": "against",
+     "quote": "are currently higher for LR-GS than SR-GS",
+     "where": "Discussion",
+     "why": "A Dutch group says sequencing costs are currently higher for nanopore than for short reads, without giving figures"
+    },
+    {
+     "pmid": "35245110",
+     "how": "context",
+     "quote": "delivering a >3-fold price reduction per sample",
+     "where": "Discussion",
+     "why": "Targeted runs are cheaper than nanopore whole genomes, but this was not set against standard tests"
+    }
+   ],
+   "certainty": "very low",
+   "reasons": {
+    "bias": "The authors costed their own programme",
+    "inconsistency": "One group reports similar costs and another reports higher ones",
+    "indirectness": "Prices from a very large programme may not fit a single hospital",
+    "imprecision": "One costing study only",
+    "publication": ""
+   },
+   "gaps": [
+    "Cost per added diagnosis against current testing",
+    "Costs in small laboratories, including staff time and failed runs",
+    "Whether faster answers save money on hospital care"
+   ],
+   "avoid": "Nanopore sequencing is cheaper than short-read sequencing and saves hospitals money."
+  }
+ ],
+ "readiness": [
+  {
+   "use_case": "Lung infection in intensive care",
+   "field": "infection",
+   "items": [
+    {
+     "part": "Need",
+     "rating": "in place",
+     "summary": "Culture takes roughly two to five days, and treatment starts before the answer is there.",
+     "claims": [
+      1
+     ]
+    },
+    {
+     "part": "Analytical performance",
+     "rating": "not assessed",
+     "missing": "How few organisms can be found, and how often the same sample gives the same answer."
+    },
+    {
+     "part": "Clinical accuracy",
+     "rating": "partial",
+     "summary": "Finds most of what culture finds.",
+     "missing": "Whether the extra organisms it reports are the cause of illness.",
+     "claims": [
+      0
+     ]
+    },
+    {
+     "part": "Clinical usefulness",
+     "rating": "partial",
+     "summary": "About half of the results in one unit were followed by an antibiotic change.",
+     "missing": "Any sign that patients did better.",
+     "claims": [
+      2,
+      3
+     ]
+    },
+    {
+     "part": "Turnaround",
+     "rating": "partial",
+     "summary": "About 4 to 10 hours where it was run on site.",
+     "missing": "Times at night, at weekends and for samples sent elsewhere.",
+     "claims": [
+      1
+     ]
+    },
+    {
+     "part": "Staff and workflow",
+     "rating": "missing",
+     "missing": "Who runs it out of hours, and what happens when a run fails."
+    },
+    {
+     "part": "Cost",
+     "rating": "missing",
+     "missing": "Cost per patient, with staff and failed runs, against what is done now."
+    },
+    {
+     "part": "Regulation and quality",
+     "rating": "not assessed",
+     "missing": "None of these papers looks at approval, quality control or accreditation."
+    },
+    {
+     "part": "Data governance",
+     "rating": "not assessed",
+     "missing": "None of these papers looks at how patient genomes are stored and shared."
+    },
+    {
+     "part": "Fairness",
+     "rating": "not assessed",
+     "missing": "None of these papers compares results between groups of patients."
+    }
+   ]
+  },
+  {
+   "use_case": "Naming a brain tumour during surgery",
+   "field": "cancer",
+   "items": [
+    {
+     "part": "Need",
+     "rating": "not assessed",
+     "missing": "How often the name of the tumour would change the operation."
+    },
+    {
+     "part": "Analytical performance",
+     "rating": "not assessed",
+     "missing": "How little tumour tissue is enough."
+    },
+    {
+     "part": "Clinical accuracy",
+     "rating": "partial",
+     "summary": "A confident result usually matches the final diagnosis.",
+     "missing": "A shared rule for what counts as no answer; up to about one in four operations ends without one in time.",
+     "claims": [
+      7
+     ]
+    },
+    {
+     "part": "Clinical usefulness",
+     "rating": "missing",
+     "summary": "Studies report what surgeons might have done differently.",
+     "missing": "Survival, disability and repeat operations.",
+     "claims": [
+      9
+     ]
+    },
+    {
+     "part": "Turnaround",
+     "rating": "partial",
+     "summary": "About 90 minutes to two hours from taking the tissue.",
+     "missing": "Times in ordinary hospitals, and how often the result comes too late.",
+     "claims": [
+      8
+     ]
+    },
+    {
+     "part": "Staff and workflow",
+     "rating": "missing",
+     "missing": "A trained person on call for every operation."
+    },
+    {
+     "part": "Cost",
+     "rating": "missing",
+     "summary": "Only the price of materials is known.",
+     "missing": "Full costs with staff, equipment and repeat runs.",
+     "claims": [
+      12
+     ]
+    },
+    {
+     "part": "Regulation and quality",
+     "rating": "not assessed",
+     "missing": "None of these papers looks at approval, quality control or accreditation."
+    },
+    {
+     "part": "Data governance",
+     "rating": "not assessed",
+     "missing": "None of these papers looks at how patient genomes are stored and shared."
+    },
+    {
+     "part": "Fairness",
+     "rating": "not assessed",
+     "missing": "None of these papers compares results between groups of patients."
+    }
+   ]
+  },
+  {
+   "use_case": "Genome of a critically ill baby or child",
+   "field": "genetics",
+   "items": [
+    {
+     "part": "Need",
+     "rating": "not assessed",
+     "missing": "How many children a year would have it, and what they are offered now."
+    },
+    {
+     "part": "Analytical performance",
+     "rating": "partial",
+     "summary": "Single-letter changes are read almost as well as reference data.",
+     "missing": "Small insertions and deletions, above all in runs of one letter.",
+     "claims": [
+      13
+     ]
+    },
+    {
+     "part": "Clinical accuracy",
+     "rating": "partial",
+     "summary": "Agreed well with earlier results in small groups of known cases.",
+     "missing": "Patients whose diagnosis is not known yet.",
+     "claims": [
+      15,
+      16
+     ]
+    },
+    {
+     "part": "Clinical usefulness",
+     "rating": "partial",
+     "summary": "Treatment changed for some patients.",
+     "missing": "Whether they lived longer or left hospital sooner.",
+     "claims": [
+      17
+     ]
+    },
+    {
+     "part": "Turnaround",
+     "rating": "partial",
+     "summary": "Often within about a week.",
+     "missing": "A comparison with fast short-read sequencing.",
+     "claims": [
+      14
+     ]
+    },
+    {
+     "part": "Staff and workflow",
+     "rating": "missing",
+     "missing": "How it runs outside specialist centres and at weekends."
+    },
+    {
+     "part": "Cost",
+     "rating": "missing",
+     "summary": "One programme paid about the same as for a short-read genome.",
+     "missing": "Cost for each added diagnosis.",
+     "claims": [
+      18
+     ]
+    },
+    {
+     "part": "Regulation and quality",
+     "rating": "not assessed",
+     "missing": "None of these papers looks at approval, quality control or accreditation."
+    },
+    {
+     "part": "Data governance",
+     "rating": "not assessed",
+     "missing": "None of these papers looks at how patient genomes are stored and shared."
+    },
+    {
+     "part": "Fairness",
+     "rating": "not assessed",
+     "missing": "None of these papers compares results between groups of patients."
+    }
+   ]
+  }
+ ]
+}

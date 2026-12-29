@@ -1,6 +1,6 @@
 [project]
 name = "evidencedesk"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first systematic review and meta-analysis workbench"
 requires-python = ">=3.12,<3.14"
 dependencies = [
@@ -13,6 +13,8 @@ dependencies = [
   "mcp>=2.0",
   "python-multipart>=0.0.9",
   "lxml>=5.2",
+  "numpy>=1.26",
+  "cryptography>=42",
 ]
 [project.optional-dependencies]
 dev = ["pytest>=8", "respx>=0.21"]

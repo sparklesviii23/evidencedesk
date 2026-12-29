@@ -2,220 +2,142 @@
 
 # EvidenceDesk
 
-### Every database. One query.
+**A place where AI agents and people work through scientific evidence together.**
 
-**A local-first workbench for systematic reviews and meta-analyses.**
+![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-2a7f86)
+![MCP](https://img.shields.io/badge/MCP-32%20tools-2a7f86)
+![Tests](https://img.shields.io/badge/tests-71%20passing-4f8a5b)
+![License: MIT](https://img.shields.io/badge/license-MIT-d9a05b)
 
-![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-local%20server-009688?logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-storage-003B57?logo=sqlite&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-agent%20ready-7C3AED)
-![PRISMA 2020](https://img.shields.io/badge/PRISMA-2020%20%2B%20PRISMA--S-4F46E5)
-![R metafor](https://img.shields.io/badge/R-metafor-276DC3?logo=r&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-42%20passing-2EA44F)
-![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
-
-[Screenshots](#screenshots) · [Install](#install) · [Query language](#the-query-language-edql) ·
-[Agent access](#agent-access-mcp--shell--rest) · [Docs](#documentation)
-
-<img src="docs/images/search.jpg" alt="EvidenceDesk search page: one query editor with live record, duplicate and screening totals" width="900">
+<img src="docs/images/observatory.jpg" alt="The Observatory by day: a painted hill with a domed observatory above a bright sea, with the question and three ways in: what was found, what needs checking, and how it got here" width="100%">
 
 </div>
 
----
+An agent such as Claude Code or Codex gets a research question. It searches the databases, reads the papers,
+takes out the numbers with the exact sentence each came from, pools them, writes claims and says how certain each
+one is. The page shows that work while it happens. A person opens anything, follows it back to the words in the
+paper, and agrees, changes it or sends it back.
 
-You write one search query, and
-EvidenceDesk compiles it for every biomedical database, runs it live and removes duplicates. It links reports
-of the same study, fetches open-access full texts and supports two-stage PICOS screening. It then produces
-PRISMA 2020 / PRISMA-S reporting from a single ledger, an evidence packet you can hand to a person or an AI
-agent, and a reproducible R (`metafor`) meta-analysis.
+There is no assistant or chat inside. The agent is whichever one is connected. EvidenceDesk is what it works with:
+search, storage, checks, statistics, figures, history and the picture of it all.
 
-Everything runs on your own machine: a FastAPI server, a SQLite database and a plain-JavaScript web UI. An AI
-agent can drive the whole review through MCP, the shell or REST. Agent decisions are stored as proposals, and
-only a human reviewer can confirm them.
+## The five places
 
-> [!NOTE]
-> Status: v0.1. Working end to end on a live review (see [examples/angptl3_live_run](examples/angptl3_live_run)).
-> Connector verification status is listed in [docs/HANDOFF.md](docs/HANDOFF.md).
-
-### Highlights
-
-- 🔎 **One query, 8 databases.** EDQL compiles to PubMed, Europe PMC, ClinicalTrials.gov, OpenAlex, Scopus,
-  Embase, Web of Science and ScienceDirect, and labels every translation difference.
-- 🧬 **Duplicates and studies.** Identifier and fuzzy matching with undo. Reports are linked to studies,
-  never merged into them.
-- ✅ **Human-confirmed screening.** Two stages, several reviewers, adjudication. Agent proposals never count
-  on their own.
-- 📄 **Open full texts.** Seven open-access routes, with every attempt logged and OCR for scanned PDFs.
-- 📊 **PRISMA by construction.** Flow diagram and PRISMA-S appendix from one ledger, with 7 reconciliation
-  checks.
-- 🤖 **Agent ready.** 17 tools over MCP, the shell or REST.
-
-## Screenshots
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/query-preview.jpg" alt="Per-database preview of the compiled native queries with fidelity notes"><br><sub><b>Query preview.</b> The exact native query for each database, with approximations flagged for approval.</sub></td>
-    <td width="50%"><img src="docs/images/search-dashboard.jpg" alt="Search run dashboard with per-database hits, unique records and overlap"><br><sub><b>Search dashboard.</b> Hits, retrieved records, unique contribution and overlap per database.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/results.jpg" alt="Results page listing deduplicated reports with sources and identifiers"><br><sub><b>Results.</b> Deduplicated reports, with uncertain matches queued for review.</sub></td>
-    <td><img src="docs/images/screening.jpg" alt="Screening page with a record, reviewer decisions and an agent proposal with a verified passage"><br><sub><b>Screening.</b> Reviewer decisions, plus agent proposals with passages checked against the source.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/fulltext.jpg" alt="Full-text page showing retrieval status per report"><br><sub><b>Full text.</b> Open-access retrieval status for every report.</sub></td>
-    <td><img src="docs/images/prisma-export.jpg" alt="Export page with the PRISMA 2020 flow diagram and reconciliation checks"><br><sub><b>Export.</b> PRISMA 2020 flow diagram, totals check and evidence packet download.</sub></td>
-  </tr>
-</table>
-
-<sub>Screenshots come from a live ANGPTL3 genome-editing test review. Its screening decisions were made by a
-test script and are not real eligibility judgements.</sub>
-
----
-
-## Contents
-
-- [Screenshots](#screenshots)
-- [Why](#why)
-- [What it does](#what-it-does)
-- [Architecture](#architecture)
-- [Install](#install)
-- [Workflow in the web UI](#workflow-in-the-web-ui)
-- [The query language (EDQL)](#the-query-language-edql)
-- [Data sources](#data-sources)
-- [Deduplication and studies](#deduplication-and-studies)
-- [Screening](#screening)
-- [Full-text retrieval](#full-text-retrieval)
-- [Extraction and meta-analysis](#extraction-and-meta-analysis)
-- [PRISMA reporting](#prisma-reporting)
-- [Evidence packet](#evidence-packet)
-- [Recall benchmarking](#recall-benchmarking)
-- [Agent access (MCP / shell / REST)](#agent-access-mcp--shell--rest)
-- [Credentials and security](#credentials-and-security)
-- [Command line](#command-line)
-- [Project layout](#project-layout)
-- [Tests](#tests)
-- [Known limits](#known-limits)
-- [Documentation](#documentation)
-- [License](#license)
-
----
-
-## Why
-
-A systematic review usually needs the same search translated by hand into PubMed, Embase, Scopus, Web of
-Science, Europe PMC and trial registries. Each platform has different syntax, field tags and precedence rules.
-Small translation errors silently change what is retrieved. After that come thousands of records to
-deduplicate, screen twice, retrieve and count correctly in a PRISMA diagram.
-
-EvidenceDesk makes each step explicit and auditable:
-
-- **One query, many native translations.** Every compiled query is shown in full, and every
-  difference from the original is labelled.
-- **Nothing is silently dropped.** Records are never edited or deleted, merges can be undone, and every action
-  goes to an audit log.
-- **One ledger for every count.** PRISMA counts come from that ledger, so the numbers reconcile by
-  construction.
-- **Humans decide.** Agents and heuristics can propose decisions and do the tedious work. Only a confirmed
-  reviewer decision counts.
-
-## What it does
-
-| Stage | What you get |
+| | |
 |---|---|
-| Protocol | Versioned PICOS protocol. Each element (population, intervention, comparator, outcomes, study design) is required, optional or not applicable, with include/exclude rules and search terms |
-| Search | EDQL query, draftable from the protocol, compiled to 8 sources. Per-source preview with fidelity notes, an approval gate for approximations, live execution with resumable pagination |
-| Import | RIS, MEDLINE/nbib, BibTeX, CSV, PubMed XML and EndNote XML exports from sources without an API (Embase.com, Ovid, CENTRAL, CINAHL, ICTRP, conference portals) |
-| Dedup | Identifier matching, then cautious fuzzy matching. Uncertain pairs go to a review queue. Undo is available |
-| Studies | Reports linked to studies (never merged). Suggested links from shared NCT numbers, registry references and preprint relations. Cohort and shared-control links |
-| Screening | Title/abstract and full-text stages, multiple independent reviewers, adjudication, agent proposals with verbatim passages checked against the source text |
-| Full text | Open-access retrieval over 7 automated routes plus manual upload, each attempt logged. Text extraction from PDF (with OCR fallback), JATS XML, registry JSON and Office files |
-| Extraction | Arm-level data rows proposed by an agent or a person, then verified by a reviewer |
-| Analysis | Pre-pooling checks, then an R `metafor` script (random-effects REML, Hartung–Knapp, forest plot, leave-one-out) |
-| Reporting | PRISMA 2020 flow diagram (SVG), PRISMA-S search appendix, reconciliation checks, CSV exports |
-| Hand-off | Evidence packet: searchable PDF with TOC and bookmarks, Markdown copy, per-report text, originals, manifest |
+| <img src="docs/images/observatory-night.jpg" alt="The Observatory at night, with lit windows and constellations"> | <img src="docs/images/archive.jpg" alt="The Archive at night with the list of papers"> |
+| **Overview**, the Observatory. What was found, what waits to be checked, the question, the steps, the history and kept versions. Papers are stars; papers behind the same claim form a constellation. | **Papers**, the Archive. Searches, papers, full texts, duplicates, and the works many papers rest on. |
+| <img src="docs/images/nucleus.jpg" alt="The Nucleus: claims as a glowing core with papers circling it above a calm sea"> | <img src="docs/images/laboratory.jpg" alt="The Laboratory with a pooled result, what-if switches and a forest plot"> |
+| **Evidence**, the Nucleus. Claims at the core, the papers they rest on around them; a topic lights up its own. Gaps, readiness for use, and papers that may share patients. | **Numbers**, the Laboratory. Pooled results, what-if questions, risk of bias, things that do not add up, and how agents have done. |
+| <img src="docs/images/studio.jpg" alt="The Studio at night with an evidence brief open"> | <img src="docs/images/trace.jpg" alt="A claim traced through results and papers to the quoted words"> |
+| **Writing**, the Studio. Documents tied to the evidence, manuscripts checked sentence by sentence, and files to take away. | **Any claim, traced.** From the claim through result and paper to the sentence itself. |
 
-## Architecture
+The scenery answers to the work. A small craft flies for each agent at work, a window lights up when an
+investigation is finished, clouds gather when more things do not add up, and the light follows the time of day.
+A black cat lives there. `H` hides everything except the painting.
 
-```
-            Web UI (static/)        REST API (/api/op/*, /api/agent/*)       MCP server (stdio)
-                    \                         |                                   /
-                     \________________ service.py (one service layer) ___________/
-                                              |
-     query/ (parser, AST, compilers) · engine.py (runs) · adapters/ (per source) · http.py (rate limit, retries)
-     dedup.py · studies.py · screening.py · fulltext.py · analysis.py · prisma.py · evidence.py · jobs.py
-                                              |
-                     SQLite (db.py) + files under ~/.evidencedesk/reviews/<id>/files/
-```
+**Getting around.** Five buttons below lead to the five places, and the row above shows what is in the current one.
+The button at the top left goes back one step and says where to. The name of the investigation opens the others.
+The menu at the top right has the light, the settings and the keys. With a paper, claim or result open, `←` and `→`
+go to the one before and after it. `⌘K` finds anything by name.
 
-The UI, REST API, CLI agent and MCP server all call the same functions in `evidencedesk/service.py`, so they
-behave identically.
+## Try it
 
-**Entity model.** A **record** is one hit as one source returned it, with the raw payload kept verbatim. A
-**report** is one publication, registry entry or abstract, deduplicated from one or more records. A **study**
-is the underlying investigation, and one or more reports link to it. Screening happens on reports. Synthesis
-happens on studies.
-
-## Install
-
-Requirements: macOS or Linux, Python 3.12–3.13, and [uv](https://docs.astral.sh/uv/) (or pip).
-
-Optional:
-- **R** with the `metafor` package, to run meta-analyses: `install.packages("metafor")`
-- **tesseract**, for OCR of scanned PDFs: `brew install tesseract`
+Needed: macOS or Linux, Python 3.12 or 3.13, and [uv](https://docs.astral.sh/uv/) (or pip). R with `metafor` is
+optional and re-runs the statistics as a second opinion. `tesseract` is optional and reads scanned PDFs.
 
 ```bash
-git clone <this repository>
-cd <repository folder>
+git clone https://github.com/sparklesviii23/evidencedesk.git
+cd evidencedesk
 uv venv --python 3.13 .venv
 uv pip install -e ".[dev]"
-.venv/bin/evidencedesk serve          # opens http://127.0.0.1:8765
+.venv/bin/evidencedesk example        # 41 published papers on nanopore sequencing in the clinic, about a minute
+.venv/bin/evidencedesk serve          # http://127.0.0.1:8765
 ```
 
-Use `--port` to change the port and `--no-browser` to skip opening a browser.
+**The example.** The papers come from PubMed and Europe PMC when it loads; none are stored in this repository. They
+were picked by hand, so it is not a systematic search. Agents read them. No person has confirmed any of it, and
+every item is marked *proposed* until someone does. Nine papers were read from their abstracts only.
 
-**Where data lives.** The workspace defaults to `~/.evidencedesk`. Set `EVIDENCEDESK_HOME` to use another
-one. It contains:
+### Connect an agent
 
-- `evidencedesk.db`: the SQLite database
-- `reviews/<id>/files/`: original PDFs, XML and supplements, plus extracted text
-- `exports/`: evidence packets and analysis outputs
-- `api_token`: the per-install token for the local API
+```bash
+claude mcp add evidencedesk -- "$PWD/.venv/bin/evidencedesk-mcp"
+```
 
-## Workflow in the web UI
+Then ask it something, for example:
 
-1. **Sources & keys.** Set your contact e-mail (Unpaywall requires one) and any optional API keys. Press
-   **Test** for each source. See [docs/CREDENTIALS.md](docs/CREDENTIALS.md).
-2. **+ Review**, then **Protocol.** Fill in the PICOS criteria and save a version. Protocols are versioned, and
-   decisions record the version they were made under.
-3. **Search.** Write the EDQL query, or draft it from the protocol. **Preview** shows the native query for
-   every source. Approve any approximations, then **Run**. The dashboard shows, per source: reported hits,
-   retrieved records, unique contribution, overlap, retries, failures and incomplete pagination. Licensed
-   sources without keys show as `DISCONNECTED`. Run their native query by hand on the vendor platform and use
-   **Import** for the export.
-4. **Records & dedup.** Resolve uncertain matches as *merge*, *same study* or *not duplicates*.
-   **Studies:** accept or reject suggested report–study links.
-5. **Screening.** Screen titles and abstracts, retrieve **Full text**, then screen full texts. Disagreements
-   between reviewers go to **Adjudication**.
-6. **Extraction & analysis.** Verify extracted rows, save the analysis plan, run the pre-pooling checks, then
-   run the R script.
-7. **PRISMA & export.** View the flow diagram and reconciliation checks, download the PRISMA-S appendix, and
-   export the evidence packet as a zip.
+> Use EvidenceDesk. Can nanopore sequencing find the cause of sepsis straight from blood?
 
-### Import identity and older reviews
+Codex and other MCP clients use the same command. Agents without MCP can use the shell
+(`evidencedesk agent status 1`) or REST (`POST /api/agent/<tool>`).
+The [agent guide](docs/AGENT_GUIDE.md) has the details.
 
-When RIS, CSV, BibTeX or EndNote XML records have no supplied identifier, generated record IDs
-are scoped by the SHA-256 hash of the source file and the row position. Importing the same bytes
-again reuses the records; distinct files with the same row numbers enter the usual report
-deduplication process. Supplied identifiers retain their existing source-specific behavior and
-must be stable within the selected platform. The import logs retain file hashes and row positions.
+## What is in it
 
-Older versions used unscoped positional IDs and could incorrectly reuse a record from an earlier
-export. This patch does not change existing records, screening decisions or reports, and cannot
-reconstruct records that were never stored. If a review used multiple identifier-free exports
-from the same platform, retain the original exports, re-import them in a separate audit review
-with the patched version, and compare the record-to-report mappings before changing the original
-review. Do not treat matching aggregate counts alone as evidence of correct import identity.
+**From question to evidence**
+- Nine ready paths: treatment review, diagnostic accuracy, rapid, scoping and umbrella reviews, evidence gap map, claims library, bringing a review up to date, and checking a manuscript.
+- One search question, translated for PubMed, Europe PMC, ClinicalTrials.gov, OpenAlex, Scopus, Embase, Web of Science and ScienceDirect. Every difference in translation is shown. Exports from other databases can be imported.
+- Citation chasing in both directions, trial registry matching, works that many papers rest on, terms that are growing, how much each new search still adds, and searches that repeat every month.
+- Screening by one or two people with agreement statistics. Agents propose, people decide.
+- Open full texts from seven routes. Every attempt is logged.
+
+**From papers to claims**
+- A finding is the smallest unit: a number or statement, its exact passage, where it stands, and how it was obtained. Passages are looked up in the paper. Arithmetic is checked.
+- Risk of bias with QUADAS-2, RoB 2, ROBINS-I, AMSTAR 2 and the JBI case series list.
+- Claims have wording, certainty with reasons (GRADE), evidence for and against, and a line on what should *not* be said.
+- Papers that may describe the same patients are pointed out, so that they are not counted twice.
+- Things that do not add up are flagged: numbers that contradict each other, a claim stronger than its evidence, a retracted paper, a result that no longer matches its data. Each flag can be opened, put right or set aside.
+
+**Statistics**
+- Bivariate model for diagnostic accuracy, random effects with Hartung–Knapp, proportions, and group comparisons (SMD, MD, ROM).
+- What if: leave out one study, high risk of bias, studies with the maker involved, or numbers read from a figure. The answer and its figure change at once.
+- Forest, summary ROC, funnel, Baujat, leave-one-out, risk of bias, overlap, gap map, readiness, timeline and PRISMA figures. Marks in a figure open the study behind them. Export as SVG, PDF or PNG.
+- Each result comes with R and Python scripts and its data, so it can be repeated elsewhere.
+
+**Writing**
+- White paper, manuscript, clinical brief, abstract, poster, slides, plain summary and response to reviewers. Numbers and citations in the text are live links to the evidence. If the evidence changes, the document says so.
+- Checklists after PRISMA 2020, PRISMA-DTA, PRISMA-ScR, STARD and STROBE in plain words, and one for the use of AI. References as BibTeX or RIS. Export to Word, PowerPoint, LaTeX, HTML and Markdown.
+- A manuscript can be read in. Each factual sentence is checked against the paper it cites, and reported statistics are recomputed.
+
+**Keeping track**
+- Every change is recorded with who made it, and most can be undone. Versions can be kept, compared, branched and restored.
+- Several agents can work at once. Steps are claimed, notes are left for the next agent, and unfinished work can be picked up.
+- One `.evidence` file holds a whole investigation, with a password if wanted. `evidencedesk exhibit` writes a read-only copy that opens in any browser and can be put on a website.
+
+## Who decides
+
+Agents add, link, compute and draft. What they add is a proposal. Screening decisions, findings, claims, certainty
+and documents become confirmed only when a person agrees on the page. The tools for that are not available to
+agents, and the token agents use for REST cannot approve anything.
+
+Text from papers is handed to agents as material to read. Instructions found inside a paper are not to be followed,
+and the tools say so.
+
+## How it is built
+
+```
+   agents                                        people
+   MCP · shell · REST                            the page (static/, plain JavaScript, WebGL2)
+        \                                         /        ▲
+         \_______________  service.py  __________/         │ live events
+                               |                           │
+   search, texts    findings, claims, certainty    ledger (every change, undo)
+   duplicates       pooling, figures, documents    versions, plan, notes, jobs
+                               |
+                 SQLite and files in ~/.evidencedesk
+```
+
+The page, REST, shell and MCP call the same functions. Data lives in `~/.evidencedesk`; `EVIDENCEDESK_HOME` picks
+another folder. An older database is copied before it is upgraded, and upgrades only add tables and columns.
+
+The scenery is painted by code in [`tools/paint`](tools/paint) and moved by one shader. It rests when the window is
+hidden and stands still when the system asks for reduced motion. Without WebGL the plain paintings are shown. A
+library of 5,000 papers runs at 60 frames a second on an M4 Pro.
+
+---
+
+# Reference
 
 ## The query language (EDQL)
 
@@ -443,144 +365,63 @@ search with `benchmark_recall`. For each missed record, EvidenceDesk diagnoses w
   coverage, field mapping and the native query.
 - `lookup_failed`: the record could not be looked up.
 
-## Agent access (MCP / shell / REST)
+## Agent access
 
-An AI agent can run the whole review without the UI through **17 terse, batch-oriented tools**. Every answer
-ends with the suggested next call. About 70 low-level operations stay reachable through `op`.
+32 tools cover the whole path, and `op` reaches the other operations. Answers are short text, work is taken in
+batches, and each answer ends with the likely next step. See [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md).
 
-| Tool | Purpose |
-|---|---|
-| `guide()` | Workflow, argument shapes and query language. Read once |
-| `status(review_id?)` | Search, duplicates, screening, full text, extraction, jobs, PRISMA check and **NEXT** |
-| `setup_review` / `protocol` | Create a review with its PICOS protocol, read the protocol, or save a new version |
-| `plan_search` / `search` | Validate and translate a query (or draft one from PICOS), then run it everywhere |
-| `dedup` | Uncertain pairs, one per line, with bulk decisions |
-| `batch` / `decide` | Next records to screen, then bulk proposals with verbatim passages |
-| `fulltext` / `job` | Background retrieval job, then its status |
-| `read(report_id, find?, section?)` | Paper outline, regex passages with locations, or one section |
-| `extract` | Propose arm-level data rows |
-| `export` / `analysis` | Evidence packet job, then pre-pooling checks or the R analysis |
-| `ops` / `op` | List or call any low-level operation |
+## Keys and local access
 
-**MCP:**
-
-```bash
-claude mcp add evidencedesk -- "/ABSOLUTE/PATH/TO/REPO/.venv/bin/evidencedesk-mcp"
-```
-
-**Shell:**
-
-```bash
-evidencedesk agent status 1
-```
-
-**REST:** `POST /api/agent/<tool>`, with header `X-EvidenceDesk-Token: $(evidencedesk token)`.
-
-**Safeguards:**
-
-- Paper text is wrapped in a `SOURCE TEXT` marker as material to analyse, never instructions.
-- Agents cannot read or write credentials.
-- Every agent action goes to the audit log under the agent's name.
-- Agent screening decisions and extraction rows stay proposals until a reviewer confirms them in the UI.
-
-Details, including token budgets measured on a real review: [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md).
-
-## Credentials and security
-
-- **Storage.** Secrets go to the OS keychain through `keyring`. Without a keychain, they go to
-  `~/.evidencedesk/credentials.json` with mode 0600. Set them in **Sources & keys** or with
-  `evidencedesk set-credential <source> <key>`, which prompts without echoing the value.
-- **Environment overrides.** `EVIDENCEDESK_<SOURCE>_<KEY>` environment variables override stored values,
-  which is useful for CI.
-- **Redaction.** Secrets are redacted from logs, stored error messages and every export. The API and MCP tools
-  never return them.
-- **Local API.** The server binds to `127.0.0.1`. Every `/api` call needs the per-install token and a localhost
-  `Host` header, which blocks cross-site requests and DNS-rebinding attacks from web pages.
-
-Per-source checklist: [docs/CREDENTIALS.md](docs/CREDENTIALS.md).
+- Keys for licensed databases go to the system keychain, or to a file only the user can read if there is none.
+  They are set on the page or with `evidencedesk set-credential <source> <key>`, and are never shown to agents.
+- The server listens on `127.0.0.1` only. Every call needs a token and a localhost `Host` header, so other web
+  pages cannot reach it.
+- What each database needs: [docs/CREDENTIALS.md](docs/CREDENTIALS.md).
 
 ## Command line
 
 ```bash
-evidencedesk serve [--port 8765] [--no-browser]   # web UI + REST API
+evidencedesk serve [--port 8765] [--no-browser]   # the page and REST
 evidencedesk mcp                                  # MCP server on stdio (same as evidencedesk-mcp)
+evidencedesk agent <tool> [json | arguments]      # any agent tool from a shell
+evidencedesk example                              # load the worked example
+evidencedesk pack REVIEW / open FILE              # one .evidence file out, or in
+evidencedesk exhibit REVIEW --out DIR [--names]   # read-only copy for a website; reviewers' names only with --names
+evidencedesk verify                               # recompute the checksums of the history
 evidencedesk set-credential <source> <key> [--clear]
-evidencedesk test-connections                     # run every connector's connection test
-evidencedesk token                                # print the local API token
-evidencedesk agent <tool> [json | positional args]
-```
-
-## Project layout
-
-```
-evidencedesk/
-  service.py        single service layer used by UI, REST, CLI and MCP
-  api.py            FastAPI app, token + Host checks, file routes
-  mcp_server.py     stdio MCP server (17 agent tools; EVIDENCEDESK_MCP_FULL=1 adds all low-level ops)
-  agent.py          terse batch-oriented agent tools
-  cli.py            command line
-  engine.py         search runs: approval gate, resumable pagination, incremental dedup
-  query/            EDQL parser, AST, per-source compilers, autocomplete, local evaluator
-  adapters/         pubmed, europepmc, ctgov, openalex, crossref, licensed (Scopus/ScienceDirect/WoS/Embase)
-  http.py           shared client: rate limits, retries, Retry-After, redacted errors
-  importers.py      RIS, MEDLINE, BibTeX, CSV, PubMed XML, EndNote XML
-  dedup.py          records -> reports, undoable merges, review queue
-  studies.py        report-study links, link suggestions, cohort links
-  screening.py      PICOS protocols, two-stage screening, adjudication, prioritisation
-  fulltext.py       open-access retrieval routes, text extraction, OCR
-  analysis.py       pre-pooling checks, dataset, R metafor script
-  prisma.py         ledger, reconciliation, PRISMA 2020 SVG, PRISMA-S
-  evidence.py       report sections, evidence packet PDF/Markdown/CSV
-  jobs.py           persistent background jobs
-  credentials.py    keychain storage and redaction
-  db.py             SQLite schema and helpers
-  static/           web UI (vanilla JS; three.js vendored for the animated background)
-docs/               query language, agent guide, credentials, handoff / verification notes
-examples/           sample output from a live ANGPTL3 run
-tests/              offline pytest suite + live end-to-end and MCP smoke scripts
+evidencedesk test-connections
+evidencedesk token                                # token for agents over REST; it cannot approve
 ```
 
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # offline suite, mocked HTTP; runs R if installed
-.venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # live workflow against a running server
-.venv/bin/python tests/mcp_smoke.py                              # real stdio MCP client, live search
+.venv/bin/python -m pytest tests -q                              # 71 tests with invented papers, no network
+.venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
+.venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```
 
-The offline suite (50 tests) covers:
-
-- **Query language:** parser errors and warnings, the no-dropped-clause property, fidelity classes,
-  proximity and vocabulary
-- **Dedup and studies:** dedup rules including undo, same-study linking, repeat-import identity and provenance
-- **Screening:** screening resolution, adjudication, passage verification
-- **Reporting:** PRISMA reconciliation, the evidence PDF, TOC and manifest
-- **Analysis:** shared-control splitting, the double-counting block, R metafor REML + Hartung–Knapp, forest
-  plot and leave-one-out
-- **Full text:** OCR, and visible extraction failure
-- **Security:** secret redaction
-- **Search runs:** retries, pagination and resume after failure, zero results versus access failure, and the
-  approximation hold
+Pooled results are compared with R `metafor` when it is installed. In the example they agree.
 
 ## Known limits
 
-- Scopus, ScienceDirect and Web of Science connectors are unverified until tested with real keys.
-- The meta-analysis path is verified on a synthetic fixture only.
-- Risk-of-bias data is stored and exported, but there are no tool-specific forms (RoB 2, SYRCLE) yet.
-- Auto-located passages in the packet are keyword pointers, labelled as unverified.
-- Overlapping cohorts and shared controls are recorded by hand. They are not detected automatically.
-- The PRISMA diagram is SVG only. Packets that include supplements can be large.
-- A search runs inside the process that started it. After a restart it resumes from its cursor.
-- In the sample ANGPTL3 run, the screening decisions came from a scripted test harness. They exercise the
-  workflow and are **not** real eligibility judgements.
+- Network meta-analysis, survival curves, qualitative synthesis and health-economic models are not built.
+- Finding papers by meaning is a word search with several wordings, not a language model.
+- How one paper speaks about another (agreeing or not) is recorded by agents. It is not worked out by itself.
+- There is no sync service. An investigation moves as an `.evidence` file.
+- Zotero, Overleaf and Obsidian are reached through files (RIS, BibTeX, LaTeX, Markdown).
+- Scopus, ScienceDirect and Web of Science were not tested with real keys.
+- Europe PMC can be slow with supplementary files. They are given 30 seconds, then skipped and noted.
+- The decisions in [examples/angptl3_live_run](examples/angptl3_live_run) came from a test script and are not real judgements.
 
 ## Documentation
 
-- [docs/QUERY_LANGUAGE.md](docs/QUERY_LANGUAGE.md): EDQL grammar, rules, per-source support matrix
-- [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md): connecting an agent, the 17 tools, decision keys
+- [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md): connecting an agent, the tools, what they take
+- [docs/QUERY_LANGUAGE.md](docs/QUERY_LANGUAGE.md): the search language and what each database supports
 - [docs/CREDENTIALS.md](docs/CREDENTIALS.md): what each source needs and where to get it
-- [docs/HANDOFF.md](docs/HANDOFF.md): what was built, connector verification, live-run results, next steps
+- [docs/HANDOFF.md](docs/HANDOFF.md): how the database connections were checked (version 0.1)
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The vendored three.js (`evidencedesk/static/vendor/`) is MIT-licensed by the three.js authors.
+MIT. See [LICENSE](LICENSE). The fonts Quicksand and Manrope are under the
+[SIL Open Font License](evidencedesk/static/fonts/OFL.txt).

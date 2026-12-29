@@ -160,3 +160,16 @@ def test_web_import_preserves_hits_and_uncertain_duplicates(home):
             assert hit["title"] == contents.splitlines()[1].removeprefix("TI  - ")
     assert len(S.list_reports(rid)) == 2
     assert S.prisma_counts(rid)["dedup"]["pending_uncertain_matches"] == 1
+
+
+def test_books_from_pubmed_keep_their_title():
+    """Guidelines are stored as books, with other field names than articles have."""
+    from evidencedesk.adapters.pubmed import parse_pubmed_xml
+    from evidencedesk.importers import parse_medline
+    text = "PMID- 1\nPB  - Some Health Body\nDP  - 2024\nBTI - Guidelines on a made-up illness: \n      Module 3\nPT  - Practice Guideline\n"
+    xml = (b"<PubmedArticleSet><PubmedBookArticle><BookDocument><PMID>1</PMID><Book><Publisher><PublisherName>Some Health Body"
+           b"</PublisherName></Publisher><BookTitle>Guidelines on a made-up illness: Module 3</BookTitle><PubDate><Year>2024</Year>"
+           b"</PubDate></Book><PublicationType>Practice Guideline</PublicationType></BookDocument></PubmedBookArticle></PubmedArticleSet>")
+    for rec in (parse_medline(text, "PubMed")[0], parse_pubmed_xml(xml)[0]):
+        assert rec["title"] == "Guidelines on a made-up illness: Module 3"
+        assert (rec["year"], rec["journal"], rec["authors"], rec["pub_types"]) == (2024, "Some Health Body", [], ["Practice Guideline"])

@@ -1,0 +1,142 @@
+{
+ "id": "umbrella_review",
+ "version": 1,
+ "name": "Umbrella review",
+ "for": "Several systematic reviews exist already. What do they say together?",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "laboratory",
+  "studio"
+ ],
+ "pools": [
+  "estimate"
+ ],
+ "tools": [
+  "AMSTAR 2"
+ ],
+ "checklist": "PRISMA 2020",
+ "steps": [
+  {
+   "id": "question",
+   "title": "Set the question",
+   "how": "setup_review or protocol: question, criteria with required and optional elements, exclusion reasons, how many reviewers. Write down with note() why each limit was chosen.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "search",
+   "title": "Search the databases",
+   "how": "Limit to systematic reviews with the publication type filter. Then as usual.",
+   "needs": [
+    "question"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "fulltext",
+   "title": "Get the full texts",
+   "how": "fulltext starts the job. Papers that cannot be fetched are for a person to add: list them in a note.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "ft_screen",
+   "title": "Read the full texts",
+   "how": "batch(review_id, 'ft'). An exclusion needs a reason and the passage that shows it.",
+   "needs": [
+    "fulltext"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Take out each review's answer",
+   "how": "take: the pooled estimates as findings of kind measure, the number of studies in counted, and an AMSTAR 2 appraisal.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "overlap",
+   "title": "Find studies counted twice",
+   "how": "op('fetch_citations'), then op('figure', {kind:'overlap'}). Reviews built on the same studies are not independent. Say so in every claim that rests on them.",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "check",
+   "title": "Look for what does not fit",
+   "how": "check. Fix what is wrong in what was entered. flag what a person must judge: abstract against tables, changed outcomes, overlapping patients, maker involvement.",
+   "needs": [
+    "overlap"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "claims",
+   "title": "Write the claims",
+   "how": "claim: one careful sentence each, with every piece of evidence for AND against it, and what must not be said.",
+   "needs": [
+    "check"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "grade",
+   "title": "Judge how certain each claim is",
+   "how": "claim(..., grade=...). Answer every doubt the tool raises, or say why it does not apply.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Write the review",
+   "how": "write(kind='manuscript').",
+   "needs": [
+    "grade"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "write"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "matrix of overlapping studies",
+  "graded claims",
+  "manuscript"
+ ]
+}

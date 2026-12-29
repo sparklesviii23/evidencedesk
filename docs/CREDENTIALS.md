@@ -1,6 +1,6 @@
 # Credential checklist
 
-Configure in the web UI (**Sources & keys**) or with `evidencedesk set-credential <source> <key>` (prompted,
+Set them on the page (the menu at the top right, then **Settings**) or with `evidencedesk set-credential <source> <key>` (prompted,
 not echoed). Secrets go to the OS keychain (macOS Keychain) or, without a keychain, to
 `~/.evidencedesk/credentials.json` (mode 0600). They are redacted from logs, stored error messages and every
 export, and are never available to MCP tools. Environment variables `EVIDENCEDESK_<SOURCE>_<KEY>` override

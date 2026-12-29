@@ -1,0 +1,64 @@
+{
+ "id": "manuscript_audit",
+ "version": 1,
+ "name": "Audit a manuscript",
+ "for": "Does each sentence of a manuscript hold against the papers it cites?",
+ "spaces": [
+  "observatory",
+  "archive",
+  "studio"
+ ],
+ "pools": [],
+ "tools": [],
+ "checklist": null,
+ "steps": [
+  {
+   "id": "open",
+   "title": "Open the manuscript",
+   "how": "audit(review_id, path='/path/to/file.docx'). It is split into sentences and its references are matched to the library.",
+   "needs": [],
+   "space": "studio"
+  },
+  {
+   "id": "papers",
+   "title": "Bring in the cited papers",
+   "how": "search by DOI or title, or op('import_records'). Then fulltext. Look for retracted papers with check.",
+   "needs": [
+    "open"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "judge",
+   "title": "Check every factual sentence",
+   "how": "read the cited paper, then audit(..., judgements=[...]) with the passage that supports or contradicts the sentence. 'cannot tell' is an honest answer when only an abstract is there.",
+   "needs": [
+    "papers"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "numbers",
+   "title": "Check the statistics",
+   "how": "op('manuscript_report') lists test results that do not match their p-values, citations without a reference and references without a citation.",
+   "needs": [
+    "open"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "write",
+   "title": "Write the report",
+   "how": "write(kind='response') with each problem, the sentence, the passage and a suggested correction.",
+   "needs": [
+    "judge",
+    "numbers"
+   ],
+   "space": "studio"
+  }
+ ],
+ "deliverables": [
+  "every sentence with its verdict and passage",
+  "list of corrections"
+ ]
+}

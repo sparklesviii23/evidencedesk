@@ -7,6 +7,7 @@ Entity model
 """
 from __future__ import annotations
 
+import contextvars
 import json
 import os
 import sqlite3
@@ -129,6 +130,128 @@ CREATE TABLE IF NOT EXISTS benchmark_sets (
 """
 
 
+# Added in 0.2. Every statement only adds tables or nullable columns, so an older EvidenceDesk still opens the file.
+SCHEMA_V2 = """
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, seq INTEGER, review_id INTEGER, at TEXT NOT NULL, op TEXT NOT NULL, summary TEXT,
+  actor TEXT, actor_kind TEXT, session_id INTEGER, channel TEXT, args_json TEXT, status TEXT NOT NULL, error TEXT,
+  ms INTEGER, undo_of INTEGER, undone_by INTEGER, prev_hash TEXT, hash TEXT);
+CREATE INDEX IF NOT EXISTS ix_events_review ON events(review_id, id);
+CREATE TABLE IF NOT EXISTS changes (
+  id INTEGER PRIMARY KEY, event_id INTEGER, tbl TEXT NOT NULL, row_id INTEGER NOT NULL, kind TEXT NOT NULL,
+  old_json TEXT, new_json TEXT);
+CREATE INDEX IF NOT EXISTS ix_changes_event ON changes(event_id);
+CREATE INDEX IF NOT EXISTS ix_changes_row ON changes(tbl, row_id);
+CREATE TABLE IF NOT EXISTS sessions (
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, client TEXT, scope TEXT NOT NULL DEFAULT 'propose', review_id INTEGER,
+  doing TEXT, calls INTEGER NOT NULL DEFAULT 0, max_calls INTEGER, started_at TEXT NOT NULL, seen_at TEXT NOT NULL,
+  ended_at TEXT, worker TEXT);
+CREATE TABLE IF NOT EXISTS leases (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, kind TEXT NOT NULL, item_id INTEGER NOT NULL,
+  session_id INTEGER NOT NULL, until TEXT NOT NULL, UNIQUE(review_id, kind, item_id));
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, step TEXT, title TEXT NOT NULL, detail TEXT, needs_json TEXT,
+  status TEXT NOT NULL DEFAULT 'todo', session_id INTEGER, who TEXT, note TEXT, created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS memory (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL, refs_json TEXT,
+  actor TEXT, created_at TEXT NOT NULL, retired_at TEXT);
+CREATE TABLE IF NOT EXISTS facts (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, report_id INTEGER NOT NULL, field TEXT NOT NULL, value TEXT,
+  passage TEXT, location TEXT, passage_verified INTEGER, actor_type TEXT NOT NULL, actor TEXT, status TEXT NOT NULL,
+  verified_by TEXT, verified_at TEXT, superseded_by INTEGER, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_facts_report ON facts(report_id, field);
+CREATE TABLE IF NOT EXISTS findings (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, report_id INTEGER NOT NULL, kind TEXT NOT NULL, label TEXT NOT NULL,
+  target TEXT, method TEXT, reference TEXT, counted TEXT, tp INTEGER, fp INTEGER, fn INTEGER, tn INTEGER,
+  events INTEGER, total INTEGER, value REAL, low REAL, high REAL, value_unit TEXT, value_origin TEXT NOT NULL,
+  derivation TEXT, passage TEXT, location TEXT, passage_verified INTEGER, null_result INTEGER, actor_type TEXT NOT NULL,
+  actor TEXT, status TEXT NOT NULL, verified_by TEXT, verified_at TEXT, edited INTEGER, note TEXT,
+  created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_findings_review ON findings(review_id, kind);
+CREATE TABLE IF NOT EXISTS claims (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, text TEXT NOT NULL, topic TEXT, stage TEXT, avoid TEXT,
+  version INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL, actor_type TEXT NOT NULL, actor TEXT, decided_by TEXT,
+  decided_at TEXT, note TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS claim_links (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, claim_id INTEGER NOT NULL, report_id INTEGER, finding_id INTEGER,
+  analysis_id INTEGER, how TEXT NOT NULL, passage TEXT, location TEXT, passage_verified INTEGER, why TEXT,
+  actor_type TEXT NOT NULL, actor TEXT, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_claim_links ON claim_links(claim_id);
+CREATE TABLE IF NOT EXISTS grades (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, claim_id INTEGER NOT NULL, start TEXT NOT NULL,
+  ratings_json TEXT NOT NULL, certainty TEXT NOT NULL, actor_type TEXT NOT NULL, actor TEXT, status TEXT NOT NULL,
+  decided_by TEXT, decided_at TEXT, superseded_by INTEGER, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS flags (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, kind TEXT NOT NULL, key TEXT, refs_json TEXT NOT NULL,
+  title TEXT NOT NULL, detail TEXT, side_a TEXT, side_b TEXT, severity TEXT NOT NULL DEFAULT 'look', found_by TEXT,
+  status TEXT NOT NULL DEFAULT 'open', resolution TEXT, decided_by TEXT, decided_at TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS gaps (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, claim_id INTEGER, topic TEXT, stage TEXT, question TEXT NOT NULL,
+  why TEXT, actor_type TEXT NOT NULL, actor TEXT, status TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS adoption (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, use_case TEXT NOT NULL, part TEXT NOT NULL, rating TEXT NOT NULL,
+  summary TEXT, missing TEXT, refs_json TEXT, actor_type TEXT NOT NULL, actor TEXT, status TEXT NOT NULL,
+  decided_by TEXT, decided_at TEXT, created_at TEXT NOT NULL, UNIQUE(review_id, use_case, part));
+CREATE TABLE IF NOT EXISTS analysis_runs (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, name TEXT NOT NULL, spec_json TEXT NOT NULL, input_json TEXT NOT NULL,
+  input_hash TEXT NOT NULL, result_json TEXT NOT NULL, r_check_json TEXT, confirmed_only INTEGER NOT NULL, actor TEXT,
+  created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS documents (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL,
+  version INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL, actor_type TEXT NOT NULL, actor TEXT, decided_by TEXT,
+  decided_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS document_versions (
+  id INTEGER PRIMARY KEY, document_id INTEGER NOT NULL, version INTEGER NOT NULL, title TEXT, body TEXT NOT NULL,
+  actor TEXT, note TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, ref TEXT NOT NULL, author TEXT, text TEXT NOT NULL, reply TEXT,
+  replied_by TEXT, status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS checklist (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, document_id INTEGER NOT NULL, list TEXT NOT NULL, item TEXT NOT NULL,
+  answer TEXT NOT NULL, place TEXT, note TEXT, actor_type TEXT NOT NULL, actor TEXT, status TEXT NOT NULL, decided_by TEXT,
+  created_at TEXT NOT NULL, UNIQUE(document_id, list, item));
+CREATE TABLE IF NOT EXISTS citations (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, from_report INTEGER NOT NULL, to_report INTEGER, to_doi TEXT, to_pmid TEXT,
+  to_title TEXT, to_year INTEGER, context TEXT, how TEXT, source TEXT, created_at TEXT NOT NULL,
+  UNIQUE(review_id, from_report, to_doi, to_pmid, to_title));
+CREATE TABLE IF NOT EXISTS manuscripts (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, title TEXT NOT NULL, file_name TEXT, sha256 TEXT, refs_json TEXT,
+  created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS assertions (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, manuscript_id INTEGER NOT NULL, n INTEGER NOT NULL, section TEXT,
+  text TEXT NOT NULL, cites_json TEXT, factual INTEGER, verdict TEXT, report_id INTEGER, passage TEXT, location TEXT,
+  passage_verified INTEGER, note TEXT, actor_type TEXT, actor TEXT, status TEXT, decided_by TEXT);
+CREATE TABLE IF NOT EXISTS snapshots (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, name TEXT NOT NULL, note TEXT, event_id INTEGER, sha256 TEXT NOT NULL,
+  counts_json TEXT NOT NULL, pack BLOB NOT NULL, actor TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS branches (
+  review_id INTEGER PRIMARY KEY, parent_id INTEGER NOT NULL, snapshot_id INTEGER, why TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS watches (
+  id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL, query TEXT NOT NULL, approve_json TEXT, every_days INTEGER NOT NULL,
+  next_at TEXT, last_run_id INTEGER, last_new INTEGER, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL);
+"""
+NEW_COLUMNS = {
+    "rob_assessments": ["passage TEXT", "passage_verified INTEGER", "verified_by TEXT", "verified_at TEXT",
+                        "superseded_by INTEGER", "concern TEXT"],
+    "extraction_rows": ["passage_verified INTEGER", "edited INTEGER"],
+    "reviews": ["recipe TEXT"],
+    "protocols": ["approved_by TEXT", "approved_at TEXT"],
+}
+# Tables whose rows hold judgements. Every change to them is written to `changes`, which is what undo and replay read.
+TRACKED = ["reviews", "protocols", "saved_queries", "reports", "record_report", "dedup_candidates", "merge_events", "studies",
+           "report_study", "study_link_suggestions", "cohort_links", "screening_decisions", "agent_priorities",
+           "extraction_rows", "rob_assessments", "analysis_plans", "tasks", "memory", "facts", "findings", "claims",
+           "claim_links", "grades", "flags", "gaps", "adoption", "analysis_runs", "documents", "document_versions",
+           "comments", "checklist", "manuscripts", "assertions", "snapshots", "watches"]
+# Large generated values are kept out of the change log; they are rebuilt or stay in their own table.
+UNTRACKED_COLUMNS = {"snapshots": {"pack"}, "analysis_runs": {"input_json", "result_json"},
+                     "reports": {"abstract", "authors_json"}}
+# Filled in bulk by searches; only changes made as part of a recorded operation are logged.
+BULK = {"reports", "record_report"}
+current_event: contextvars.ContextVar[int | None] = contextvars.ContextVar("evidencedesk_event", default=None)
+
+
 def now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -144,15 +267,63 @@ class DB:
         self.path = str(path or data_dir() / "evidencedesk.db")
         self._local = threading.local()
         self._lock = threading.RLock()
+        self._ready = False
+        self._back_up_before_upgrade()
         with self.conn() as c:
             c.executescript(SCHEMA)
+            c.executescript(SCHEMA_V2)
+            for table, cols in NEW_COLUMNS.items():
+                have = {r["name"] for r in c.execute(f"PRAGMA table_info({table})")}
+                for col in cols:
+                    if col.split()[0] not in have:
+                        c.execute(f"ALTER TABLE {table} ADD COLUMN {col}")
+            self._track(c)
+        self._ready = True
+
+    def _back_up_before_upgrade(self) -> None:
+        """A database written by 0.1 is copied once, next to itself, before the new tables are added."""
+        p = Path(self.path)
+        if not p.exists() or not p.stat().st_size:
+            return
+        old = sqlite3.connect(self.path, timeout=30)
+        try:
+            names = {r[0] for r in old.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            copy = p.with_name(p.stem + ".before-0.2.db")
+            if "reviews" in names and "events" not in names and not copy.exists():
+                part = copy.with_suffix(".part")
+                dst = sqlite3.connect(part)
+                with dst:
+                    old.backup(dst)
+                dst.close()
+                part.rename(copy)
+        finally:
+            old.close()
 
     def _connect(self) -> sqlite3.Connection:
         c = sqlite3.connect(self.path, timeout=30, check_same_thread=False)
         c.row_factory = sqlite3.Row
         c.execute("PRAGMA foreign_keys=ON")
         c.execute("PRAGMA busy_timeout=30000")
+        c.execute("PRAGMA recursive_triggers=ON")  # so a row replaced by INSERT OR REPLACE is logged as deleted
+        if self._ready:
+            self._track(c)
         return c
+
+    def _track(self, c: sqlite3.Connection) -> None:
+        """Temporary triggers: they live in this connection only, so other programs reading the file are unaffected."""
+        c.create_function("ed_event", 0, lambda: current_event.get())
+        for t in TRACKED:
+            cols = [r["name"] for r in c.execute(f"PRAGMA table_info({t})")]
+            keep = [x for x in cols if x not in UNTRACKED_COLUMNS.get(t, ())]
+            old, new = ("json_object(" + ",".join(f"'{x}',{side}.{x}" for x in keep) + ")" for side in ("OLD", "NEW"))
+            changed = " OR ".join(f"OLD.{x} IS NOT NEW.{x}" for x in keep)
+            only = "ed_event() IS NOT NULL" if t in BULK else "1"
+            for kind, when, a, b, row in (("insert", f"WHEN {only}", "NULL", new, "NEW"),
+                                          ("update", f"WHEN {only} AND ({changed})", old, new, "NEW"),
+                                          ("delete", f"WHEN {only}", old, "NULL", "OLD")):
+                c.execute(f"CREATE TEMP TRIGGER IF NOT EXISTS track_{t}_{kind} AFTER {kind.upper()} ON main.{t} {when} BEGIN "
+                          f"INSERT INTO changes (event_id, tbl, row_id, kind, old_json, new_json) "
+                          f"VALUES (ed_event(), '{t}', {row}.rowid, '{kind}', {a}, {b}); END")
 
     @contextmanager
     def conn(self):

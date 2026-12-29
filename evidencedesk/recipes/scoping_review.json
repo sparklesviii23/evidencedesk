@@ -1,0 +1,110 @@
+{
+ "id": "scoping_review",
+ "version": 1,
+ "name": "Scoping review",
+ "for": "What has been studied, how, and where are the holes?",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "studio"
+ ],
+ "pools": [],
+ "tools": [],
+ "checklist": "PRISMA-ScR (scoping)",
+ "steps": [
+  {
+   "id": "question",
+   "title": "Set the question",
+   "how": "setup_review or protocol: question, criteria with required and optional elements, exclusion reasons, how many reviewers. Write down with note() why each limit was chosen.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "search",
+   "title": "Search the databases",
+   "how": "plan_search shows what each source will really run. Test the query against the known papers with op('benchmark_recall'). Then search(..., wait=120). Look at op('saturation') before deciding that the search is finished.",
+   "needs": [
+    "question"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "fulltext",
+   "title": "Get the full texts",
+   "how": "fulltext starts the job. Papers that cannot be fetched are for a person to add: list them in a note.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "ft_screen",
+   "title": "Read the full texts",
+   "how": "batch(review_id, 'ft'). An exclusion needs a reason and the passage that shows it.",
+   "needs": [
+    "fulltext"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Describe every study",
+   "how": "take with facts only: design, setting, country, years, people, number, test, device, funding. No pooling and no appraisal in a scoping review unless the question asks for it.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "map",
+   "title": "Draw the map",
+   "how": "claim for what is well covered, op('add_gap') for what is not, then op('figure', {kind:'gaps'}) and op('figure', {kind:'timeline'}).",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Write it up",
+   "how": "write(kind='manuscript').",
+   "needs": [
+    "map"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "write"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "map of the evidence",
+  "timeline",
+  "manuscript"
+ ]
+}

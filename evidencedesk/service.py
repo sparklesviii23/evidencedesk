@@ -831,3 +831,14 @@ def _failed_concepts(expr, rec):
 # ----------------------------------------------------------------------------- audit
 def audit_log(review_id, limit=200) -> list[dict]:
     return db().q("SELECT * FROM audit_log WHERE review_id=? ORDER BY id DESC LIMIT ?", (_id(review_id), limit))
+
+
+# ----------------------------------------------------------------------------- 0.2: research operations and the ledger
+from . import research as _research  # noqa: E402
+from .ledger import recorded as _recorded  # noqa: E402
+
+for _name in _research.NEW_OPERATIONS + ["finals"]:
+    globals()[_name] = getattr(_research, _name)
+for _name in _research.RECORDED:
+    globals()[_name] = _recorded(globals()[_name], lambda: db())
+del _name

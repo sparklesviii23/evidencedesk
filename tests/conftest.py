@@ -16,7 +16,7 @@ def home(monkeypatch):
     from evidencedesk import credentials, service
     credentials._cache.clear()
     from evidencedesk.db import DB
-    service.set_db(DB(Path(d) / "t.db"))
+    service.set_db(DB(Path(d) / "evidencedesk.db"))
     yield Path(d)
     service.set_db(None)
 

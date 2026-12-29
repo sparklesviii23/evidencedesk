@@ -72,13 +72,14 @@ class RetryPolicy:
 
 
 def request(method: str, url: str, *, source: str, per_sec: float = 3.0, policy: RetryPolicy | None = None,
-            on_retry=None, expect_json: bool = False, **kw) -> httpx.Response:
+            on_retry=None, expect_json: bool = False, deadline: float | None = None, **kw) -> httpx.Response:
+    """deadline: seconds for one whole answer. A server that sends a few bytes now and then never trips the ordinary timeout."""
     policy = policy or RetryPolicy()
     last: Exception | None = None
     for attempt in range(1, policy.attempts + 1):
         _limiter.wait(source, per_sec)
         try:
-            r = client().request(method, url, **kw)
+            r = client().request(method, url, **kw) if deadline is None else _within(deadline, method, url, **kw)
         except (httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError) as e:
             last = SourceError(f"{type(e).__name__}: {e}", "network", retryable=True)
         else:
@@ -109,6 +110,18 @@ def request(method: str, url: str, *, source: str, per_sec: float = 3.0, policy:
         _sleep(attempt, policy, None, on_retry, source, last)
     assert last is not None
     raise last
+
+
+def _within(seconds: float, method: str, url: str, **kw) -> httpx.Response:
+    end, parts = time.monotonic() + seconds, []
+    kw.setdefault("timeout", httpx.Timeout(min(seconds, 60.0), connect=min(seconds, 20.0)))
+    with client().stream(method, url, **kw) as r:
+        for part in r.iter_bytes():
+            parts.append(part)
+            if time.monotonic() > end:
+                raise httpx.ReadTimeout(f"no complete answer in {seconds:.0f} s")
+        r._content = b"".join(parts)
+    return r
 
 
 def _sleep(attempt, policy, retry_after, on_retry, source, err):

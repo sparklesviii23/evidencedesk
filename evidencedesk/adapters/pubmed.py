@@ -207,11 +207,15 @@ def parse_pubmed_xml(xml: bytes) -> list[dict]:
                     if pd is not None:
                         mo = _text(pd.find("Month"))
                         rec["pub_date"] = " ".join(x for x in [y, mo, _text(pd.find("Day"))] if x)
+            elif (book := a.find("Book")) is not None:
+                rec["journal"] = _text(book.find("Publisher/PublisherName"))
+                y = _text(book.find("PubDate/Year"))
+                rec["year"] = int(y) if y and y.isdigit() else None
             rec["pages"] = _text(a.find(".//Pagination/MedlinePgn"))
             for eid in a.findall("ELocationID"):
                 if eid.get("EIdType") == "doi":
                     rec["doi"] = norm_doi(_text(eid))
-            rec["pub_types"] = [_text(p) for p in a.findall(".//PublicationTypeList/PublicationType") if _text(p)]
+            rec["pub_types"] = [_text(p) for p in a.findall(".//PublicationTypeList/PublicationType") + a.findall("PublicationType") if _text(p)]
             rec["language"] = _text(a.find("Language"))
             for db in a.findall(".//DataBankList/DataBank"):
                 if (_text(db.find("DataBankName")) or "").lower().startswith("clinicaltrials"):

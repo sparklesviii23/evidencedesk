@@ -1,0 +1,137 @@
+{
+ "id": "living_update",
+ "version": 1,
+ "name": "Bring a review up to date",
+ "for": "A finished review, and new papers have come out.",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "laboratory",
+  "studio"
+ ],
+ "pools": [],
+ "tools": [],
+ "checklist": "PRISMA 2020",
+ "steps": [
+  {
+   "id": "version_before",
+   "title": "Keep the state before",
+   "how": "version(review_id, keep='Before the update'). Everything later is compared with this.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "search",
+   "title": "Run the search again",
+   "how": "op('rerun_saved_query') or op('watch_search') to repeat it from now on. op('run_diff') shows what is new.",
+   "needs": [
+    "version_before"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "fulltext",
+   "title": "Get the full texts",
+   "how": "fulltext starts the job. Papers that cannot be fetched are for a person to add: list them in a note.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "ft_screen",
+   "title": "Read the full texts",
+   "how": "batch(review_id, 'ft'). An exclusion needs a reason and the passage that shows it.",
+   "needs": [
+    "fulltext"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Take the new results out",
+   "how": "take, in the same way as the review did before.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "check",
+   "title": "Look for what does not fit",
+   "how": "check. Fix what is wrong in what was entered. flag what a person must judge: abstract against tables, changed outcomes, overlapping patients, maker involvement.",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "pool",
+   "title": "Run every stale analysis again",
+   "how": "pool(review_id) marks analyses whose numbers changed. Run each again with the same settings.",
+   "needs": [
+    "check"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "compare",
+   "title": "See what moved",
+   "how": "version(review_id, before='Before the update') lists changed estimates, claims and the paragraphs that rest on them.",
+   "needs": [
+    "pool"
+   ],
+   "space": "observatory"
+  },
+  {
+   "id": "claims",
+   "title": "Revise the claims",
+   "how": "claim(claim_id=...) for each one that moved, with new grades.",
+   "needs": [
+    "compare"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Revise the document",
+   "how": "write: change only the paragraphs that compare listed.",
+   "needs": [
+    "claims"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "write"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "what changed and why",
+  "revised document"
+ ]
+}

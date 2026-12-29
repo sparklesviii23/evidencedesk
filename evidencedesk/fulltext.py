@@ -30,6 +30,7 @@ from .db import DB, data_dir, loads, now
 from .http import RetryPolicy, SourceError, download, request
 
 FT_RETRY = RetryPolicy(attempts=2, base=1.5, cap=10)
+EXTRAS_RETRY = RetryPolicy(attempts=1)  # the bundle is built on demand and can hang; the text is already here by then
 PMC_S3 = "https://pmc-oa-opendata.s3.amazonaws.com/"
 
 
@@ -131,14 +132,14 @@ def retrieve(db: DB, review_id: int, report_id: int, routes: list[str] | None = 
     if rep["report_kind"] != "registry":
         if "pmc_cloud" in want:
             if pmcid:
-                _pmc_cloud(db, review_id, report_id, pmcid, got)
+                _pmc_cloud(db, review_id, report_id, pmcid, got, media="europepmc_supplements" in want)  # figures and supplements are asked for together
             else:
                 _attempt(db, report_id, "pmc_cloud", None, "skipped", None, "no PMCID")
         if "europepmc_xml" in want and not got["xml"]:
             if pmcid:
                 url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
                 try:
-                    r = request("GET", url, source="europepmc", per_sec=8, policy=FT_RETRY)
+                    r = request("GET", url, source="europepmc", per_sec=8, policy=FT_RETRY, deadline=40)
                     if b"<article" in r.content[:5000]:
                         fid = save_file(db, review_id, report_id, r.content, f"{pmcid}.xml", "xml",
                                         "application/xml", "europepmc_xml", url)
@@ -153,10 +154,13 @@ def retrieve(db: DB, review_id: int, report_id: int, routes: list[str] | None = 
                              "not in the Europe PMC open-access subset (HTTP %s)" % e.http_status if na else str(e))
             else:
                 _attempt(db, report_id, "europepmc_xml", None, "skipped", None, "no PMCID")
+        if got["xml"]:  # readable now; the extras may take a while
+            extract(db, review_id, report_id, got["xml"])
+            _ft_status(db, report_id)
         if "europepmc_supplements" in want and pmcid:
             url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/supplementaryFiles"
             try:
-                r = request("GET", url, source="europepmc", per_sec=8, policy=FT_RETRY)
+                r = request("GET", url, source="europepmc", per_sec=8, policy=EXTRAS_RETRY, deadline=30)
                 if r.content[:2] == b"PK":
                     fid = save_file(db, review_id, report_id, r.content, f"{pmcid}_supplementary.zip",
                                     "supplement_bundle", "application/zip", "europepmc_supplements", url)
@@ -171,7 +175,7 @@ def retrieve(db: DB, review_id: int, report_id: int, routes: list[str] | None = 
                 _attempt(db, report_id, "europepmc_supplements", url, "not_available" if e.kind == "not_found"
                          else "error", e.http_status, str(e))
         pdf_sources = []
-        if got.get("pmc_pdf_url"):
+        if got.get("pmc_pdf_url") and (not got["xml"] or want & {"unpaywall_pdf", "openalex_pdf", "crossref_tdm"}):  # asked only for text, and the text is here
             pdf_sources.append(("pmc_cloud_pdf", got["pmc_pdf_url"], got.get("pmc_license")))
         if "unpaywall_pdf" in want and doi:
             try:
@@ -230,7 +234,7 @@ def retrieve(db: DB, review_id: int, report_id: int, routes: list[str] | None = 
 
     got.pop("pmc_pdf_url", None)
     got.pop("pmc_license", None)
-    for k in ("xml", "pdf", "registry"):
+    for k in ("pdf", "registry"):
         if got[k]:
             extract(db, review_id, report_id, got[k])
     for f in db.q("SELECT id FROM files WHERE report_id=? AND kind='supplement' AND id NOT IN "
@@ -258,7 +262,7 @@ def _media_kind(name: str) -> tuple[str, str]:
     return ("supplement" if ext in EXTRACTABLE else "supplement_other"), mime
 
 
-def _pmc_cloud(db, review_id, report_id, pmcid, got) -> None:
+def _pmc_cloud(db, review_id, report_id, pmcid, got, media=True) -> None:
     """PMC Cloud Service on AWS Open Data: list versions, read metadata JSON, fetch JATS XML (+ PDF url)."""
     listing = f"{PMC_S3}?list-type=2&prefix={pmcid}."
     try:
@@ -288,10 +292,10 @@ def _pmc_cloud(db, review_id, report_id, pmcid, got) -> None:
     pdf_url = (meta.get("pdf_url") or "").split("?")[0].replace("s3://pmc-oa-opendata/", PMC_S3)
     if pdf_url:
         got["pmc_pdf_url"], got["pmc_license"] = pdf_url, lic
-    for m in meta.get("media_urls") or []:
+    for m in (meta.get("media_urls") or []) if media else []:
         mu = m.split("?")[0].replace("s3://pmc-oa-opendata/", PMC_S3)
         try:
-            mr = request("GET", mu, source="pmc_cloud", per_sec=5, policy=FT_RETRY)
+            mr = request("GET", mu, source="pmc_cloud", per_sec=5, policy=FT_RETRY, deadline=60)
             nm = mu.rsplit("/", 1)[-1]
             kind, mime = _media_kind(nm)
             save_file(db, review_id, report_id, mr.content, ("fig_" if kind == "figure_image" else "suppl_") + nm, kind,
@@ -466,14 +470,14 @@ def _jats_segments(data: bytes) -> list[dict]:
             secs = [_t(s.find("title")) for s in p.iterancestors("sec") if s.find("title") is not None]
             label = "Abstract" + (" > " + " > ".join(reversed(secs)) if secs else "")
             segs.append({"section": label, "kind": "abstract", "text": _t(p), "location": f"{label} ¶{k + 1}"})
-    body = root.find(".//body")
-    if body is not None:
-        counters: dict[str, int] = {}
-        for el in body.iter("p", "table-wrap", "fig"):
+    body, counters = root.find(".//body"), {}
+    # author manuscripts keep their figures and tables after the text, in a group of their own
+    for part in ([body] if body is not None else []) + root.findall(".//floats-group"):
+        for el in part.iter("p", "table-wrap", "fig"):
             if el.tag == "p" and any(a.tag in ("table-wrap", "fig", "caption") for a in el.iterancestors()):
                 continue
             secs = [_t(s.find("title")) for s in el.iterancestors("sec") if s.find("title") is not None]
-            path = " > ".join(reversed(secs)) or "Body"
+            path = " > ".join(reversed(secs)) or ("Body" if part is body else "Figures and tables")
             if el.tag == "p":
                 counters[path] = counters.get(path, 0) + 1
                 segs.append({"section": path, "kind": "p", "text": _t(el), "location": f"{path} ¶{counters[path]}"})

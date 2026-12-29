@@ -1,0 +1,184 @@
+{
+ "id": "claims_library",
+ "version": 1,
+ "name": "Clinical claims library and brief",
+ "for": "What can be said about a technology, how surely, and is a hospital ready to use it?",
+ "spaces": [
+  "observatory",
+  "archive",
+  "nucleus",
+  "laboratory",
+  "studio"
+ ],
+ "pools": [
+  "accuracy",
+  "proportion",
+  "time"
+ ],
+ "tools": [
+  "QUADAS-2",
+  "JBI case series"
+ ],
+ "checklist": "AI use",
+ "steps": [
+  {
+   "id": "question",
+   "title": "Set the question",
+   "how": "setup_review or protocol: question, criteria with required and optional elements, exclusion reasons, how many reviewers. Write down with note() why each limit was chosen.",
+   "needs": [],
+   "space": "observatory"
+  },
+  {
+   "id": "known",
+   "title": "Collect papers that must be found",
+   "how": "Name 3 to 10 papers any good search has to find, and import them with op('import_records'). They test the search in the next step.",
+   "needs": [
+    "question"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "search",
+   "title": "Search the databases",
+   "how": "plan_search shows what each source will really run. Test the query against the known papers with op('benchmark_recall'). Then search(..., wait=120). Look at op('saturation') before deciding that the search is finished.",
+   "needs": [
+    "known"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "dedup",
+   "title": "Settle duplicates",
+   "how": "dedup lists pairs that might be one paper or one study.",
+   "needs": [
+    "search"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "screen",
+   "title": "Read titles and abstracts",
+   "how": "batch and decide until none are left. Include when unsure. Several agents can work at once.",
+   "needs": [
+    "dedup"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "fulltext",
+   "title": "Get the full texts",
+   "how": "fulltext starts the job. Papers that cannot be fetched are for a person to add: list them in a note.",
+   "needs": [
+    "screen"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "ft_screen",
+   "title": "Read the full texts",
+   "how": "batch(review_id, 'ft'). An exclusion needs a reason and the passage that shows it.",
+   "needs": [
+    "fulltext"
+   ],
+   "space": "archive"
+  },
+  {
+   "id": "take",
+   "title": "Take the evidence out",
+   "how": "take: facts with funding and maker involvement, accuracy, time to result, cost, change in treatment, each with its passage. Appraise each study.",
+   "needs": [
+    "ft_screen"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "check",
+   "title": "Look for what does not fit",
+   "how": "check. Fix what is wrong in what was entered. flag what a person must judge: abstract against tables, changed outcomes, overlapping patients, maker involvement.",
+   "needs": [
+    "take"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "pool",
+   "title": "Pool where it is fair to",
+   "how": "pool only studies that asked the same question with a comparable reference standard. Then whatif, without the maker's own studies.",
+   "needs": [
+    "check"
+   ],
+   "space": "laboratory"
+  },
+  {
+   "id": "claims",
+   "title": "Write the claims",
+   "how": "One careful sentence each, sorted by area of use and kind of evidence. Write in avoid what must not be claimed.",
+   "needs": [
+    "pool"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "grade",
+   "title": "Judge how certain each claim is",
+   "how": "claim(..., grade=...). Answer every doubt the tool raises, or say why it does not apply.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "gaps",
+   "title": "Name what is not known",
+   "how": "op('add_gap') for each question the evidence leaves open; op('gap_map') shows empty places.",
+   "needs": [
+    "claims"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "adoption",
+   "title": "Ask what a hospital still needs",
+   "how": "op('assess_adoption') for each use: clinical evidence, workflow, staff, quality control, data, approval, cost.",
+   "needs": [
+    "grade"
+   ],
+   "space": "nucleus"
+  },
+  {
+   "id": "write",
+   "title": "Write the white paper and the brief",
+   "how": "write(kind='white_paper') for specialists and write(kind='clinical_brief') for busy readers, from the same claims. Then a plain summary.",
+   "needs": [
+    "adoption",
+    "gaps"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "ai",
+   "title": "Record how AI was used",
+   "how": "op('reporting_checklist') with 'AI use': what agents did, what a person checked, what went wrong. op('evaluate_agents') has the numbers.",
+   "needs": [
+    "write"
+   ],
+   "space": "studio"
+  },
+  {
+   "id": "version",
+   "title": "Keep this version",
+   "how": "version(review_id, keep=...). note() what the next agent must know.",
+   "needs": [
+    "ai"
+   ],
+   "space": "observatory"
+  }
+ ],
+ "deliverables": [
+  "claims library in Excel",
+  "evidence and readiness maps",
+  "white paper",
+  "two-page brief",
+  "record of AI use"
+ ]
+}
