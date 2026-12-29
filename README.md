@@ -300,7 +300,7 @@ Keys for licensed databases go to the system keychain, or to a file only its own
 It needs macOS or Linux, Python 3.12 or 3.13, and [uv](https://docs.astral.sh/uv/) or pip.
 
 ```bash
-git clone -b observatory https://github.com/sparklesviii23/evidencedesk.git
+git clone https://github.com/sparklesviii23/evidencedesk.git
 cd evidencedesk
 uv venv --python 3.13 .venv
 uv pip install -e ".[dev]"
@@ -429,6 +429,8 @@ tests/                71 tests with invented papers, no network
 ```
 
 </details>
+
+The first version, with its old page, is on the [`v0.1`](https://github.com/sparklesviii23/evidencedesk/tree/v0.1) branch.
 
 [MIT license](LICENSE). The fonts Quicksand and Manrope are under the [SIL Open Font License](evidencedesk/static/fonts/OFL.txt).
 
