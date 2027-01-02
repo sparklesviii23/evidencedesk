@@ -175,3 +175,55 @@ def test_sibling_conditions_are_preserved(tmp_path):
         assert list(ctx["condition_labels"].values()) == ["Error (training)", "Error (test)"]
         assert any("unseen data" in text for text in ctx["checks"])
         assert len(ctx["row_context"]) == 1
+
+
+def test_mixed_column_scope_and_disagreement(tmp_path):
+    headers = ["Statistic", "East", "West"]
+    data = table("Autumn", headers, [["Yield", "60", "61"]])
+    data += table("Spring and autumn", headers, [["Condition", "Spring", "Autumn"], ["Yield", "50", "62"]])
+    xml = (
+        "<article><front><article-meta><article-title>Mountain ecology</article-title></article-meta></front><body>"
+        + data
+        + "</body></article>"
+    )
+    compiler.compile_bytes(xml.encode(), "field.xml", tmp_path / "field.xml.edc")
+    db = tmp_path / "field.db"
+    facts.build(tmp_path, db)
+    with facts.connect(db) as con:
+        p = semantic.Parser(con)
+        a = p.answer("In the autumn table, what yield was reported for East?")
+        assert a["value"] == "60" and "related_tables" not in a
+        b = p.answer("In the autumn table, what yield was reported for West?")
+        assert b["value"] == "61" and b["related_tables"][0]["value"] == "62"
+        assert b["related_tables"][0]["context"]["column_conditions"] == [["Condition", "Spring", "Autumn"]]
+        assert p.answer("In the spring table, what yield was reported for West?")["value"] is None
+
+
+def test_source_defect_preserved_and_flagged(tmp_path):
+    from evidencedesk import fact_query
+
+    data = table(
+        "Yield",
+        ["Site", "Autumn", "Spring"],
+        [["Maple", "13.50(+0.23", "4.1(+0.7"], ["Ash", "11.40(+0.20)", "1"], ["Oak", "14.50(+0.33)", "2"]],
+    )
+    xml = (
+        "<article><front><article-meta><article-title>Mountain ecology</article-title></article-meta></front><body>"
+        + data
+        + "</body></article>"
+    )
+    compiler.compile_bytes(xml.encode(), "field.xml", tmp_path / "field.xml.edc")
+    db = tmp_path / "field.db"
+    facts.build(tmp_path, db)
+    with facts.connect(db) as con:
+        p = semantic.Parser(con)
+        a = p.answer("In the mountain ecology study, what was autumn for Maple minus Ash?")
+        assert a["value"] == "2.10" and a["needs_review"]
+        assert a["evidence"][0]["literal"] == "13.50(+0.23"
+        assert "Unclosed" in a["context"]["checks"][-1]
+        t = {"A": facts.table(con, "field:1")}
+        with pytest.raises(ValueError):
+            fact_query.calculate(con, t, "A1C2")
+        for a in ["A1C3", "A1C2.second", "A1C2.spread"]:
+            with pytest.raises(ValueError):
+                fact_query.calculate(con, t, a, allow_leading=True)

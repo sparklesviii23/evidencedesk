@@ -58,6 +58,7 @@ ALIASES = {
     "lowest": "minimum",
     "largest": "maximum",
     "smallest": "minimum",
+    "batteries": "battery",
 }
 PHRASES = {
     r"u\.s": "us",
@@ -89,7 +90,7 @@ reports shown listed list recorded printed presented table study paper article a
 database survey comparison model measure measured value values result reading observations available
 score point points percentage sign number alone low high achieve reach covered method algorithm
 content concentration group sample compared compare respectively than goes observed follow
-calculate compute obtain tell me show find recorded measurement read indicate use given
+calculate compute obtain tell me show find recorded measurement read indicate use given column row
 """.split()  # noqa: SIM905
 )
 GLUE = set("a an as by in on at for of to with from is was were the and".split())  # noqa: SIM905
@@ -181,7 +182,7 @@ def segments(q, topic):
         flags=re.IGNORECASE,
     )
     q = re.sub(
-        r"\bin (?:the )?(?:(?!\bin\b)[^,?]){1,94}?\b(?:study|paper|article|survey|analysis|comparison|database|dataset|table|data|model)\b",
+        r"\bin (?:the )?(?:(?!\bin\b)[^,?]){1,94}?\b(?:study|paper|article|survey|analysis|comparison|review|database|dataset|table|data|model)\b",
         strip_topic,
         q,
         flags=re.IGNORECASE,
@@ -243,6 +244,12 @@ def select(labels, chunks, title, *, pair=False, trace=None):
             ambiguous.append(set(options))
         if len(options) == 1 and options[0] not in selected:
             selected.append(options[0])
+    if not selected and len(ambiguous) > 1:
+        common_options = set.intersection(*ambiguous)
+        if len(common_options) == 1:
+            selected = list(common_options)
+            if trace is not None:
+                trace.append("Matched the shared measurement and condition across both operands")
     if not selected or any(not group.intersection(selected) for group in ambiguous):
         raise ValueError("missing or ambiguous label")
     return selected
@@ -383,6 +390,8 @@ def plan(t, q, op, topic, trace=None):
         raise ValueError("table has no selectable labels")
     row_vocab, col_vocab = set().union(*rows.values()), set().union(*columns.values())
     unknown = terms - topic - row_vocab - col_vocab - set(words(t["headers"][0])) - FILLER - OPERATORS
+    if "count" in unknown and terms & row_vocab & {"tp", "tn", "fp", "fn"}:
+        unknown.remove("count")
     unbound = (set.union(*chunks) & {"after", "before", "low", "high"}) - row_vocab - col_vocab
     if "±" in q:
         unbound.discard("after")
@@ -429,10 +438,40 @@ def plan(t, q, op, topic, trace=None):
 
 
 SCOPE = re.compile(r'\b(?:in|using|from) the ((?:(?!\bin\b)[^,?"“]){2,85}?) table\b', re.IGNORECASE)
+DESCRIPTOR = re.compile(
+    r"^(?:type of |type$|group$|arm$|condition$|setting$|dataset$|configuration$|feature set$|treatment$)",
+    re.IGNORECASE,
+)
 CONDITION = re.compile(
     r"\b(?:train(?:ing)?|test(?:ing)?|validation|holdout|baseline|before|after|follow.up|pre|post|adjusted|unadjusted)\b",
     re.IGNORECASE,
 )
+
+
+def scope_rows(t):
+    """Some tables assign different cohorts or feature sets to each column."""
+    for row in t["body"]:
+        cells = [c[0] for c in row]
+        if (
+            DESCRIPTOR.match(cells[0])
+            and len(set(cells[1:])) > 1
+            and all(re.search(r"[^\W\d_]", s) for s in cells[1:])
+        ):
+            yield cells
+
+
+def check_scope(t, q, expr):
+    """An explicit table topic also constrains each requested column."""
+    for match in SCOPE.finditer(q):
+        requested = set(words(match[1])) - GLUE
+        columns = [int(c) for c in re.findall(r"C(\d+)", expr)]
+        for row in scope_rows(t):
+            mask = [requested <= set(words(v)) for v in row[1:]]
+            if any(mask) and not all(mask):
+                if not all(mask[c - 2] for c in columns):
+                    raise ValueError("the column describes a different condition")
+                return True
+    return False
 
 
 def scoped_question(t, q, trace):
@@ -525,6 +564,9 @@ class Parser:
                         literal = True
                     except ValueError:
                         expr, rows = plan(t, question, op, self.topics[source], trace)
+                mixed = check_scope(t, q, expr)
+                if mixed:
+                    trace.append("Condition applies to selected columns only")
             except ValueError as e:
                 if source == candidates[0][0]:
                     reason = str(e)
@@ -537,12 +579,15 @@ class Parser:
 
     def evaluate(self, t, expr, rows, op):
         tables = {"A": t}
-        answer = fact_query.calculate(self.db, tables, expr)
+        answer = fact_query.calculate(self.db, tables, expr, allow_leading=True)
         if op == "gap" and answer["value"].startswith("-"):
-            answer = fact_query.calculate(self.db, tables, "-".join(reversed(expr.split("-"))))
+            answer = fact_query.calculate(
+                self.db, tables, "-".join(reversed(expr.split("-"))), allow_leading=True
+            )
         ctx = fact_query.context(self.db, t, rows, all_qualifications=True)
         ctx["title"] = t["title"]
         ctx["headers"] = t["headers"]
+        ctx["column_conditions"] = list(scope_rows(t))
         # Study splits may be printed in sibling row names instead of headers.
         ctx["condition_labels"] = {
             i: row[0][0] for i, row in enumerate(t["body"], 1) if CONDITION.search(row[0][0])
@@ -559,6 +604,10 @@ class Parser:
             ctx["checks"].append(
                 "A unit was not resolved. Check the printed labels and footnotes before interpreting the result."
             )
+        for cell in answer["evidence"]:
+            if "warning" in cell:
+                ctx["checks"].append(cell["address"] + " — " + cell["warning"])
+                answer["needs_review"] = True
         return {**answer, "operation": op, "context": ctx}
 
     def answer(self, q):
@@ -583,6 +632,30 @@ class Parser:
                 raise ValueError(reason)
             matches.sort(key=lambda hit: -hit[0])
             score, t, expr, rows, trace = matches[0]
+            # When the user explicitly names a table, prefer the dedicated
+            # table over a mixed-condition summary. Keep competing values visible.
+            if len(matches) > 1 and SCOPE.search(q):
+                same = [x for x in matches if x[0] >= 0.9 * score]
+                dedicated = [x for x in same if "Condition applies to selected columns only" not in x[4]]
+                if (
+                    len(same) > 1
+                    and len(dedicated) == 1
+                    and len({x[1]["paper"] for x in same}) == 1
+                    and any(s.startswith("Caption: ") for s in dedicated[0][4])
+                ):
+                    score, t, expr, rows, trace = dedicated[0]
+                    trace.append("Used the dedicated table for the requested condition")
+                    result["related_tables"] = []
+                    for _, other, formula, selected, _ in same:
+                        if other is t:
+                            continue
+                        try:
+                            result["related_tables"].append(self.evaluate(other, formula, selected, op))
+                        except ValueError as exc:
+                            result["related_tables"].append(
+                                {"source": other["source"], "unresolved": str(exc)}
+                            )
+                    matches = dedicated
             if len(matches) > 1 and matches[1][0] >= 0.9 * score:
                 tied = [item for item in matches if item[0] >= 0.9 * score]
                 comparable = len(tied) <= 4 and len({item[1]["paper"] for item in tied}) == 1

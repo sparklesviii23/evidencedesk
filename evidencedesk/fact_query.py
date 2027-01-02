@@ -66,7 +66,25 @@ def prompt(questions, catalog):
     return result
 
 
-def lookup(db, tables, address):
+def leading_cell(t, i, j):
+    """Keep only an intact leading number when the signed parenthesis is unclosed.
+
+    Require independent peers with the same notation. Never reconstruct or use
+    the damaged secondary value, or change the strict snapshot.
+    """
+    if not (1 <= i <= len(t["body"]) and 2 <= j <= len(t["headers"])):
+        return None
+    literal, ref = t["body"][i - 1][j - 1]
+    pattern = r"([−+-]?\d+\.\d+)\s*\([+−-]\d+\.\d+"
+    m = re.fullmatch(pattern, literal)
+    if not m or sum(bool(re.fullmatch(pattern + r"\)", r[j - 1][0])) for r in t["body"]) < 2:
+        return None
+    label = facts.measure_header(t["headers"][j - 1], t["body"][i - 1][0][0])
+    _, value, unit = next(facts.numbers(m[1], label))
+    return {"value": value, "unit": unit, "ref": ref}
+
+
+def lookup(db, tables, address, *, allow_leading=False):
     m = ADDRESS.fullmatch(address)
     if not m or m[1] not in tables:
         raise ValueError("unknown table or invalid reference")
@@ -77,6 +95,10 @@ def lookup(db, tables, address):
         "SELECT value,unit,ref FROM facts WHERE source=? AND r=? AND c=? AND part=?",
         (t["source"], i, j, part),
     ).fetchone()
+    flagged = False
+    if not row and allow_leading and part == "main":
+        row = leading_cell(t, i, j)
+        flagged = True
     if not row:
         raise ValueError("no unambiguous numeric component at " + address)
     value = Decimal(row["value"])
@@ -87,6 +109,13 @@ def lookup(db, tables, address):
     header = facts.measure_header(t["headers"][j - 1], t["body"][i - 1][0][0] if j > 1 else "")
     unit = next((u for p, _, u in facts.numbers(literal, header) if p == part), row["unit"])
     return value, {
+        **(
+            {
+                "warning": "Unclosed parenthesis in source. Only the intact leading number was used. Verify the cell before interpretation."
+            }
+            if flagged
+            else {}
+        ),
         "address": address,
         "source": t["source"],
         "ref": row["ref"],
@@ -99,13 +128,13 @@ def lookup(db, tables, address):
     }
 
 
-def calculate(db, tables, expr):
+def calculate(db, tables, expr, *, allow_leading=False):
     if not isinstance(expr, str) or len(expr) > 250:
         raise ValueError("missing or oversized expression")
     parts = re.split(r"([+\-/])", expr.replace(" ", ""))
     if "/" in parts and len(parts) != 3:
         raise ValueError("a ratio takes exactly two cells")
-    cells = [lookup(db, tables, a) for a in parts[::2]]
+    cells = [lookup(db, tables, a, allow_leading=allow_leading) for a in parts[::2]]
     units = {meta["unit"] for _, meta in cells}
     if len(units) != 1:
         raise ValueError("incompatible or missing units")
