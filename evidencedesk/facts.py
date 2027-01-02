@@ -261,22 +261,27 @@ def index_document(db, doc, counts):
                     counts["components"] += 1
 
 
-def build(source, out, store=None):
+def build(source, out, store=None, *, images=True):
     """Build a private snapshot. Only completed databases carry the version marker."""
+    from . import paper_checks
+
+    checks = paper_checks.Index(source, images)
     with compiler._create(out):
         pass
     db = sqlite3.connect(out)
     counts = Counter()
     try:
-        db.executescript(SCHEMA)
+        db.executescript(SCHEMA + paper_checks.SCHEMA)
         with db:
             for doc in compiled.documents(source):
                 if doc.format == "xml":
                     index_document(db, doc, counts)
                 else:
                     counts["other_formats"] += 1
-            if not counts["papers"]:
-                raise ValueError("no XML sources")
+                checks.inspect(db, doc)
+            if not checks.coverage:
+                raise ValueError("no XML or PDF sources")
+            checks.finish(db, counts)
             db.execute("CREATE INDEX claims_paper ON claims(paper)")
             if store:
                 from .evidence_store import VERSION, digest, open_store

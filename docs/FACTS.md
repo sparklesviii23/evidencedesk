@@ -12,6 +12,29 @@ Use the directory from `evidencedesk compile`. To include a previous review's sc
 
 Keep the database and output files private. They contain source excerpts. Choose new output names. When the papers change, rebuild into another file. A snapshot stays usable without the XML files, but you need the original archives to check context. Review the build counts. The index skips non-XML sources and flags unusable tables. An omitted table or search miss cannot establish a zero result.
 
+## Check a paper before reading it
+
+```bash
+evidencedesk facts audit article.pdf --question "Do any figure panels repeat?"
+evidencedesk facts audit article.xml --question "Are there any corrections or retractions?"
+evidencedesk facts audit facts.sqlite --paper PMC8521584
+evidencedesk facts audit facts.sqlite --question "Do the percentages add up?" --limit 10
+evidencedesk facts ask facts.sqlite "What was the memory usage of Co-BioNet in the low-quality sensor data paper?" --brief --expect '> 25'
+```
+
+For a single file, the tool uses temporary local storage. For a collection, run `facts build` once. It now includes these checks by default and stores findings in the private SQLite snapshot. Rebuild older snapshots once. PDF-only snapshots support audits. They have no XML tables for measurement questions. Match filenames such as `study.xml.edc` and `study.pdf.edc` or use the review manifest to associate PDFs with a single XML source. Ambiguous PDF associations stay separate. Use `--skip-images` to skip pixel analysis.
+
+An audit question selects a group of fixed tests. Use `papers_with_checks` to see how many papers had evidence for each group, and `coverage` for the total material analyzed or skipped. Zero matches on an untested group carries no information. Request more findings with `--offset` and `--limit`. The paper text and question never execute as code.
+
+* **Publication history.** The offline checks look for explicit retraction labels, forward links to notices and linked research misconduct findings in the attachments. They cannot see later publisher updates. Use the existing [citation checks](PAPERS.md) for a current registry lookup. A correction alone does not establish fraud.
+* **Numbers.** The XML checks test selected printed p-values, correlation coefficients, SDs, standard errors, interval order and counts paired with percentages. The percentage comparison allows half a unit in the last displayed digit. Verify weighting, rounding, notation and denominators against the source. These rules cannot verify raw observations.
+* **Figures.** Embedded PDF rasters are reduced to at most 1,600 pixels on the longest side. The checker matches local texture features and verifies translated or horizontally reflected patches using grayscale and detail correlations. Findings include the PDF hash, one-based page, PDF image object number, size and bounding boxes in original raster pixels from the top left. The correlation is a similarity measure. It is not a probability of fabrication.
+* **Coverage limits.** The tool skips vector drawings, small objects below 80 pixels on either side, common page backgrounds, images over 24 megapixels and objects beyond 50 eligible attempts per PDF. Exact raster comparisons omit masked content, small or very wide artwork, repeated placements on one page and images shared by eight or more papers. Repeated content can be a reused control, legitimate illustration or a graphical pattern. Different magnifications, rotations, synthetic images and incorrect sample labels can evade detection.
+
+An ordinary measurement answer carries `context.integrity`. Use `--brief` to keep just the result, formula, references and review fields for triage. Run the same question without that flag for source context. For one question, `--expect` takes one of `=`, `<`, `>`, `<=` or `>=` and a decimal number. It tests the printed scale without converting units. In the example above, a lookup of 27.62 GB satisfies the comparison. A matching number alone cannot verify the study. An ambiguous question returns `unresolved`.
+
+The [case report](../benchmarks/integrity/REPORT.md) gives examples of useful signals and missed issues.
+
 ## Ask in English offline
 
 Ask for one measurement or a calculation within a table. Include a few distinctive words from the study topic and name the groups and measure.

@@ -8,6 +8,8 @@ operations, about 140 of them, are reached through `op`.
 
 ## Reading with a small context
 
+Start with [`facts audit`](FACTS.md#check-a-paper-before-reading-it) on a local PDF, JATS XML or fact snapshot. Use `facts ask --brief` to triage an English measurement question. A signal points to material to inspect. Check coverage and follow references before relying on the result. A repeated region can be entirely legitimate. Keep corrections, retractions and possible measurement inconsistencies separate. Only a documented investigation can establish the reasons for a specific misconduct finding.
+
 For new numerical questions, start with the [local fact index](FACTS.md). Find a paper or table by literal text, inspect its labels, then use `facts compare` or `facts run`. Keep the references, units, footnotes and caveats attached. Open the original passage if a cell or interpretation is ambiguous. Model translation is opt-in.
 
 For offline queries across attachments, use the [paper compiler](COMPILER.md). Run `evidencedesk compile REVIEW --out DIR` in a private location. Inspect `evidencedesk compiled DIR --phrase "term" --limit 3` and check omitted matches and coverage warnings. Look in tables, captions and footnotes too. Open exact source context with `--ref`. Compiler references belong to the snapshot. Verify the quote in the review's `paper` index before using its reference with `take`.

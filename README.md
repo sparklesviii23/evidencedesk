@@ -254,6 +254,8 @@ For new comparisons, [query measurements by row and column](docs/FACTS.md). `evi
 
 For an English measurement question, try [`evidencedesk facts ask`](docs/FACTS.md#ask-in-english-offline). It uses labels, captions and footnotes to resolve ambiguous questions and returns cited cells with the calculation. When multiple readings fit, it can show each result separately. On the [last set of 100 new questions](benchmarks/resolve-1000/REPORT.md), it answered 93 correctly on first exposure, declined seven and passed 28 of 29 context checks with zero model calls. After fixes, the same set scored 100/100 and 29/29 on replay.
 
+To check a paper before using it, run [`evidencedesk facts audit paper.pdf`](docs/FACTS.md#check-a-paper-before-reading-it). It looks for repeated regions in figures. The offline index also checks XML publication notices and arithmetic and reuses the results for later questions. See [two retracted studies](benchmarks/integrity/REPORT.md) for what the checks found and missed.
+
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
 - **Papers are only read.** Instructions found inside a paper are not to be followed, and the tools say so.
@@ -418,7 +420,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                174 offline tests
+tests/                182 offline tests
 ```
 
 | | |
@@ -438,7 +440,7 @@ tests/                174 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 174 offline tests
+.venv/bin/python -m pytest tests -q                              # 182 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

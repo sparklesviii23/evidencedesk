@@ -187,6 +187,8 @@ def interval_checks(db, t, rows):
 
 
 def context(db, t, rows, *, all_qualifications=False):
+    from . import paper_checks
+
     paper = t["paper"]
     claims = [
         dict(r)
@@ -225,6 +227,7 @@ def context(db, t, rows, *, all_qualifications=False):
         )
     return {
         "source": t["source"],
+        "integrity": paper_checks.brief(db, paper),
         "sha256": t["sha"],
         "table_ref": t["ref"],
         "label": t["label"],
@@ -361,14 +364,24 @@ def configure(sub):
     b.add_argument("source")
     b.add_argument("--out", required=True)
     b.add_argument("--store", help="include historical notes matched by source checksum")
-    for action in ("find", "tables", "layout", "compare", "run", "notes", "ask"):
+    b.add_argument("--skip-images", action="store_true", help="skip raster checks in PDF attachments")
+    for action in ("find", "tables", "layout", "compare", "run", "notes", "ask", "audit"):
         p = commands.add_parser(action)
         p.add_argument("database")
+        if action == "audit":
+            p.add_argument("--paper", help="paper identifier in the snapshot")
+            p.add_argument("--question", help="select publication, number or figure checks in English")
+            p.add_argument("--limit", type=int, default=5)
+            p.add_argument("--offset", type=int, default=0)
         if action == "ask":
             group = p.add_mutually_exclusive_group(required=True)
             group.add_argument("question", nargs="?", help="one English measurement question")
             group.add_argument("--batch", help="JSON array of English questions")
             p.add_argument("--out", help="new private results file")
+            p.add_argument(
+                "--brief", action="store_true", help="return only the value, citations and review signals"
+            )
+            p.add_argument("--expect", help="verify a single printed-scale assertion such as '>= 12.5'")
         if action == "notes":
             p.add_argument("question", help="prior question ID")
         if action in ("find", "tables"):
@@ -396,9 +409,13 @@ def cli(args):
     if args.action == "ask":
         from .semantic import ask
 
-        return ask(args.database, args.question, args.batch, args.out)
+        return ask(args.database, args.question, args.batch, args.out, brief=args.brief, expect=args.expect)
     if args.action == "build":
-        return facts.build(args.source, args.out, args.store)
+        return facts.build(args.source, args.out, args.store, images=not args.skip_images)
+    if args.action == "audit":
+        from . import paper_checks
+
+        return paper_checks.audit_path(args.database, args.paper, args.question, args.limit, args.offset)
     if args.action == "run":
         return run_file(
             args.database,

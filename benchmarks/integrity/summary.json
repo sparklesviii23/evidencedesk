@@ -1,0 +1,158 @@
+{
+  "sources": {
+    "PONE0314544.pdf.edc": "7ec8f573dde92fadc29547754f1eefd888830f5d57cb35b915bc47d7dfe13ae1",
+    "PONE0314544.xml.edc": "64840dbef5ac60533003514e2ec34aba0cdd91887a23f32f715cabfa833b3d27",
+    "PMC8521584.pdf.edc": "7087a977c0175849e679045498e34c119469398ae877cfd5f5b2fd53b05e9c8c",
+    "PMC8521584.xml.edc": "a5d6272e547604c118e519302f62c7fdac61cc851402343b34de58717578cdc4"
+  },
+  "opencv": "4.14.0",
+  "pymupdf": "2.3",
+  "cold_case_build_seconds": 1.4235,
+  "cases": {
+    "PONE0314544": {
+      "images": {
+        "pages": 13,
+        "objects": 6,
+        "small": 1,
+        "shared_background": 1,
+        "attempted": 4,
+        "scanned": 4
+      },
+      "matches": [
+        {
+          "rule": "region-repeat",
+          "page": 6,
+          "xref": 199,
+          "size": [
+            2100,
+            1173
+          ],
+          "transform": "translation",
+          "boxes": [
+            [
+              1084,
+              80,
+              1258,
+              169
+            ],
+            [
+              1289,
+              35,
+              1463,
+              123
+            ]
+          ],
+          "patches": 25,
+          "median_correlation": 0.9566
+        },
+        {
+          "rule": "region-repeat",
+          "page": 6,
+          "xref": 199,
+          "size": [
+            2100,
+            1173
+          ],
+          "transform": "translation",
+          "boxes": [
+            [
+              1105,
+              241,
+              1239,
+              310
+            ],
+            [
+              1502,
+              163,
+              1635,
+              233
+            ]
+          ],
+          "patches": 14,
+          "median_correlation": 0.9475
+        }
+      ],
+      "publication": {
+        "retracted-label": 1
+      }
+    },
+    "PMC8521584": {
+      "images": {
+        "pages": 15,
+        "objects": 6,
+        "attempted": 6,
+        "scanned": 6
+      },
+      "matches": [],
+      "publication": {
+        "linked-misconduct-notice": 1,
+        "pdf-retracted-label": 1,
+        "retracted-label": 1,
+        "retraction-forward": 1
+      }
+    }
+  },
+  "synthetic": {
+    "original": 20,
+    "unmodified_with_hit": 0,
+    "copy": 20,
+    "copy_located": 20,
+    "mirrored": 20,
+    "mirrored_located": 20
+  },
+  "collection": {
+    "checks": [
+      "publication",
+      "numbers",
+      "images"
+    ],
+    "papers_with_checks": {
+      "publication": 1000,
+      "numbers": 244,
+      "images": 377
+    },
+    "papers": 1000,
+    "review_papers": 104,
+    "signals": {
+      "correction-forward": 16,
+      "count-percent": 7,
+      "identical-raster": 136,
+      "interval-order": 6,
+      "negative-spread": 3,
+      "p-value-range": 5,
+      "region-repeat": 290
+    },
+    "coverage": {
+      "xml": 1000,
+      "titles": 1000,
+      "pdf": 400,
+      "pages": 5496,
+      "objects": 5722,
+      "attempted": 3377,
+      "scanned": 3292,
+      "small_or_common_repeats": 293,
+      "small": 2066,
+      "p-value-range": 4040,
+      "masked": 134,
+      "skipped": 347,
+      "skipped_tables": 183,
+      "count-percent": 80,
+      "interval-order": 361,
+      "shared_background": 17,
+      "negative-spread": 337,
+      "same_page_repeats": 223
+    },
+    "interpretation": "Screening signals only. Missing evidence and no matches do not establish authenticity.",
+    "total_tokens": 0,
+    "model_calls": 0
+  },
+  "briefs": {
+    "trials": 11,
+    "papers": 1000,
+    "states": {
+      "no-signal": 896,
+      "review": 104
+    },
+    "median_seconds": 0.01173
+  }
+}

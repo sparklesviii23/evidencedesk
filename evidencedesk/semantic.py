@@ -602,6 +602,8 @@ class Parser:
                 self.db, tables, "-".join(reversed(expr.split("-"))), allow_leading=True
             )
         ctx = fact_query.context(self.db, t, rows, all_qualifications=True)
+        if ctx["integrity"]["state"] == "review":
+            answer["needs_review"] = True
         ctx["title"] = t["title"]
         ctx["headers"] = t["headers"]
         ctx["column_conditions"] = list(scope_rows(t))
@@ -699,13 +701,57 @@ class Parser:
             return {**result, "unresolved": str(e)}
 
 
-def ask(path, question, batch, out):
+def check_expectation(answer, expression):
+    """Compare the printed-scale result only. Never accept executable expressions."""
+    import operator
+    from decimal import Decimal
+
+    m = re.fullmatch(r"\s*(<=|>=|=|<|>)\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*", expression)
+    if len(expression) > 100 or not m:
+        raise ValueError("use one comparison operator and a number on the printed scale")
+    compare = {"<": operator.lt, "<=": operator.le, "=": operator.eq, ">=": operator.ge, ">": operator.gt}
+    value = answer["value"]
+    result = "unresolved"
+    if value is not None:
+        result = "matches" if compare[m[1]](Decimal(value), Decimal(m[2])) else "differs"
+    return {"operator": m[1], "expected": m[2], "printed_value": result}
+
+
+def compact_answer(a):
+    """A pointer to the full answer for triage. Never discard the review state."""
+    if a["value"] is None:
+        return {"value": None, "unresolved": a["unresolved"], "candidate_count": a.get("candidate_count", 0)}
+    ctx = a["context"]
+    return {
+        "value": a["value"],
+        "unit": a["unit"],
+        "source": ctx["source"],
+        "expression": a["expression"],
+        "cells": [e["ref"] for e in a["evidence"]],
+        "integrity": ctx["integrity"],
+        "needs_review": bool(
+            a.get("needs_review")
+            or a.get("related_tables")
+            or ctx["interval_flags"]
+            or ctx["integrity"]["state"] == "not-indexed"
+        ),
+        "context_omitted": True,
+    }
+
+
+def ask(path, question, batch, out, *, brief=False, expect=None):
+    if expect is not None and batch:
+        raise ValueError("--expect requires one measurement question")
     questions = json.loads(Path(batch).read_text(encoding="utf-8")) if batch else [question]
     if not isinstance(questions, list) or not 1 <= len(questions) <= 10000:
         raise ValueError("use a JSON array of 1–10,000 questions")
     with facts.connect(path) as db:
         parser = Parser(db)
         answers = [parser.answer(q) for q in questions]
+    if brief:
+        answers = [compact_answer(a) for a in answers]
+    if expect is not None:
+        answers[0]["comparison"] = check_expectation(answers[0], expect)
     summary = {
         "total_tokens": 0,
         "model_calls": 0,
