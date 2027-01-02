@@ -244,8 +244,10 @@ measured with `benchmark_recall`. For each missed record, EvidenceDesk diagnoses
 
 ## Agent access
 
-32 tools cover the whole path, and `op` reaches the other operations. Answers are short text, work is taken in
+34 tools cover the whole path, and `op` reaches the other operations. Answers are short text, work is taken in
 batches, and each answer ends with the likely next step. See [AGENT_GUIDE.md](AGENT_GUIDE.md).
+
+See [Paper search and cloud storage](PAPERS.md) for the reader profile, automatic registry checks, web intake, VM execution and encrypted backups. [Retrieval tests](PAPER_TESTS.md) cover cost and limitations.
 
 ## Keys and local access
 

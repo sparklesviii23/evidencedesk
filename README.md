@@ -234,13 +234,15 @@ Imports can be RIS, PubMed, BibTeX, CSV or EndNote XML files.
 <a id="agents"></a>
 <img src="docs/images/head-agents.webp" width="100%" alt="Agents">
 
-Agents bring the thinking. EvidenceDesk searches, stores, checks quotes and arithmetic, computes and draws. There are 32 tools for the whole path, and agents reach them in three ways.
+Agents bring the thinking. EvidenceDesk searches, stores, checks quotes and arithmetic, computes and draws. There are 34 tools for the whole path, and agents reach them in three ways.
 
 | | How | Good for |
 | :-- | :-- | :-- |
 | **MCP** | `evidencedesk-mcp` | Claude Code, Codex and other MCP clients |
 | **Shell** | `evidencedesk agent status 1` | Agents that can only run commands |
 | **REST** | `POST /api/agent/<tool>` | Everything else |
+
+Start with [a short passage and its source](docs/PAPERS.md). `evidencedesk agent paper 1 'keywords'` searches a review and checks citation metadata. `evidencedesk mcp --reader` exposes only that lookup. A [small benchmark](docs/PAPER_TESTS.md) compares the text returned by each approach.
 
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
@@ -406,12 +408,14 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                71 tests with invented papers, no network
+tests/                84 tests with invented papers, no network
 ```
 
 | | |
 | :-- | :-- |
 | [Agent guide](docs/AGENT_GUIDE.md) | Connecting an agent, the tools, what they take |
+| [Paper index and cloud backups](docs/PAPERS.md) | JSON Lines, citation flags, web intake, Codex Cloud, Google Drive and OneDrive |
+| [Retrieval measurements](docs/PAPER_TESTS.md) | Token counts, live tests and limitations |
 | [Search language](docs/QUERY_LANGUAGE.md) | How to write a search, and what each database supports |
 | [Reference](docs/REFERENCE.md) | Sources, duplicates, screening, full texts, statistics, exports |
 | [Keys for databases](docs/CREDENTIALS.md) | What each source needs and where to get it |
@@ -423,7 +427,7 @@ tests/                71 tests with invented papers, no network
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 71 tests with invented papers, no network
+.venv/bin/python -m pytest tests -q                              # 84 tests with invented papers, no network
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```
