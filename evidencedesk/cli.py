@@ -54,6 +54,15 @@ def main(argv=None):
     cq.add_argument("--limit", type=int, default=3)
     cq.add_argument("--offset", type=int, default=0)
     cq.add_argument("--all", action="store_true", help="all remaining hits, best redirected to a private file")
+    rb = sub.add_parser("read-batch", help="use one signed-in Codex thread for a batch of compiled XML questions")
+    rb.add_argument("source", help="compiled folder or XML .edc file")
+    rb.add_argument("questions", help="JSON file of prompts, requested fields and title filters")
+    rb.add_argument("--out", required=True, help="new private results file")
+    rb.add_argument("--model", help="Codex model (defaults to the configured model)")
+    rb.add_argument("--turns", type=int, default=3, help="maximum turns including the initial read")
+    rb.add_argument("--initial", type=int, default=3800, help="first-turn evidence characters per source")
+    rb.add_argument("--followup", type=int, default=6800, help="first follow-up characters per affected source")
+    rb.add_argument("--preview", action="store_true", help="save the initial prompt locally without model calls")
     cr = sub.add_parser("restore-source", help="recover one original file into a new path")
     cr.add_argument("source")
     cr.add_argument("--out", required=True)
@@ -81,6 +90,15 @@ def main(argv=None):
         faulthandler.register(signal.SIGUSR1, all_threads=True)  # `kill -USR1 <pid>` dumps all thread stacks
     except (AttributeError, OSError, ValueError):
         pass  # no such signal on this system, or no real stderr
+    if a.cmd == "read-batch":
+        from . import reading
+        try:
+            result = reading.run_file(a.source, a.questions, a.out, model=a.model, turns=a.turns, preview=a.preview,
+                                      initial=a.initial, followup=a.followup)
+            print(json.dumps(result, ensure_ascii=False))
+            return
+        except (ValueError, OSError, RuntimeError) as exc:
+            raise SystemExit(str(exc)) from None
     if a.cmd in {"compiled", "restore-source", "compile", "scan", "backup", "restore", "vm"}:
         from . import cloud
         try:

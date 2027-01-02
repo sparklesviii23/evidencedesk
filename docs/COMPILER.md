@@ -1,6 +1,6 @@
 # The Evidence Desk paper compiler
 
-Use this tool when a program can answer part of a question before an agent reads the evidence. It keeps acquired files locally, exposes typed nodes to Python, and lets the agent request a count, a particular passage, a table or the source. It makes no language model requests.
+Use this tool when a program can answer part of a question before an agent reads the evidence. It keeps acquired files locally, exposes typed nodes to Python, and lets the agent request a count, a particular passage, a table or the source. The `compile`, `compiled` and `restore-source` commands run offline. The optional [batch reader](#read-a-batch-in-one-codex-thread) can send selected excerpts to Codex.
 
 ## Compile a review
 
@@ -56,6 +56,42 @@ evidencedesk compiled DIR --packets --rule expanded --all --tables > with-tables
 Packet mode streams one JSON array per XML source. It skips other formats and rejects known gaps in a review manifest. The compact response is `[id, counts, total_paragraph_matches, [[ref, text], ...]]`. The ID comes from the archive filename. The five counts are table wrappers, figures, references, displayed formulas and table footers. A limit applies **per XML file** in this mode. Compare total matches with the length of the returned list before using it.
 
 The `statistics` rule matches five literal phrases about confidence intervals and non-significance. The `expanded` rule adds spelling and spacing variants. Both use a fixed lexical definition in [compiled.py](../evidencedesk/compiled.py). Neither recognizes every way a result can be stated. The optional fifth field contains tables whose header or data cells match the rule. Each has a table reference and ordered entries for labels, captions, row boundaries, cells with row and column spans, and notes. Rendering and inline markup remain in the source. Review the [1,000-paper benchmark](../benchmarks/compiler-1000/REPORT.md) for the cost and omissions of each approach.
+
+## Read a batch in one Codex thread
+
+Use `read-batch` for several related questions over compiled JATS XML articles. The thread retains context across turns within one command. A new invocation starts a fresh thread. Save a list like this as `questions.json`, adapting the title filters to your review.
+
+```json
+[
+  {
+    "id": "Q1",
+    "select": ["mirror therapy"],
+    "prompt": "Compare the pain reductions from baseline to week eight in the randomized trial.",
+    "fields": ["mirror arm reduction in points", "control arm reduction in points", "difference in reductions, mirror minus control"]
+  },
+  {
+    "id": "Q2",
+    "title_terms": ["randomized", "randomised", "protocol"],
+    "prompt": "Count titles containing either spelling of randomized, then exclude protocols.",
+    "fields": ["randomized or randomised", "randomized or randomised without protocol"]
+  }
+]
+```
+
+```bash
+evidencedesk read-batch ~/review-1-compiled questions.json --preview --out preview.json
+evidencedesk read-batch ~/review-1-compiled questions.json --out answers.json
+```
+
+The preview writes the exact first request, matched source IDs and coverage locally. Inspect it before using the second command. A live run requires the signed-in Codex CLI on your path. It sends questions, identifiers, selected article text and counts to the configured model. Follow-ups can include additional passages from the matched articles. Use only material you can share with that service. Keep both files private. Each output must have a new name. The reader runs in a temporary working directory and makes no changes to review decisions.
+
+- Use a unique `id`, a `prompt`, ordered `fields` and one of the two title filters. `select` matches any case-insensitive substring. `title_terms` sends only disjoint counts of matching term combinations, including the group with no match. A title count has no further passages to retrieve. Untitled articles and non-XML sources are skipped. Inspect `coverage` before relying on counts.
+- The reader ranks paragraphs, table rows and notes against the questions and fields. It includes whole abstracts when they fit. A source shared by questions gets one allowance. The defaults are `--initial 3800` and `--followup 6800` Unicode characters of evidence per source, plus titles and request formatting. Subsequent follow-ups can use twice the follow-up allowance. Narrow the filters if a request exceeds 260,000 characters.
+- Only a `null` field triggers more reading. The model can suggest a matched source and search terms. The reader filters out blocks already supplied and broadens to other matched sources if a further turn is needed. It stops on completion, exhaustion of relevant blocks or `--turns` (default 3, range 1–6). Set `--turns 1` for a single pass or `--model` to choose a model.
+- Check `unresolved` for missing field numbers starting at one. Inspect `answers` for values, source IDs, the latest `reason` and any `earlier_reasons`. A filled answer is locked even if wrong. Compare interpretations across turns. The reader can overlook contradictions or qualifications. In `history`, each source reference points to a block or the first row of a group. Use `evidencedesk compiled DIR --ref REF` and inspect neighboring rows or the original table to check the claim.
+- `usage` records the actual token counts per turn. Sum `usage[i].usage.totalTokens` or use the last cumulative total. Cached input is already included. If a live request fails, a file marked `incomplete` can contain partial history and usage. Never treat it as a complete review.
+
+The [frozen batch](../benchmarks/persistent-1000/batch.json) and [measured comparison](../benchmarks/persistent-1000/REPORT.md) show how the reader handled ten questions over a 1,000-article snapshot.
 
 ## What happens when agents answer scientific questions
 

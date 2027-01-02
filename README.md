@@ -246,6 +246,8 @@ Start with [a short passage and its source](docs/PAPERS.md). `evidencedesk agent
 
 Use the [paper compiler](docs/COMPILER.md) to query tables, paragraphs and footnotes from code and recover the original files. The [1,000-paper Codex Cloud test](benchmarks/compiler-1000/REPORT.md) reports exact token counts, missed passages, table coverage and byte recovery. A separate [paired agent study](benchmarks/agents-1000/REPORT.md) compares scientific answers, omissions and actual Codex token use with and without the compiler.
 
+For related questions, [read a batch in one Codex thread](docs/COMPILER.md#read-a-batch-in-one-codex-thread). The reader keeps filled answers and requests new passages only for missing fields. Preview the first request offline with `evidencedesk read-batch DIR questions.json --preview --out preview.json`. Two [live runs](benchmarks/persistent-1000/REPORT.md) each recovered 100/100 fields using about 77% fewer tokens than the earlier compiler workflow.
+
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
 - **Papers are only read.** Instructions found inside a paper are not to be followed, and the tools say so.
@@ -410,7 +412,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                117 offline tests
+tests/                125 offline tests
 ```
 
 | | |
@@ -430,7 +432,7 @@ tests/                117 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 117 offline tests
+.venv/bin/python -m pytest tests -q                              # 125 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

@@ -1,0 +1,215 @@
+[
+  {
+    "id": "Q01",
+    "topic": "Knee surgery",
+    "select": [
+      "ultra-early physical therapy",
+      "single-joint hybrid assistive limb"
+    ],
+    "prompt": "Contrast the timing cohort with the HAL-SJ randomized trial after total knee arthroplasty. Distinguish length of stay from functional benefit and consider causal inference.",
+    "fields": [
+      "PT timing cohort total N",
+      "N starting under 12 hours",
+      "N starting at 12–24 hours",
+      "LOS reduction in days for <24 h vs 24–48 h, positive magnitude",
+      "Additional hours saved for <12 h vs 12–24 h, from reported means",
+      "P value for this additional LOS contrast",
+      "Does timing cohort establish a causal functional advantage? yes/no",
+      "HAL-SJ trial randomized total N",
+      "Last postoperative day of immediate active extension improvement per abstract",
+      "Significant between-group KOOS advantage per abstract? yes/no"
+    ]
+  },
+  {
+    "id": "Q02",
+    "topic": "Validation and transport",
+    "select": [
+      "coronary heart disease risk in depressed",
+      "incident hypertension"
+    ],
+    "prompt": "Audit overoptimism and external validation in the depression CHD random forest and the hypertension AdaBoost with logistic regression ensemble. Keep ROC, PR, bootstrap and external cohorts separate.",
+    "fields": [
+      "CHD training ROC AUC",
+      "CHD validation ROC AUC",
+      "CHD validation PR AUC",
+      "CHD bootstrap ROC AUC stated in abstract",
+      "CHD bootstrap ROC AUC stated in main results text",
+      "Was the CHD validation split internal to the same national survey? yes/no",
+      "Hypertension ensemble Table 4 Korean test AUROC to four decimals",
+      "Same Table 4 Japanese external AUROC to four decimals",
+      "Absolute fall in AUROC using those Table 4 values",
+      "Does a random holdout demonstrate international transportability by itself? yes/no"
+    ]
+  },
+  {
+    "id": "Q03",
+    "topic": "Simulation and scale",
+    "select": [
+      "geometry and etl materials",
+      "scalable fabrication of perovskite/silicon"
+    ],
+    "prompt": "Compare the optimal inverted perovskite simulation with the fabricated perovskite/silicon tandems. Quantify scale and certification effects without conflating the two kinds of evidence.",
+    "fields": [
+      "Best ETL [TiO2, ZnO, MoO3]",
+      "Best simulated efficiency percent",
+      "Best absorber thickness for that ETL, nm",
+      "That ETL thickness, nm",
+      "Tandem reported small-cell peak percent",
+      "Certified efficiency percent",
+      "16 cm2 aperture efficiency percent",
+      "Peak to 16 cm2 decline in percentage points",
+      "Encapsulated maximum power point tracking duration in hours associated with 96.8 percent retention",
+      "Was the inverted optimum obtained by simulation? yes/no"
+    ]
+  },
+  {
+    "id": "Q04",
+    "topic": "Ecological measurement",
+    "select": [
+      "woody plant species richness",
+      "misidentification reduces"
+    ],
+    "prompt": "Relate the forest richness and biomass regressions to taxonomic error in European ivy. Separate plot and site scales, and judge whether database-wide error rates transfer directly.",
+    "fields": [
+      "Minimum relative abundance for common species in percent",
+      "Site-scale total richness R squared",
+      "Site-scale common richness R squared",
+      "Plot-scale common richness R squared",
+      "Plot-scale total richness R squared",
+      "Common minus total R squared at the site scale",
+      "Average herbarium misidentification percent",
+      "H. hibernica misidentification percent",
+      "H. azorica misidentification percent",
+      "Did the authors directly verify the same error rate across all online records? yes/no"
+    ]
+  },
+  {
+    "id": "Q05",
+    "topic": "Detection limits",
+    "select": [
+      "dual gases detection",
+      "cinnamoylglycine detection"
+    ],
+    "prompt": "Normalize ammonia minimum detection limits across microphone PAS, external-cavity and intra-cavity QEPAS. Contrast this with the stretchable THz sensor, accounting for dimensions and assumptions.",
+    "fields": [
+      "Microphone NH3 minimum detection limit in ppm",
+      "External-cavity NH3 limit in ppm",
+      "Intra-cavity NH3 limit in ppm",
+      "External divided by microphone NH3 limit",
+      "Intra-cavity water limit in ppm",
+      "Laser tuning range in nm",
+      "Cinnamoylglycine limit in micrograms per square cm",
+      "Assumed analyte density in grams per cubic cm",
+      "Minimum analyte layer thickness in micrometres",
+      "Can the areal mass limit be directly divided by a gas mixing ratio for a fair rank? yes/no"
+    ]
+  },
+  {
+    "id": "Q06",
+    "topic": "Domain shift",
+    "select": [
+      "detection of indicator species",
+      "poyang lake based on yolov8"
+    ],
+    "prompt": "Quantify how training domain affects indicator plant detection and contrast this with YOLOv8-bird evaluation. Do not mix AP and AP50 or treat datasets as interchangeable.",
+    "fields": [
+      "Semi-natural grassland AP50 with greenhouse training only",
+      "Same AP50 after adding experimental grassland training before adding natural data",
+      "Same AP50 after adding natural data too",
+      "First to final AP50 gain in points",
+      "Final semi-natural AP without 50 suffix",
+      "Bird precision percent",
+      "Bird recall percent",
+      "Bird mAP at 0.5 percent",
+      "Bird mAP at 0.5 to 0.95 percent",
+      "Would ranking them for a common target require comparable evaluation data? yes/no"
+    ]
+  },
+  {
+    "id": "Q07",
+    "topic": "Mediation and moderation",
+    "select": [
+      "objective measured sedentary",
+      "effects of stress on antenatal"
+    ],
+    "prompt": "Distinguish statistical mediation from moderation and causal identification in the stroke sedentary behavior and pregnancy stress studies. Use the reported path coefficients, not correlations.",
+    "fields": [
+      "Stroke sample N",
+      "Stroke PSSS to SB coefficient before adding ESES per results narrative",
+      "Direct PSSS coefficient with ESES",
+      "Total minus direct coefficient signed",
+      "Mediation in stroke [partial, complete, none]",
+      "Pregnancy sample N",
+      "Self-esteem indirect effect in pregnancy",
+      "Pregnancy stress by social support interaction p value",
+      "Role of social support in pregnancy model [mediator, moderator]",
+      "Is temporal ordering unresolved by these cross-sectional models? yes/no"
+    ]
+  },
+  {
+    "id": "Q08",
+    "topic": "Within-group improvements",
+    "select": [
+      "mirror therapy in post-traumatic",
+      "exergames and immersive virtual reality"
+    ],
+    "prompt": "Reconstruct pain changes in the mirror therapy trial for hand CRPS and distinguish within-arm improvements from between-arm evidence in both that trial and the MS feasibility trial.",
+    "fields": [
+      "Mirror arm mean pain at baseline",
+      "Mirror arm mean pain at week 8",
+      "Control mean pain at baseline",
+      "Control mean pain at week 8",
+      "Mirror reduction minus control reduction from those means",
+      "Was the between-arm difference in pain improvement nonsignificant for mirror therapy? yes/no",
+      "MS experimental group N",
+      "MS control group N",
+      "MS cognitive Timed Up and Go within-intervention p value in abstract",
+      "MS abstract reports statistically significant between-group differences? yes/no"
+    ]
+  },
+  {
+    "id": "Q09",
+    "topic": "Eligibility and denominators",
+    "select": [
+      "telerehabilitation"
+    ],
+    "prompt": "Across all titles containing the exact substring telerehabilitation, classify reports before pooling. Use completed randomized patient trials only. Distinguish randomization from completion, screening and planned enrollment.",
+    "fields": [
+      "Number of eligible titles before design screening",
+      "Completed randomized patient trials",
+      "Protocols without patient results",
+      "Provider surveys",
+      "Hip replacement trial randomized N",
+      "Low back pain trial randomized N",
+      "Sum randomized across completed patient trials",
+      "Low back pain completers across both arms",
+      "Hip trial noninferiority margin for HOOS quality of life, points",
+      "Should a protocol and a provider survey be excluded from a completed patient trial efficacy pool? yes/no"
+    ]
+  },
+  {
+    "id": "Q10",
+    "topic": "Whole-corpus screening",
+    "select": [],
+    "prompt": "Audit all 1000 titles, counting each title once per category. Use case-insensitive substrings only. R means randomized or randomised, P means protocol, V means review, T means telerehabilitation. Apply inclusion/exclusion logic exactly. Absence of a keyword does not establish a study design.",
+    "fields": [
+      "R",
+      "P",
+      "Both R and P",
+      "Both R and V",
+      "R with neither P nor V",
+      "T",
+      "Both R and T",
+      "All of R P and T",
+      "R or P inclusive",
+      "Do all remaining R titles necessarily report completed independent patient trials? yes/no"
+    ],
+    "title_terms": [
+      "randomized",
+      "randomised",
+      "protocol",
+      "review",
+      "telerehabilitation"
+    ]
+  }
+]

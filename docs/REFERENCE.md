@@ -268,6 +268,8 @@ evidencedesk agent <tool> [json | arguments]      # any agent tool from a shell
 evidencedesk compile REVIEW --out DIR             # compile attachments to a new private directory
 evidencedesk compiled DIR --phrase TEXT           # search with counts and a limit
 evidencedesk compiled DIR --packets --all --tables  # XML statistics mentions and matching tables
+evidencedesk read-batch DIR questions.json --preview --out preview.json  # inspect the initial request offline
+evidencedesk read-batch DIR questions.json --out answers.json  # send selected XML evidence to Codex
 evidencedesk restore-source FILE.edc --out FILE   # verify and recover the original bytes
 evidencedesk example                              # load the worked example
 evidencedesk pack REVIEW / open FILE              # one .evidence file out, or in

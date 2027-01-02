@@ -1,0 +1,198 @@
+{
+  "first": {
+    "inputTokens": 70831,
+    "cachedInputTokens": 29311,
+    "outputTokens": 2001,
+    "reasoningOutputTokens": 48,
+    "totalTokens": 72832,
+    "turns": 2,
+    "newPromptO200k": 29725,
+    "stages": [
+      {
+        "turn": 1,
+        "questions": 10,
+        "fields": 100,
+        "papers": 20,
+        "blocks": 91,
+        "correct": 84,
+        "wrong": 0,
+        "unanswered": 16,
+        "newPromptO200k": 19015,
+        "inputTokens": 29314,
+        "cachedInputTokens": 0,
+        "outputTokens": 1487,
+        "reasoningOutputTokens": 48,
+        "totalTokens": 30801
+      },
+      {
+        "turn": 2,
+        "questions": 5,
+        "fields": 16,
+        "papers": 5,
+        "blocks": 50,
+        "correct": 100,
+        "wrong": 0,
+        "unanswered": 0,
+        "newPromptO200k": 10710,
+        "inputTokens": 41517,
+        "cachedInputTokens": 29311,
+        "outputTokens": 514,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 42031
+      }
+    ],
+    "correct": 100,
+    "wrong": 0,
+    "unanswered": 0,
+    "saved": {
+      "full": {
+        "tokens": 370473,
+        "percent": 83.57
+      },
+      "previous": {
+        "tokens": 242076,
+        "percent": 76.87
+      }
+    }
+  },
+  "repeat": {
+    "inputTokens": 70743,
+    "cachedInputTokens": 29313,
+    "outputTokens": 2012,
+    "reasoningOutputTokens": 52,
+    "totalTokens": 72755,
+    "turns": 2,
+    "newPromptO200k": 29607,
+    "stages": [
+      {
+        "turn": 1,
+        "questions": 10,
+        "fields": 100,
+        "papers": 20,
+        "blocks": 91,
+        "correct": 84,
+        "wrong": 0,
+        "unanswered": 16,
+        "newPromptO200k": 19015,
+        "inputTokens": 29316,
+        "cachedInputTokens": 0,
+        "outputTokens": 1513,
+        "reasoningOutputTokens": 52,
+        "totalTokens": 30829
+      },
+      {
+        "turn": 2,
+        "questions": 5,
+        "fields": 16,
+        "papers": 5,
+        "blocks": 48,
+        "correct": 100,
+        "wrong": 0,
+        "unanswered": 0,
+        "newPromptO200k": 10592,
+        "inputTokens": 41427,
+        "cachedInputTokens": 29313,
+        "outputTokens": 499,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 41926
+      }
+    ],
+    "correct": 100,
+    "wrong": 0,
+    "unanswered": 0,
+    "saved": {
+      "full": {
+        "tokens": 370550,
+        "percent": 83.59
+      },
+      "previous": {
+        "tokens": 242153,
+        "percent": 76.9
+      }
+    }
+  },
+  "lean": {
+    "inputTokens": 107569,
+    "cachedInputTokens": 63354,
+    "outputTokens": 2581,
+    "reasoningOutputTokens": 66,
+    "totalTokens": 110150,
+    "turns": 3,
+    "newPromptO200k": 31445,
+    "stages": [
+      {
+        "turn": 1,
+        "questions": 10,
+        "fields": 100,
+        "papers": 20,
+        "blocks": 62,
+        "correct": 73,
+        "wrong": 0,
+        "unanswered": 27,
+        "newPromptO200k": 13737,
+        "inputTokens": 24038,
+        "cachedInputTokens": 0,
+        "outputTokens": 1587,
+        "reasoningOutputTokens": 66,
+        "totalTokens": 25625
+      },
+      {
+        "turn": 2,
+        "questions": 8,
+        "fields": 27,
+        "papers": 10,
+        "blocks": 68,
+        "correct": 97,
+        "wrong": 0,
+        "unanswered": 3,
+        "newPromptO200k": 13691,
+        "inputTokens": 39322,
+        "cachedInputTokens": 24035,
+        "outputTokens": 864,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 40186
+      },
+      {
+        "turn": 3,
+        "questions": 1,
+        "fields": 3,
+        "papers": 2,
+        "blocks": 12,
+        "correct": 100,
+        "wrong": 0,
+        "unanswered": 0,
+        "newPromptO200k": 4017,
+        "inputTokens": 44209,
+        "cachedInputTokens": 39319,
+        "outputTokens": 130,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 44339
+      }
+    ],
+    "correct": 100,
+    "wrong": 0,
+    "unanswered": 0,
+    "saved": {
+      "full": {
+        "tokens": 333155,
+        "percent": 75.15
+      },
+      "previous": {
+        "tokens": 204758,
+        "percent": 65.02
+      }
+    }
+  },
+  "counts": {
+    "inputTokens": 21697,
+    "cachedInputTokens": 10612,
+    "outputTokens": 357,
+    "reasoningOutputTokens": 53,
+    "totalTokens": 22054,
+    "turns": 2,
+    "newPromptO200k": 654,
+    "correct": 20,
+    "wrong": 0,
+    "unanswered": 0
+  }
+}
