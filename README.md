@@ -256,6 +256,8 @@ For an English measurement question, try [`evidencedesk facts ask`](docs/FACTS.m
 
 To check a paper before using it, run [`evidencedesk facts audit paper.pdf`](docs/FACTS.md#check-a-paper-before-reading-it). It looks for repeated regions in figures. The offline index also checks XML publication notices and arithmetic and reuses the results for later questions. See [two retracted studies](benchmarks/integrity/REPORT.md) for what the checks found and missed.
 
+For a paper with supplementary files, put them together in one folder and run [`evidencedesk facts study ./study --out checks.json`](docs/FACTS.md#check-supplementary-files). It screens spreadsheets for repeated values, scaling and common simulation patterns, and checks color channels in figures. [Two worked examples](benchmarks/integrity/STUDY.md) show how to trace a flag back to a cell or image region.
+
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
 - **Papers are only read.** Instructions found inside a paper are not to be followed, and the tools say so.
@@ -420,7 +422,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                182 offline tests
+tests/                189 offline tests
 ```
 
 | | |
@@ -440,7 +442,7 @@ tests/                182 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 182 offline tests
+.venv/bin/python -m pytest tests -q                              # 189 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

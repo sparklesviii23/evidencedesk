@@ -184,7 +184,7 @@ def regions(gray):
             }
 
 
-def scan(data):
+def scan(data, *, channels=False):
     """Skip shared page furniture and bound decoded size. Never follow embedded links."""
     stats = Counter()
     hits = []
@@ -207,7 +207,7 @@ def scan(data):
             if min(w, h) < 80:
                 stats["small"] += 1
                 continue
-            if not xref or w * h > MAX_PIXELS or stats["attempted"] >= MAX_IMAGES:
+            if not xref or w * h > MAX_PIXELS or stats["attempted"] >= (800 if channels else MAX_IMAGES):
                 stats["skipped"] += 1
                 continue
             stats["attempted"] += 1
@@ -228,7 +228,112 @@ def scan(data):
                     hashes.append((digest, loc))
                 for match in regions(frame):
                     hits.append(dict(rule="region-repeat", **loc, **match))
+                if channels and pix.colorspace.n == 3 and not pix.alpha:
+                    rgb = np.frombuffer(pix.samples, dtype=np.uint8).reshape(h, w, 3)
+                    hits.extend({**loc, **m} for m in channel_regions(rgb))
+                    stats["rgb_checked"] += 1
                 stats["scanned"] += 1
             except (ValueError, RuntimeError, cv.error, OverflowError):
                 stats["errors"] += 1
     return dict(stats), hits, hashes
+
+
+def channel_regions(rgb):
+    """Match local features in individual color channels, then check native-resolution patches."""
+    h, w, _ = rgb.shape
+    scale = min(1.0, 2600 / max(h, w))
+    small = cv.resize(rgb, None, fx=scale, fy=scale, interpolation=cv.INTER_AREA) if scale < 1 else rgb
+    dark = cv.inRange(small, (0, 0, 0), (35, 35, 35))
+    if cv.countNonZero(dark) < 0.025 * dark.size:
+        return
+    mean = cv.cvtColor(small, cv.COLOR_RGB2GRAY)
+    for k, color in enumerate(("red", "green", "blue")):
+        channel = small[:, :, k].copy()
+        mask = cv.inRange(cv.subtract(channel, mean), 16, 255)
+        if cv.countNonZero(mask) < max(500, 0.002 * mask.size):
+            continue
+        keys, desc = cv.SIFT_create(contrastThreshold=0.015).detectAndCompute(channel, mask)
+        if len(keys) < 30:
+            continue
+        ix = np.random.default_rng(42).choice(len(keys), min(len(keys), 9000), replace=False)
+        xy = np.array([keys[i].pt for i in ix])
+        desc = desc[ix]
+        cv.setRNGSeed(7)
+        pairs = cv.FlannBasedMatcher({"algorithm": 1, "trees": 3}, {"checks": 36}).knnMatch(desc, desc, k=3)
+        idx = [
+            (m.queryIdx, m.trainIdx)
+            for row in pairs
+            for m in row
+            if m.queryIdx < m.trainIdx and m.distance < 245
+        ]
+        if len(idx) < 12:
+            continue
+        a, b = np.array(idx).T
+        reverse = np.where(
+            abs(xy[b, 1] - xy[a, 1]) > abs(xy[b, 0] - xy[a, 0]), xy[b, 1] < xy[a, 1], xy[b, 0] < xy[a, 0]
+        )
+        a[reverse], b[reverse] = b[reverse].copy(), a[reverse].copy()
+        delta = xy[b] - xy[a]
+        keep = np.linalg.norm(delta, axis=1) > 60
+        delta = delta[keep]
+        start = xy[a[keep]]
+        votes = Counter(map(tuple, np.rint(delta / 3).astype(int).tolist()))
+        seen = []
+        native = rgb[:, :, k].copy()
+        factor = np.array([w / small.shape[1], h / small.shape[0]])
+        for key, n in votes.most_common(10):
+            if n < 12:
+                break
+            ok = np.linalg.norm(delta - np.array(key) * 3, axis=1) <= 2.5
+            shift = np.median(delta[ok], axis=0) * factor
+            if any(np.linalg.norm(prior - shift) < 8 for prior in seen):
+                continue
+            seen.append(shift)
+            matches = []
+            grid = set()
+            for center in start[ok][:500] * factor:
+                other = center + shift
+                if np.any(np.minimum(center, other) < 27) or np.any(
+                    np.maximum(center, other) > [w - 27, h - 27]
+                ):
+                    continue
+                cell = tuple(np.floor(center / 14))
+                if cell in grid:
+                    continue
+                template = cv.getRectSubPix(native, (41, 41), tuple(center))
+                if template.std() < 8 or np.mean(template == 0) > 0.55:
+                    continue
+                search = cv.getRectSubPix(native, (51, 51), tuple(other))
+                r = cv.matchTemplate(search, template, cv.TM_CCOEFF_NORMED)
+                score = float(r.max())
+                if score < 0.84:
+                    continue
+                nearby = cv.matchTemplate(
+                    cv.getRectSubPix(native, (73, 73), tuple(center)), template, cv.TM_CCOEFF_NORMED
+                )
+                nearby[10:23, 10:23] = 0
+                if nearby.max() > 0.72:
+                    continue
+                grid.add(cell)
+                matches.append((*center, score))
+            if len(matches) < 10:
+                continue
+            points = np.array(matches)
+            area = points[:, :2]
+            # Small repeated channel labels can be printed over every panel.
+            if min(np.ptp(area, axis=0)) < max(45, min(h, w) * 0.04):
+                continue
+            if np.all(np.abs(shift) < np.ptp(area, axis=0) * 0.8):
+                continue
+
+            def box(x):
+                return np.rint(np.r_[x.min(0) - 20, x.max(0) + 20]).astype(int).tolist()
+
+            yield {
+                "rule": "channel-repeat",
+                "channel": color,
+                "patches": len(matches),
+                "median_correlation": round(float(np.median(points[:, 2])), 4),
+                "shift": np.round(shift, 2).tolist(),
+                "boxes": [box(area), box(area + shift)],
+            }

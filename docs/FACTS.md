@@ -35,6 +35,26 @@ An ordinary measurement answer carries `context.integrity`. Use `--brief` to kee
 
 The [case report](../benchmarks/integrity/REPORT.md) gives examples of useful signals and missed issues.
 
+## Check supplementary files
+
+Put a paper and its supplements in one flat local directory. Run this once per study before relying on its measurements. The separate `facts build` step does not pair supplemental workbooks with articles.
+
+```bash
+evidencedesk facts study ./study --out checks.json
+jq '.files | map_values(.state)' checks.json
+jq '.data[] | select(.rule == "rounded-simulation")' checks.json
+jq '.images[] | select(.rule == "channel-repeat")' checks.json
+```
+
+The tool reads local files without calling a model or network service. With `--out`, only counts go to standard output. Use a new private filename outside the study folder. The JSON includes hashes, labels, cell references, image coordinates, coverage and skipped inputs. The counts measure checks and matches. An agent still spends tokens reading any output it requests.
+
+1. Check coverage first. Supported inputs include CSV, TSV, XLSX, PDF, JPEG, PNG, JATS XML, plain text and compatible compiled paper archives. Duplicate file bytes are scanned once. Skipped, unreadable and unavailable files leave gaps. Files in subdirectories and symbolic links are skipped. The limits are 512 entries, 256 MiB per file, 64 MiB per table file or unpacked workbook, 250,000 cells per table file and 500,000 numeric cells per study.
+2. Review exact and scaled measurements. Equality requires three distinct high-precision numbers in the same order across sheets or files. Scaling uses positive, high-precision starting triples, at least six observations and at most one gap. Monotone scale matches are counted separately as possible axes. Candidate buckets, run length and reported matches are bounded. Use `--factor 1.39388133 --decimals 6` to separately test a proposed multiplier on the discovered alignments in file order using decimal half-up rounding. Formula cells and cached formula results are excluded. Excel display formats are ignored.
+3. Check simulation matches against the methods. By default 22 scientific simulation seeds are tried. Repeat `--seed` to substitute a list. A prefix match uses ten values from NumPy uniform or Gaussian draws or Python uniform draws, adjusted for location and scale. The separate [rounded test](../benchmarks/integrity/STUDY.md) checks later observations too. Text mentions of simulation are recorded independently. They do not establish which data a method applies to.
+4. Inspect the marked image regions, labels and source records. Color checks seek local correspondences in dark fields within one image. They do not cover every pixel, unnamed specimen, PDF vector plot or possible transformation. Text checks on XML and TXT include selected arithmetic checks. PDF text is used for simulation mentions and a first-page retraction label. No OCR or general claim verification is performed.
+
+Use the report to decide which measurements need corroboration. Ask whether data were supposed to be independent, whether normalization, simulations or shared controls were disclosed, and whether raw data support the labels. Keep official notices separate from unreviewed patterns. An empty result gives no assurance of authenticity.
+
 ## Ask in English offline
 
 Ask for one measurement or a calculation within a table. Include a few distinctive words from the study topic and name the groups and measure.

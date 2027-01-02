@@ -360,6 +360,16 @@ def compare(db, source, rows, columns, part="main"):
 def configure(sub):
     root = sub.add_parser("facts", help="index and query cited scientific measurements")
     commands = root.add_subparsers(dest="action", required=True)
+    study = commands.add_parser(
+        "study", help="check the data, figures and supplements in one local study folder"
+    )
+    study.add_argument("source")
+    study.add_argument("--out", help="private evidence JSON, with only counts sent to stdout")
+    study.add_argument(
+        "--seed", action="append", type=int, help="simulation seed to check, repeat to select several"
+    )
+    study.add_argument("--factor", help="separately test a proposed scale on discovered matching runs")
+    study.add_argument("--decimals", type=int, default=6)
     b = commands.add_parser("build", help="build a new local fact snapshot from compiled XML")
     b.add_argument("source")
     b.add_argument("--out", required=True)
@@ -406,6 +416,10 @@ def configure(sub):
 
 
 def cli(args):
+    if args.action == "study":
+        from . import study
+
+        return study.run(args)
     if args.action == "ask":
         from .semantic import ask
 

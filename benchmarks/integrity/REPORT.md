@@ -1,5 +1,7 @@
 # Offline screening of publications, measurements and figures
 
+For the separate spreadsheet and color-channel checks, see [two supplement audits](STUDY.md).
+
 Evidence Desk scanned 1,000 XML articles and 400 accompanying PDFs locally. The first build with the revised filters took 209.71 seconds. Looking up all 1,000 cached summaries took a median of **11.73 ms** over 11 trials on an open connection. The [measured results](summary.json) include input hashes, pixel coordinates, coverage and timings. These checks use no model. An agent reading a report still consumes context.
 
 ## Two published cases

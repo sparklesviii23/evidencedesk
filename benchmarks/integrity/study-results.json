@@ -1,0 +1,810 @@
+{
+  "10.1038/s41586-022-04431-8": {
+    "seconds": 30.96,
+    "files": {
+      "10.xlsx": {
+        "sha256": "8c94a7c18788741d863274caea05e0e38ae04b95ba5b6c7badce32b626c140c3",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 20,
+          "numeric_cells": 6569
+        }
+      },
+      "11.xlsx": {
+        "sha256": "0ed983cd62a10c925f4d774d281b31bea029029b8d1c7ac0a80b22f2e3d33f00",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 1,
+          "numeric_cells": 93
+        }
+      },
+      "12.xlsx": {
+        "sha256": "300c504ce145d020685be8edee54f0688538e6ef3b9c242fb28dd8b715ce3dff",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 4,
+          "numeric_cells": 720
+        }
+      },
+      "13.xlsx": {
+        "sha256": "125c5827562bd4c9f25510d684a10d727d6a52e1344888a3b8671fc08cde3ede",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 4,
+          "numeric_cells": 438
+        }
+      },
+      "14.xlsx": {
+        "sha256": "5d3e8d185d36d72157879bb09f52186c32669771997347c4d6c8e4287900e9c0",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 3,
+          "numeric_cells": 610
+        }
+      },
+      "15.xlsx": {
+        "sha256": "5078bad37533d16ab9c27783b78b3ed1a9bd45c1f8a2ab4c928a876286205eb8",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 2,
+          "numeric_cells": 324
+        }
+      },
+      "16.xlsx": {
+        "sha256": "76c56b13e1ffa103087b2089beb89b8a020a8a3fa893a4f25242747395080871",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 1,
+          "numeric_cells": 191
+        }
+      },
+      "17.xlsx": {
+        "sha256": "5a4d1a34048b7df5e854f3cb1350be3ef1863757e5369c746aa3e98306baf41f",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 4,
+          "numeric_cells": 625
+        }
+      },
+      "18.xlsx": {
+        "sha256": "73f1f0e665b6ef7124ffa8d905f408e8cd1ebab705e5aae6e94229b164a8516f",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 8,
+          "numeric_cells": 3743
+        }
+      },
+      "19.xlsx": {
+        "sha256": "d35530a5bfbf4e2b8955713d8a01638cfe87b09a89ac7020dee5188f6445c002",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 9,
+          "numeric_cells": 1772
+        }
+      },
+      "2.pdf": {
+        "sha256": "cf325b25ccf90903dc4ecafefd549157c3ab5e3a4795190d9b5b7cd8f3ec304d",
+        "state": "scanned",
+        "coverage": {
+          "pages": 6,
+          "objects": 30,
+          "attempted": 30,
+          "rgb_checked": 30,
+          "scanned": 30
+        }
+      },
+      "20.xlsx": {
+        "sha256": "bdeda83a7386428297d165bb0ccbdbbf5bccbcf001759bf18671d1bc64a5e0cd",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 6,
+          "numeric_cells": 2792
+        }
+      },
+      "3.pdf": {
+        "sha256": "250822b87f6f6629d0ffc7d732050e674017501b2962f0b25bf702ad63540c59",
+        "state": "scanned",
+        "coverage": {
+          "pages": 113,
+          "objects": 111,
+          "attempted": 111,
+          "rgb_checked": 109,
+          "scanned": 111,
+          "shared_objects": 8,
+          "masked": 2
+        }
+      },
+      "4.xlsx": {
+        "sha256": "7ccf47bebb009dda0adc1c7d0d023d15e9ba717ac6de83559f79802af666fb34",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 4
+        }
+      },
+      "41586_2022_4431_Fig10_ESM.jpg": {
+        "sha256": "bc29340f58c97c4918098e370774d753c629067df807ad797186da7a79962e4f",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig11_ESM.jpg": {
+        "sha256": "8ffaa88ccfcf4ac169cfff8739b8e41196d602d7fa8fb2ece84f264ba06ccad7",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig12_ESM.jpg": {
+        "sha256": "c6f109aae684cda7d5989884de6f3d6a6892eb8ddcd4ad47746db1c000a31e38",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig13_ESM.jpg": {
+        "sha256": "38c9f706c6822b02a9813a4b23a9f7b1d2bfcf658404015cd4b45ae29278a27f",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig14_ESM.jpg": {
+        "sha256": "aed1742331971bc03e96ddb973b63b7d346dd7e58a15d2d2802285252000b194",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig15_ESM.jpg": {
+        "sha256": "e0d07a450f4cc17bf13bcd30f5ca7094fd5cd3d2deaa076068a6b998cdd3ffcb",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig16_ESM.jpg": {
+        "sha256": "b692090bf24b83a4f386e19600ec815315afa4b755f213e380b80f7ec61d3b10",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig17_ESM.jpg": {
+        "sha256": "f0470fce8c36fe727bbe1d31d7db7776ea4fb28bb697e9ea090b0c191b80b8fc",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig18_ESM.jpg": {
+        "sha256": "6cd6980c361add2cf7232f49a63274ba5eb36dded318e8e9013319c4e9f89e87",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig1_HTML.jpg": {
+        "sha256": "98fe1019ac79c12b1e6bcdce28d6ef26b0c6a556f3c40090f0648aa0691bd262",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig2_HTML.jpg": {
+        "sha256": "f9fcfdf719f4f8fc5bd90f2fab5c969decddc6c2cc28cbadae9747239cf5c5aa",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig3_HTML.jpg": {
+        "sha256": "273465baea786f743ee135248befd34baf4ef3d84dd0b70205e3fc38d75d71b8",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig4_HTML.jpg": {
+        "sha256": "9cb601f4c84ef61caf6ef7c621f356ef9545063126d19d84f60f564336c94938",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig5_ESM.jpg": {
+        "sha256": "2bc01c8f9c9e378b6f951ae12ab1c287367995e0d801606b929caa981cfe49da",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig6_ESM.jpg": {
+        "sha256": "6d615510c8c1be1d367fbb78c49273c81649b09c14c2f33da3fbdc043474cd74",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig7_ESM.jpg": {
+        "sha256": "92da67b38029ef0d3c137bc7a5888df063f66b1560adfc5a6653be713c61839c",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig8_ESM.jpg": {
+        "sha256": "3ca8bce9beb116998c42fb79e1a0488eb918d02861f9532c62ef5b5daa7ee3ce",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "41586_2022_4431_Fig9_ESM.jpg": {
+        "sha256": "cae1d4933923a48cfb9c224aafb3d1979bd275d5928a6d6ca85295fbd4a9d0ef",
+        "state": "scanned",
+        "coverage": {
+          "scanned": 1
+        }
+      },
+      "5.xlsx": {
+        "sha256": "888b3712a31f0f46395778fd92d16f714c65d4b1aa66ef19ac1c54df2c289ff3",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 2
+        }
+      },
+      "6.pdf": {
+        "sha256": "21abe7ac0c9d0b210270cb4b4bc58931d1fe16118debaafcaf2213a5c3ae9ff7",
+        "state": "scanned",
+        "coverage": {
+          "pages": 1
+        }
+      },
+      "7.xlsx": {
+        "sha256": "1106abbf92cfa5945b69b2542670fb1e753b8489c07adcbfc44139c1dff7189b",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 2,
+          "numeric_cells": 583
+        }
+      },
+      "8.xlsx": {
+        "sha256": "adbcd4769580dea49e2007a2f304b614a5efc67280607e088d20d275eb44eeee",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 2,
+          "numeric_cells": 1577
+        }
+      },
+      "9.xlsx": {
+        "sha256": "7a4f8d64aee0a4dc9b414410422161bb14a459438a6c1b78e20c068421e7b221",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 6,
+          "numeric_cells": 2403
+        }
+      },
+      "PMC8891018.1.pdf": {
+        "sha256": "9f1883103f8d11f259d0871e3319451321798ab664d58a37d29374b9f1feb3f3",
+        "state": "scanned",
+        "coverage": {
+          "pages": 52,
+          "objects": 199,
+          "small": 66,
+          "attempted": 133,
+          "rgb_checked": 133,
+          "scanned": 133
+        }
+      },
+      "article.html": {
+        "state": "unsupported"
+      },
+      "article.pdf": {
+        "sha256": "9f1883103f8d11f259d0871e3319451321798ab664d58a37d29374b9f1feb3f3",
+        "state": "duplicate-file",
+        "same_as": "PMC8891018.1.pdf"
+      },
+      "full.xml": {
+        "sha256": "40eb41e47d02dd71faff7d25063564a1eb586ac5259b25eea5a91c4fcb988a5e",
+        "state": "scanned",
+        "coverage": {
+          "xml": 1,
+          "titles": 1,
+          "omitted_signals": 0
+        }
+      },
+      "pmc1.pdf": {
+        "sha256": "05b4deeb44659532de698a4bdbd6de69d5246ca89e878454748ced31b12826c9",
+        "state": "scanned",
+        "coverage": {
+          "pages": 47,
+          "objects": 516,
+          "attempted": 507,
+          "rgb_checked": 507,
+          "scanned": 507,
+          "small": 9
+        }
+      },
+      "sources.json": {
+        "state": "unsupported"
+      }
+    },
+    "coverage": {
+      "sheets": 78,
+      "numeric_cells": 22440,
+      "pages": 219,
+      "objects": 856,
+      "attempted": 781,
+      "rgb_checked": 779,
+      "scanned": 799,
+      "shared_objects": 8,
+      "masked": 2,
+      "small": 75,
+      "xml": 1,
+      "titles": 1,
+      "omitted_signals": 0,
+      "rounded_templates": 44,
+      "seed_templates": 110,
+      "series": 2767,
+      "rounded_windows": 84,
+      "seed_windows": 2993,
+      "scale_candidates": 594
+    },
+    "seeds": [
+      0,
+      1,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      42,
+      123,
+      1234,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "model_calls": 0,
+    "selected_measurements": [
+      {
+        "rule": "scaled-run",
+        "length": 27,
+        "left": {
+          "file": "10.xlsx",
+          "sheet": "ED Fig. 1q",
+          "label": "metformin",
+          "range": "B4:B30",
+          "count": 27,
+          "cells": [
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "B13",
+            "B14",
+            "B15",
+            "B16",
+            "B17",
+            "B18",
+            "B19",
+            "B20",
+            "B21",
+            "B22",
+            "B23",
+            "B24",
+            "B25",
+            "B26",
+            "B27",
+            "B28",
+            "B29",
+            "B30"
+          ]
+        },
+        "right": {
+          "file": "17.xlsx",
+          "sheet": "ED Fig. 8f",
+          "label": "WT metformin",
+          "range": "B4:B30",
+          "count": 27,
+          "cells": [
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "B13",
+            "B14",
+            "B15",
+            "B16",
+            "B17",
+            "B18",
+            "B19",
+            "B20",
+            "B21",
+            "B22",
+            "B23",
+            "B24",
+            "B25",
+            "B26",
+            "B27",
+            "B28",
+            "B29",
+            "B30"
+          ]
+        },
+        "factor": 1.0585445573581485,
+        "max_abs_error": 1.0013293855193339e-07,
+        "ratio_span": 6.521525568459197e-07,
+        "hypothesis": {
+          "factor": "1.39388133",
+          "decimals": 6,
+          "matched": 0
+        }
+      },
+      {
+        "rule": "scaled-run",
+        "length": 8,
+        "left": {
+          "file": "10.xlsx",
+          "sheet": "ED Fig. 1q",
+          "label": "saline",
+          "range": "A10:A18",
+          "count": 8,
+          "cells": [
+            "A10",
+            "A11",
+            "A12",
+            "A14",
+            "A15",
+            "A16",
+            "A17",
+            "A18"
+          ]
+        },
+        "right": {
+          "file": "12.xlsx",
+          "sheet": "ED Fig. 3c",
+          "label": "metformin",
+          "range": "L4:L11",
+          "count": 8,
+          "cells": [
+            "L4",
+            "L5",
+            "L6",
+            "L7",
+            "L8",
+            "L9",
+            "L10",
+            "L11"
+          ]
+        },
+        "factor": 1.3938811849857315,
+        "max_abs_error": 4.531388249073842e-07,
+        "ratio_span": 9.112992696014288e-07,
+        "hypothesis": {
+          "factor": "1.39388133",
+          "decimals": 6,
+          "matched": 8
+        }
+      },
+      {
+        "rule": "scaled-run",
+        "length": 6,
+        "left": {
+          "file": "10.xlsx",
+          "sheet": "ED Fig. 1q",
+          "label": "saline",
+          "range": "A4:A9",
+          "count": 6,
+          "cells": [
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9"
+          ]
+        },
+        "right": {
+          "file": "12.xlsx",
+          "sheet": "ED Fig. 3c",
+          "label": "saline",
+          "range": "K23:K28",
+          "count": 6,
+          "cells": [
+            "K23",
+            "K24",
+            "K25",
+            "K26",
+            "K27",
+            "K28"
+          ]
+        },
+        "factor": 1.3938813381489614,
+        "max_abs_error": 4.863332319082758e-07,
+        "ratio_span": 1.1286556087508615e-06,
+        "hypothesis": {
+          "factor": "1.39388133",
+          "decimals": 6,
+          "matched": 6
+        }
+      },
+      {
+        "rule": "equal-run",
+        "length": 3,
+        "left": {
+          "file": "12.xlsx",
+          "sheet": "ED Fig. 3c",
+          "label": "metformin",
+          "range": "B4:B6",
+          "count": 3,
+          "cells": [
+            "B4",
+            "B5",
+            "B6"
+          ]
+        },
+        "right": {
+          "file": "7.xlsx",
+          "sheet": "Fig. 1a",
+          "label": "metformin",
+          "range": "B4:B6",
+          "count": 3,
+          "cells": [
+            "B4",
+            "B5",
+            "B6"
+          ]
+        }
+      }
+    ],
+    "selected_image_matches": [
+      {
+        "file": "PMC8891018.1.pdf",
+        "rule": "region-repeat",
+        "page": 45,
+        "xref": 698,
+        "size": [
+          3802,
+          5042
+        ],
+        "transform": "translation",
+        "boxes": [
+          [
+            709,
+            96,
+            1235,
+            603
+          ],
+          [
+            1338,
+            2888,
+            1863,
+            3394
+          ]
+        ],
+        "patches": 19,
+        "median_correlation": 0.9774
+      },
+      {
+        "file": "PMC8891018.1.pdf",
+        "page": 45,
+        "xref": 698,
+        "size": [
+          3802,
+          5042
+        ],
+        "rule": "channel-repeat",
+        "channel": "green",
+        "patches": 16,
+        "median_correlation": 0.986,
+        "shift": [
+          628.38,
+          2791.56
+        ],
+        "boxes": [
+          [
+            811,
+            169,
+            1251,
+            699
+          ],
+          [
+            1439,
+            2961,
+            1880,
+            3491
+          ]
+        ]
+      },
+      {
+        "file": "PMC8891018.1.pdf",
+        "page": 45,
+        "xref": 698,
+        "size": [
+          3802,
+          5042
+        ],
+        "rule": "channel-repeat",
+        "channel": "blue",
+        "patches": 169,
+        "median_correlation": 0.9633,
+        "shift": [
+          628.47,
+          2791.81
+        ],
+        "boxes": [
+          [
+            654,
+            81,
+            1290,
+            689
+          ],
+          [
+            1283,
+            2873,
+            1918,
+            3481
+          ]
+        ]
+      }
+    ],
+    "other_data_signals": 0,
+    "other_image_signals": 42,
+    "interpretation": "Review leads only. Shared controls, processing, rounding, graphics and disclosed simulations may explain matches. Unmatched or missing data are not authenticated."
+  },
+  "10.1038/s41586-026-10464-0": {
+    "seconds": 1.545,
+    "files": {
+      "Figs2-4.xlsx": {
+        "sha256": "f88befdffb707be947d8543a890017d904995e6ed76190ff03d413ad5c6b76cc",
+        "state": "scanned",
+        "coverage": {
+          "sheets": 5,
+          "numeric_cells": 53289
+        }
+      }
+    },
+    "coverage": {
+      "sheets": 5,
+      "numeric_cells": 53289,
+      "rounded_templates": 44,
+      "seed_templates": 110,
+      "series": 56,
+      "rounded_windows": 362,
+      "rounded_fits": 4,
+      "seed_windows": 52720,
+      "scale_candidates": 1230376,
+      "monotone_scale_runs": 239
+    },
+    "seeds": [
+      0,
+      1,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      42,
+      123,
+      1234,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "model_calls": 0,
+    "selected_measurements": [
+      {
+        "rule": "rounded-simulation",
+        "source": {
+          "file": "Figs2-4.xlsx",
+          "sheet": "Fig2d_cone-angle_size",
+          "label": "",
+          "range": "D328:D477",
+          "count": 150,
+          "skipped": []
+        },
+        "engine": "numpy.RandomState",
+        "seed": 42,
+        "distribution": "normal",
+        "coefficients": [
+          7.233899704104104,
+          2.3875317348326677,
+          97.05084018071686
+        ],
+        "fit_rows": 100,
+        "check_rows": 50,
+        "exact": 46,
+        "within_one": 49,
+        "correlation": 0.9962794456346722,
+        "fit_correlation": 0.9988289822141169,
+        "length_source": "integer-run-or-cap"
+      },
+      {
+        "rule": "rounded-simulation",
+        "source": {
+          "file": "Figs2-4.xlsx",
+          "sheet": "Fig2d_cone-angle_size",
+          "label": "",
+          "range": "E169:E318",
+          "count": 150,
+          "skipped": []
+        },
+        "engine": "numpy.RandomState",
+        "seed": 42,
+        "distribution": "normal",
+        "coefficients": [
+          13.341936772353506,
+          0.04199722945003713,
+          132.41058180675734
+        ],
+        "fit_rows": 100,
+        "check_rows": 50,
+        "exact": 49,
+        "within_one": 50,
+        "correlation": 0.9998177504024262,
+        "fit_correlation": 0.9996889685446257,
+        "length_source": "integer-run-or-cap"
+      },
+      {
+        "rule": "rounded-simulation",
+        "source": {
+          "file": "Figs2-4.xlsx",
+          "sheet": "Fig2d_cone-angle_size",
+          "label": "",
+          "range": "F109:F258",
+          "count": 150,
+          "skipped": []
+        },
+        "engine": "numpy.RandomState",
+        "seed": 42,
+        "distribution": "normal",
+        "coefficients": [
+          23.264451191436773,
+          6.9339509720925445,
+          191.97165729050505
+        ],
+        "fit_rows": 100,
+        "check_rows": 50,
+        "exact": 28,
+        "within_one": 46,
+        "correlation": 0.9971282973471228,
+        "fit_correlation": 0.9994535076601285,
+        "length_source": "matching-block-in-sheet"
+      }
+    ],
+    "selected_image_matches": [],
+    "other_data_signals": 9,
+    "other_image_signals": 0,
+    "interpretation": "Review leads only. Shared controls, processing, rounding, graphics and disclosed simulations may explain matches. Unmatched or missing data are not authenticated."
+  }
+}
