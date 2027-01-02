@@ -57,6 +57,10 @@ Packet mode streams one JSON array per XML source. It skips other formats and re
 
 The `statistics` rule matches five literal phrases about confidence intervals and non-significance. The `expanded` rule adds spelling and spacing variants. Both use a fixed lexical definition in [compiled.py](../evidencedesk/compiled.py). Neither recognizes every way a result can be stated. The optional fifth field contains tables whose header or data cells match the rule. Each has a table reference and ordered entries for labels, captions, row boundaries, cells with row and column spans, and notes. Rendering and inline markup remain in the source. Review the [1,000-paper benchmark](../benchmarks/compiler-1000/REPORT.md) for the cost and omissions of each approach.
 
+## What happens when agents answer scientific questions
+
+The [paired agent study](../benchmarks/agents-1000/REPORT.md) tested a short first read followed by a wider read when an answer was incomplete. A first pass missed 16 of 100 scored fields. Reopening abstracts, results and tables for five questions recovered those fields at 28.96% lower total token use than reading the selected complete papers on this sample. The study code implements this experimental retry logic. Regular compiler queries return evidence and never launch a model.
+
 ## What survives compilation
 
 Each version 1 `.edc` stores a versioned header, a compressed typed view, and the complete original byte stream compressed separately. Loading checks the view digest. Calling `original()` or `restore()` checks the source length and SHA-256 after decoding. The decoder needs no network, original directory or database. Check against a trusted external manifest for independent verification. Checksums alone cannot authenticate a maliciously replaced archive. Open archives only from trusted sources.

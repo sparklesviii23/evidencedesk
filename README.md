@@ -244,7 +244,7 @@ Agents bring the thinking. EvidenceDesk searches, stores, checks quotes and arit
 
 Start with [a short passage and its source](docs/PAPERS.md). `evidencedesk agent paper 1 'keywords'` searches a review and checks citation metadata. `evidencedesk mcp --reader` exposes only that lookup. You can also [query measurements directly from Python](docs/PAPERS.md#use-the-numbers-locally). A [small benchmark](docs/PAPER_TESTS.md) compares the text returned by each approach.
 
-Use the [paper compiler](docs/COMPILER.md) to query tables, paragraphs and footnotes from code and recover the original files. The [1,000-paper Codex Cloud test](benchmarks/compiler-1000/REPORT.md) reports exact token counts, missed passages, table coverage and byte recovery.
+Use the [paper compiler](docs/COMPILER.md) to query tables, paragraphs and footnotes from code and recover the original files. The [1,000-paper Codex Cloud test](benchmarks/compiler-1000/REPORT.md) reports exact token counts, missed passages, table coverage and byte recovery. A separate [paired agent study](benchmarks/agents-1000/REPORT.md) compares scientific answers, omissions and actual Codex token use with and without the compiler.
 
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
@@ -410,7 +410,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                112 tests with invented papers, no network
+tests/                117 offline tests
 ```
 
 | | |
@@ -430,7 +430,7 @@ tests/                112 tests with invented papers, no network
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 112 tests with invented papers, no network
+.venv/bin/python -m pytest tests -q                              # 117 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

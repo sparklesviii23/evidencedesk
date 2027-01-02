@@ -1,0 +1,183 @@
+{
+  "Q01": {
+    "expected": [
+      569,
+      216,
+      262,
+      0.47,
+      5.04,
+      0.009,
+      "no",
+      76,
+      5,
+      "no"
+    ],
+    "source_checks": {
+      "PMC11084098": "Abstract and Tables 1, 3 and 5. LOS contrasts 5.34 minus 4.87 days and (4.96 minus 4.75) times 24 hours.",
+      "PMC10873320": "Abstract and results. Distinguish the extension angle from KOOS."
+    }
+  },
+  "Q02": {
+    "expected": [
+      0.987,
+      0.996,
+      0.96,
+      0.928,
+      0.864,
+      "yes",
+      0.9022,
+      0.8242,
+      0.078,
+      "no"
+    ],
+    "source_checks": {
+      "PMC11754242": "Abstract vs internal validation paragraph after model comparisons. The article reports different bootstrap values.",
+      "PMC11576616": "Table 4 AdaBoost and LR row for each cohort. Training metrics in the abstract differ from the test set."
+    }
+  },
+  "Q03": {
+    "expected": [
+      "TiO2",
+      35.21,
+      800,
+      60,
+      29.4,
+      28.7,
+      26.3,
+      3.1,
+      780,
+      "yes"
+    ],
+    "source_checks": {
+      "PMC11313813": "Abstract and optimized layer thicknesses table, TiO2 row.",
+      "PMC11162483": "Opening summary before Results and certification passage. Difference uses peak, not certified efficiency."
+    }
+  },
+  "Q04": {
+    "expected": [
+      1,
+      0.2,
+      0.89,
+      0.78,
+      0.69,
+      0.69,
+      18,
+      55,
+      48,
+      "no"
+    ],
+    "source_checks": {
+      "PMC11226134": "Common species definition in methods. Regression results around figures 3–5.",
+      "PMC10902322": "Abstract for reviewed specimens and limitations concerning the accuracy of online records."
+    }
+  },
+  "Q05": {
+    "expected": [
+      0.875,
+      11.2,
+      2.0,
+      12.8,
+      41,
+      9.44,
+      24.6,
+      1.23,
+      0.2,
+      "no"
+    ],
+    "source_checks": {
+      "PMC11063167": "Abstract and end-of-paper MDL comparison. Microphone value is in ppb. Divide by 1000.",
+      "PMC11674889": "Minimum analyte layer calculation in the sensor results."
+    }
+  },
+  "Q06": {
+    "expected": [
+      44.1,
+      71.9,
+      96.5,
+      52.4,
+      65.4,
+      94.6,
+      89.4,
+      94.8,
+      70.4,
+      "yes"
+    ],
+    "source_checks": {
+      "PMC11066142": "Test dataset results for M1, M2 and M3 on semi-natural grassland, not overall scores.",
+      "PMC11639462": "Abstract metrics on YL-5-2023."
+    }
+  },
+  "Q07": {
+    "expected": [
+      275,
+      -4.938,
+      -4.196,
+      -0.742,
+      "partial",
+      180,
+      0.05,
+      0.036,
+      "moderator",
+      "yes"
+    ],
+    "source_checks": {
+      "PMC11461327": "Abstract and coefficient comparison immediately preceding Table 4. Subtract the direct effect from the total.",
+      "PMC11700722": "Results text for interaction and indirect effect with interval 0.02 to 0.08."
+    }
+  },
+  "Q08": {
+    "expected": [
+      5.15,
+      2.25,
+      6.1,
+      4.1,
+      0.9,
+      "yes",
+      8,
+      10,
+      0.003,
+      "no"
+    ],
+    "source_checks": {
+      "PMC11439965": "Pain NRS rows in the baseline, post-treatment and week 8 table. Use mean, not median. Abstract compares arms.",
+      "PMC11478282": "Abstract. Separate cognitive from simple Timed Up and Go."
+    }
+  },
+  "Q09": {
+    "expected": [
+      4,
+      2,
+      1,
+      1,
+      64,
+      54,
+      118,
+      46,
+      17,
+      "yes"
+    ],
+    "source_checks": {
+      "PMC11772346": "Patient flow after surgery and QOL noninferiority margin.",
+      "PMC11395168": "Abstract. Completion counts are 24 and 22.",
+      "PMC10927236": "Provider survey.",
+      "PMC10949657": "Trial protocol."
+    }
+  },
+  "Q10": {
+    "expected": [
+      31,
+      15,
+      7,
+      1,
+      23,
+      4,
+      3,
+      1,
+      39,
+      "no"
+    ],
+    "source_checks": {
+      "all": "Recomputed using independent literal substring checks over all 1000 original title fields."
+    }
+  }
+}

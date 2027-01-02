@@ -1,0 +1,11 @@
+id,topic,full_correct,full_total_tokens,keyword_correct,keyword_total_tokens,compiled_correct,compiled_total_tokens,adaptive_correct,adaptive_total_tokens
+Q01,Knee surgery,10,33354,8,19657,8,19113,10,42154
+Q02,Validation and transport,10,44373,6,18929,6,18918,10,48237
+Q03,Simulation and scale,10,40340,10,19182,10,19477,10,19477
+Q04,Ecological measurement,10,42259,5,19106,10,18949,10,18949
+Q05,Detection limits,10,39643,10,19009,10,19113,10,19113
+Q06,Domain shift,10,45741,9,19150,8,19156,10,42164
+Q07,Mediation and moderation,10,38241,8,19048,7,18805,10,40601
+Q08,Within-group improvements,10,42620,10,19201,5,18966,10,44446
+Q09,Eligibility and denominators,10,71403,10,21181,10,21205,10,21205
+Q10,Whole-corpus screening,10,45331,10,18555,10,18562,10,18562
