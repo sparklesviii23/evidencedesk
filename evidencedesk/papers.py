@@ -47,6 +47,8 @@ def _blocks(review, report, segments):
     rep = report["id"]
     seq = 0
     for i, s in enumerate(segments, -2):
+        if i >= 0 and s.get("kind") in {"title", "abstract"} and s["text"] == report[s["kind"]]:
+            continue  # identical metadata already has a citable row
         for start, text in _pieces(s["text"] or ""):
             fields = (s["location"], s.get("kind"), s.get("section"), s.get("file_id"),
                       s.get("method"), i, start)
@@ -114,7 +116,7 @@ def opened(db, review):
 def scan(db, review, out=None, refresh=False):
     """Index once, check each active report and optionally stream JSON Lines locally."""
     with opened(db, review) as (index, reports, changed):
-        checks = {i: integrity.inspect_report(db, r, refresh) for i, r in reports.items()}
+        checks = integrity.inspect_many(db, reports.values(), refresh)
         problems = {r[0]: r[1] for r in index.execute("SELECT report,problem FROM docs WHERE problem IS NOT NULL")}
         if out:
             # Never truncate an existing path or silently make a world-readable copy.
@@ -129,6 +131,8 @@ def scan(db, review, out=None, refresh=False):
                 "passages": index.execute("SELECT count(*) FROM blocks").fetchone()[0],
                 "extraction_warnings": problems,
                 "flagged": {i: x["flags"] for i, x in checks.items() if x["flags"]},
+                "titles_unknown": sum(x["title"] == "unknown" for x in checks.values()),
+                "updates_unknown": sum(x["updates"] == "unknown" for x in checks.values()),
                 "unresolved": sum(x["state"] != "found" or x["stale"] for x in checks.values())}
 
 
@@ -217,6 +221,8 @@ def search(db, review, query="", report=None, ref=None, limit=3, budget=1100, of
         if len(out) + len(line) > budget - 40:
             if not n:
                 return (out + head + "\nRaise budget to read this passage.")[:budget]
+            if ref:
+                continue
             break
         out += line
         n += 1

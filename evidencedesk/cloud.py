@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import sys
 import tarfile
 import tempfile
 
@@ -101,7 +102,8 @@ def vm(profile, args, folder, config=None):
         raise ValueError("expected an SSH profile name")
     if not re.fullmatch(r"/[a-zA-Z0-9_./-]+", folder) or ".." in folder.split("/"):
         raise ValueError("use an absolute VM directory")
-    ssh = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ForwardAgent=no", "-o", "StrictHostKeyChecking=yes"]
+    prompt = args and args[0] in {"open", "backup", "restore", "pack", "set-credential"} and sys.stdin.isatty()
+    ssh = ["ssh", "-tt" if prompt else "-T", "-o", "BatchMode=yes", "-o", "ForwardAgent=no", "-o", "StrictHostKeyChecking=yes"]
     if config:
         ssh += ["-F", config]
     ssh.append(profile)

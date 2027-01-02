@@ -1,9 +1,7 @@
 """Offline regression tests. All records and passages are invented."""
 import json
-import re
 from pathlib import Path
 
-import httpx
 import pytest
 
 from evidencedesk import agent, claims, cloud, fulltext, integrity, ledger, papers, service
@@ -198,3 +196,48 @@ def test_destinations_and_ssh(monkeypatch):
     monkeypatch.setattr(cloud.subprocess, "run", run)
     assert cloud.vm("cloud", ["agent", "paper", "1", "x; touch /tmp/y"], "/workspace/ed") == 7
     assert "StrictHostKeyChecking=yes" in calls[0] and "'x; touch /tmp/y'" in calls[0][-1]
+
+
+def test_offline_after_restore_keeps_publisher_warning(review, home, monkeypatch, respx_mock):
+    monkeypatch.delenv("EVIDENCEDESK_OFFLINE")
+    insert(review, doi="10.1234/abc")
+    respx_mock.get("https://api.crossref.org/works/10.1234/abc").respond(200, json={
+        "message": {"DOI": "10.1234/abc", "title": ["Bridge deflection under a load"],
+                    "updated-by": [{"DOI": "10.1234/z", "type": "retraction"}]}})
+    assert "retraction" in agent.paper(review)
+    service.export_project(review, str(home / "x.evidence"))
+    new = service.import_project(path=str(home / "x.evidence"))["review_id"]
+    service.db().x("DELETE FROM citation_cache")
+    monkeypatch.setenv("EVIDENCEDESK_OFFLINE", "1")
+    out = agent.paper(new)
+    assert "retraction" in out and "offline" in out
+
+
+def test_parallel_scan_and_numerical_title_conflict(review, monkeypatch, respx_mock):
+    monkeypatch.delenv("EVIDENCEDESK_OFFLINE")
+    for number in [20, 33]:
+        doi = f"10.1234/bridge{number}"
+        r = rec("invented", str(number), doi=doi, year=2000 + number,
+                title=f"Structural monitoring of {number} bridges across the northern district")
+        Deduper(service.db(), review).attach(store_record(service.db(), review, r)[0])
+        respx_mock.get("https://api.crossref.org/works/" + doi).respond(200, json={
+            "message": {"DOI": doi, "title": [r["title"].replace("33", "34")]}})
+    result = papers.scan(service.db(), review)
+    assert result["reports"] == 2 and list(result["flagged"].values()) == [["title-mismatch"]]
+    assert service.verify_ledger()["ok"]
+
+
+def test_reader_mcp_and_rest(review, monkeypatch):
+    import asyncio
+    from fastapi.testclient import TestClient
+    from evidencedesk.api import agent_token, create_app
+    from evidencedesk.mcp_server import build
+    monkeypatch.setenv("EVIDENCEDESK_MCP_READER", "1")
+    monkeypatch.setenv("EVIDENCEDESK_NO_WATCH", "1")
+    assert [t.name for t in asyncio.run(build(full=True).list_tools())] == ["paper"]
+    insert(review, abstract="The gauge recorded six millimetres.")
+    with TestClient(create_app()) as client:
+        headers = {"x-evidencedesk-token": agent_token(), "x-evidencedesk-agent": "Lark"}
+        res = client.post("/api/agent/paper", headers=headers, json={"review_id": review, "query": "gauge"})
+        assert res.status_code == 200 and "six millimetres" in res.text
+        assert client.post("/api/agent/backup", headers=headers, json={}).status_code == 404

@@ -13,7 +13,8 @@ def main(argv=None):
     s = sub.add_parser("serve", help="start the local web UI + REST API")
     s.add_argument("--port", type=int, default=8765)
     s.add_argument("--no-browser", action="store_true")
-    sub.add_parser("mcp", help="run the MCP server on stdio")
+    mc = sub.add_parser("mcp", help="run the MCP server on stdio")
+    mc.add_argument("--reader", action="store_true", help="expose only the paper lookup tool")
     c = sub.add_parser("set-credential", help="store a credential in the OS keychain (prompted, not echoed)")
     c.add_argument("source")
     c.add_argument("key")
@@ -96,7 +97,10 @@ def main(argv=None):
         r = exhibit.write(a.review, a.out, a.names)
         print(f"{r['files']} files, {r['bytes'] / 1e6:.1f} MB in {r['folder']}. Open index.html, or serve the folder.")
     elif a.cmd == "mcp":
+        import os
         from .mcp_server import main as m
+        if a.reader:
+            os.environ["EVIDENCEDESK_MCP_READER"] = "1"
         m()
     elif a.cmd == "set-credential":
         from . import service

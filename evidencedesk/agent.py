@@ -360,14 +360,18 @@ def batch(review_id: int | str, stage: str = "ta", n: int = 20, abstract_chars: 
     if not take:
         return f"The {len(q)} left are being read by other agents. Next: plan({rid}) for another step, or try again in a few minutes."
     out = [f"{st} batch: {len(take)} of {len(q)} remaining" + (f" ({len(held)} held by other agents)" if held else "") + ". Criteria:", _criteria_text(proto), SRC]
-    for x in take:
-        r = d.one("SELECT * FROM reports WHERE id=?", (x["report_id"],))
+    batch_reports = [d.one("SELECT * FROM reports WHERE id=?", (x["report_id"],)) for x in take]
+    checks = integrity.inspect_many(d, batch_reports)
+    for r in batch_reports:
         ncts = loads(r["nct_ids_json"], [])
         head = f"## RPT-{r['id']} | {r['year'] or '-'} | {r['report_kind']} | {_clip(r['journal'], 40)}"
         if r["pmid"]:
             head += f" | PMID {r['pmid']}"
         if ncts:
             head += f" | {','.join(ncts[:3])}"
+        check = checks[r["id"]]
+        if check["flags"] or check["state"] != "found" or check["title"] == "unknown" or check["stale"]:
+            head += " | " + integrity.label(check)
         out.append(head)
         out.append(f"T: {r['title']}")
         out.append(f"A: {_clip(r['abstract'], abstract_chars) or '[no abstract]'}")
@@ -856,11 +860,12 @@ def find(query: str, review_id: int | str | None = None, limit: int = 8) -> str:
     if not r:
         return "nothing found; try other words, several wordings with | between them"
     seen, lines = set(), [SRC]
+    reports = [_db().one("SELECT * FROM reports WHERE id=?", (rep,)) for rep in dict.fromkeys(x["report"] for x in r)]
+    checks = integrity.inspect_many(_db(), reports)
     for x in r:
         rep = x["report"]
         if rep not in seen:
-            row = _db().one("SELECT * FROM reports WHERE id=?", (rep,))
-            lines.append(f"RPT-{rep} {integrity.label(integrity.inspect_report(_db(), row))}")
+            lines.append(f"RPT-{rep} {integrity.label(checks[rep])}")
             seen.add(rep)
         lines.append(f"RPT-{rep}" + ("" if review_id else f" (R{x['review_id']})") + f" {x['label']} [{x['location']}] {x['text']}")
     return "\n".join(lines)
