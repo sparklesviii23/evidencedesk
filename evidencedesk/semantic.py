@@ -35,6 +35,29 @@ ALIASES = {
     "chinese": "china",
     "emissions": "emission",
     "predicting": "prediction",
+    "women": "female",
+    "men": "male",
+    "females": "female",
+    "males": "male",
+    "sensitive": "sensitivity",
+    "yr": "year",
+    "yrs": "year",
+    "years": "year",
+    "percentages": "percentage",
+    "taller": "height",
+    "older": "age",
+    "younger": "age",
+    "weighs": "weight",
+    "kilograms": "kg",
+    "kilogram": "kg",
+    "centimeters": "cm",
+    "centimetres": "cm",
+    "millimeters": "mm",
+    "millimetres": "mm",
+    "highest": "maximum",
+    "lowest": "minimum",
+    "largest": "maximum",
+    "smallest": "minimum",
 }
 PHRASES = {
     r"u\.s": "us",
@@ -47,6 +70,16 @@ PHRASES = {
     r"number of observations": "count",
     r"per year": "annual",
     r"percentage points?": "points",
+    r"(test|training|validation|holdout) (?:data ?set|set)": r"\1 dataset",
+    r"body mass index": "bmi",
+    r"area under the (?:roc )?curve": "auc",
+    r"interquartile range": "iqr",
+    r"true positive rate": "sensitivity",
+    r"true negative rate": "specificity",
+    r"how tall": "what height",
+    r"how old": "what age",
+    r"sample count": "count",
+    r"pulses? per minute|beats per minute": "bpm",
 }
 FILLER = set(
     """
@@ -56,6 +89,7 @@ reports shown listed list recorded printed presented table study paper article a
 database survey comparison model measure measured value values result reading observations available
 score point points percentage sign number alone low high achieve reach covered method algorithm
 content concentration group sample compared compare respectively than goes observed follow
+calculate compute obtain tell me show find recorded measurement read indicate
 """.split()  # noqa: SIM905
 )
 GLUE = set("a an as by in on at for of to with from is was were the and".split())  # noqa: SIM905
@@ -114,9 +148,9 @@ def operation(q):
         return "ratio"
     if has("combined|add|sum|plus|in total"):
         return "sum"
-    if has("subtract|lower|smaller|lighter|less|fewer") and has("from|than"):
+    if has("subtract|lower|smaller|lighter|less|fewer|younger") and has("from|than"):
         return "reverse"
-    if has("beat|exceed(?:ed)?|lose|lost|heavier|higher|more|greater|larger"):
+    if has("beat|exceed(?:ed)?|lose|lost|heavier|higher|more|greater|larger|older|taller"):
         return "difference"
     if has("gap|apart|absolute difference|difference between"):
         return "gap"
@@ -134,6 +168,12 @@ def segments(q, topic):
         return " " if len(phrase & topic) >= 2 and not phrase - topic - FILLER else m[0]
 
     q = re.sub(
+        r"\bin the [^,?]{1,60}?\b(?:study|paper|article|survey|analysis) (?:on|of|about) [^,?]{1,70}(?=,|\?|$)",
+        strip_topic,
+        q,
+        flags=re.IGNORECASE,
+    )
+    q = re.sub(
         r"\bin (?:the )?(?:(?!\bin\b)[^,?]){1,94}?\b(?:study|paper|article|survey|analysis|comparison|database|dataset|table|data|model)\b",
         strip_topic,
         q,
@@ -142,7 +182,7 @@ def segments(q, topic):
     return [set(words(chunk)) for chunk in BOUNDARY.split(q)]
 
 
-def select(labels, chunks, title):
+def select(labels, chunks, title, *, pair=False, trace=None):
     """Resolve labels by their distinguishing words. Reject incompatible or tied mentions."""
     vocab = set().union(*labels.values())
     common = set.intersection(*labels.values()) if len(labels) > 1 else set()
@@ -160,13 +200,37 @@ def select(labels, chunks, title):
                 best = max(len(hits & labels[i]) for i in options)
                 options = [i for i in options if len(hits & labels[i]) == best]
         if len(options) > 1:
-            exact = [i for i in options if labels[i] - FILLER <= chunk]
+            exact = [i for i in options if labels[i] - GLUE <= chunk]
             if len(exact) == 1:
                 options = exact
             elif "alone" in chunk:
                 options = [i for i in options if not any(labels[j] < labels[i] for j in options)]
         if not options:
             raise ValueError("conflicting labels")
+        if len(options) > 1 and pair:
+            # "Women and men with pain" shares a qualifier across the two groups.
+            # Require both parallel labels to exist with exactly that qualifier.
+            for other in chunks:
+                context = (other & vocab) - common - GLUE
+                if not context or context & hits or not any(context <= label for label in labels.values()):
+                    continue
+                parallel = [
+                    i
+                    for i in options
+                    if any(
+                        labels[i] - hits == label - (context - labels[i])
+                        and context <= label
+                        and context & labels[i]
+                        for label in labels.values()
+                    )
+                ]
+                if len(parallel) == 1:
+                    options = parallel
+                    if trace is not None:
+                        trace.append(
+                            "Shared group qualifier: " + " ".join(sorted(context & labels[parallel[0]]))
+                        )
+                    break
         if len(options) > 1:
             ambiguous.append(set(options))
         if len(options) == 1 and options[0] not in selected:
@@ -220,7 +284,7 @@ TITLE = re.compile(r'^\s*in (?:the (?:paper|study) titled )?["“]([^"“”]+)[
 
 def exact_labels(t, labels, q, op):
     """Quoted labels must identify unique rows and headers literally, including signs and units."""
-    if re.search(r"±|\b(?:spread|interval|bound|upper|lower)\b", q, re.IGNORECASE):
+    if re.search(r"±|\b(?:spread|interval|bound|upper|lower|after|low|high)\b", q, re.IGNORECASE):
         raise ValueError("use unquoted wording for component selection")
     if set(words(q)) - FILLER - OPERATORS or op not in {
         "lookup",
@@ -271,30 +335,78 @@ def literal_plan(t, q, op):
     return exact_labels(t, selected, remainder, op)
 
 
-def plan(t, q, op, topic):
+def statistic(t, requested, trace):
+    """A table-wide note may define a statistic omitted from the headers."""
+    if not requested:
+        return "main"
+    note = re.sub(r"\s+", " ", t["notes"]).casefold()
+    if not note or re.search(r"\b(?:except for|only for|instead of|not reported)\b", note):
+        raise ValueError("no table-wide definition of the requested statistic")
+    named = set(words(note))
+    center = named & {"mean", "median"}
+    if len(center) != 1 or not requested <= named:
+        raise ValueError("conflicting or missing statistic in table notes")
+    if not re.search(
+        r"(?:presented|reported|expressed|shown|given|displayed|summari[sz]ed) (?:as|using)|(?:^|\b)(?:mean|median)s? *(?:±|\(|\[)",
+        note,
+    ):
+        raise ValueError("missing statistical convention in table notes")
+    spreads = requested & {"sd", "se"}
+    if spreads and ("±" not in note or named & {"sd", "se"} != spreads or len(spreads) != 1):
+        raise ValueError("table does not identify a unique spread")
+    trace.append("Table footnote: " + ", ".join(sorted(requested)))
+    return "spread" if spreads else "main"
+
+
+def plan(t, q, op, topic, trace=None):
+    trace = [] if trace is None else trace
     chunks = segments(q, topic)
     schema = facts.layout(t)
-    rows = {i: set(words(s)) for i, s in schema["rows"].items()}
-    columns = {j: set(words(h)) for j, h in schema["columns"].items() if j > 1}
+    terms = set(words(q))
+
+    def label(s):
+        if not any(w.isdecimal() for w in terms):
+            s = re.sub(r"\(\s*n\s*=\s*[\d,]+\s*\)", "", s, flags=re.IGNORECASE)
+        return set(words(s))
+
+    rows = {i: label(s) for i, s in schema["rows"].items()}
+    columns = {j: label(h) for j, h in schema["columns"].items() if j > 1}
     if not rows or not columns:
         raise ValueError("table has no selectable labels")
-    terms = set(words(q))
     row_vocab, col_vocab = set().union(*rows.values()), set().union(*columns.values())
     unknown = terms - topic - row_vocab - col_vocab - set(words(t["headers"][0])) - FILLER - OPERATORS
+    unbound = (set.union(*chunks) & {"after", "before", "low", "high"}) - row_vocab - col_vocab
+    if "±" in q:
+        unbound.discard("after")
+    if "minimum" in terms:
+        unbound.discard("low")
+    if "maximum" in terms:
+        unbound.discard("high")
+    if unbound:
+        raise ValueError("unmatched measurement condition")
+    requested = (set.union(*chunks) & {"mean", "median", "sd", "se"}) - row_vocab - col_vocab
+    # "SE" can also be a model prefix. Never expand an explicit row or column label.
+    unknown -= requested
     if unknown:
         raise ValueError("unmatched terms: " + ", ".join(sorted(unknown)))
+    convention = statistic(t, requested, trace)
     # Keep shared labels (e.g. 'effect') on the more specific axis.
     title = set(words(t["title"]))
     rchunks = [chunk - col_vocab if "through" in chunk else chunk for chunk in chunks]
-    r = select(rows, rchunks, title)
+    pair = op in {"ratio", "sum", "difference", "reverse", "gap"}
+    r = select(rows, rchunks, title, pair=pair, trace=trace)
     if len(r) == 3 and rows[r[0]] < rows[r[1]] and rows[r[0]] < rows[r[2]]:
         r = r[1:]
     covered = set.union(*(rows[i] for i in r))
     cchunks = [chunk - covered for chunk in chunks]
     if op == "range":
         cchunks = [{"maximum"}, {"minimum"}]
-    c = select(columns, cchunks, title)
+    c = select(columns, cchunks, title, pair=pair, trace=trace)
     p = parts(q, schema["columns"][c[0]], chunks, op)
+    if convention == "spread":
+        if p != ["main"]:
+            raise ValueError("conflicting component requests")
+        p = ["spread"]
     if "second" in p and not any("(" in row[c[0] - 1][0] for row in t["body"]):
         p = ["main"]
     if ("ci" in terms or op == "interval") and "ci" not in columns[c[0]]:
@@ -306,6 +418,28 @@ def plan(t, q, op, topic):
     return expression(r, c, p, op, q)
 
 
+SCOPE = re.compile(r'\b(?:in|using|from) the ((?:(?!\bin\b)[^,?"“]){2,85}?) table\b', re.IGNORECASE)
+
+
+def scoped_question(t, q, trace):
+    """Check a named table against its own caption before binding cells."""
+
+    def narrow(m):
+        requested = set(words(m[1])) - GLUE
+        if not requested:
+            return m[0]
+        caption = set(words(t["caption"]))
+        if requested <= caption:
+            trace.append("Caption: " + m[1])
+            return " "
+        # A phrase may describe the article, e.g. "the Northern China table".
+        if requested <= caption | set(words(t["title"])):
+            return m[0]
+        raise ValueError("table topic does not match the caption")
+
+    return SCOPE.sub(narrow, q)
+
+
 class Parser:
     """Reuse the snapshot's title and caption vocabulary for independent questions."""
 
@@ -314,6 +448,7 @@ class Parser:
         self.postings = defaultdict(list)
         self.topics = {}
         self.titles = defaultdict(list)
+        self.axes = None
         for source, title, caption in db.execute(
             "SELECT source,title,caption FROM grids JOIN papers ON paper=id WHERE warning='' ORDER BY source"
         ):
@@ -332,6 +467,60 @@ class Parser:
                 scores[source] += weight
         return scores.most_common(24)
 
+    def label_candidates(self, q):
+        """Recover distinctive row and header names absent from titles and captions."""
+        terms = set(words(q)) - FILLER - OPERATORS
+        if len(terms) < 2:
+            return []
+        if self.axes is None:
+            self.axes = []
+            for source, body, headers in self.db.execute(
+                "SELECT source,body,headers FROM grids WHERE warning='' ORDER BY source"
+            ):
+                rows = set(words(" ".join(row[0][0] for row in json.loads(body))))
+                cols = set(words(" ".join(json.loads(headers)[1:])))
+                self.axes.append((source, rows, cols))
+        matches = []
+        for source, rows, cols in self.axes:
+            if not (terms & (rows - cols) and terms & (cols - rows)):
+                continue
+            if terms - rows - cols - self.topics[source] - {"sd", "se", "mean", "median"}:
+                continue
+            matches.append((source, 1))
+            if len(matches) > 24:
+                return []
+        return matches
+
+    def resolve(self, q, candidates, op, *, fixed=False):
+        matches = []
+        reason = "name the study topic and both measurement labels"
+        for source, score in candidates:
+            if score < candidates[0][1] * 0.4:
+                break
+            t = facts.table(self.db, source)
+            trace = []
+            literal = False
+            try:
+                question = scoped_question(t, q, trace)
+                quoted = QUOTED.findall(question)
+                if quoted:
+                    expr, rows = exact_labels(t, quoted, QUOTED.sub(" ", question), op)
+                else:
+                    try:
+                        expr, rows = literal_plan(t, question, op)
+                        literal = True
+                    except ValueError:
+                        expr, rows = plan(t, question, op, self.topics[source], trace)
+            except ValueError as e:
+                if source == candidates[0][0]:
+                    reason = str(e)
+                continue
+            labels = set().union(*(set(words(t["body"][i - 1][0][0])) for i in rows))
+            specificity = len(labels & set(words(question)) - GLUE)
+            rank = score if fixed or quoted else score + 2 * specificity
+            matches.append((rank * (1.25 if literal else 1), t, expr, rows, trace))
+        return matches, reason
+
     def answer(self, q):
         if not isinstance(q, str) or not q.strip() or len(q) > 1000:
             raise ValueError("use a non-empty English question up to 1000 characters")
@@ -343,39 +532,28 @@ class Parser:
                 q = q[title.end() :]
             else:
                 candidates = self.candidates(q)
-            quoted = QUOTED.findall(q)
             request = QUOTED.sub(" ", q)
             op = operation(request)
-            matches = []
-            reason = "name the study topic and both measurement labels"
-            for source, score in candidates:
-                if score < candidates[0][1] * 0.4:
-                    break
-                t = facts.table(self.db, source)
-                literal = False
-                try:
-                    if quoted:
-                        expr, rows = exact_labels(t, quoted, request, op)
-                    else:
-                        try:
-                            expr, rows = literal_plan(t, q, op)
-                            literal = True
-                        except ValueError:
-                            expr, rows = plan(t, q, op, self.topics[source])
-                except ValueError as e:
-                    if source == candidates[0][0]:
-                        reason = str(e)
-                    continue
-                labels = set().union(*(set(words(t["body"][i - 1][0][0])) for i in rows))
-                specificity = len(labels & set(words(q)) - GLUE)
-                rank = score if title or quoted else score + 2 * specificity
-                matches.append((rank * (1.25 if literal else 1), t, expr, rows))
+            matches, reason = self.resolve(q, candidates, op, fixed=bool(title))
+            fallback = False
+            if not matches and not title:
+                fallback = True
+                matches, _ = self.resolve(q, self.label_candidates(q), op, fixed=True)
             if not matches:
                 raise ValueError(reason)
             matches.sort(key=lambda hit: -hit[0])
-            score, t, expr, rows = matches[0]
+            score, t, expr, rows, trace = matches[0]
             if len(matches) > 1 and matches[1][0] >= 0.9 * score:
+                result["alternatives"] = [
+                    {k: candidate[k] for k in ("source", "title", "label", "caption")}
+                    for rank, candidate, *_ in matches[:4]
+                    if rank >= 0.9 * score
+                ]
                 raise ValueError("multiple plausible tables, specify the study and table topic")
+            if fallback:
+                trace.append("Recovered the table from its row and column labels")
+            if trace:
+                result["resolution"] = trace
             tables = {"A": t}
             answer = fact_query.calculate(self.db, tables, expr)
             if op == "gap" and answer["value"].startswith("-"):
