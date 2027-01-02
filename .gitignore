@@ -7,3 +7,10 @@ __pycache__/
 .claude/
 # Private compiled sources retain original attachments.
 *.edc
+# Private evidence stores include excerpts, annotations and model responses.
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*

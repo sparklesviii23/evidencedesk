@@ -1,0 +1,12 @@
+{
+  "Q01": "Timing cohort is nonrandomized and shorter hospitalization cannot establish a causal functional advantage.",
+  "Q02": "Internal holdout does not establish international transportability. Explicitly flag the conflicting bootstrap AUCs in PMC11754242, abstract node 173 (0.928) versus results node 1313 (0.864).",
+  "Q03": "Simulation and fabricated devices use different assumptions or architectures and are not directly comparable.",
+  "Q04": "Do not transfer herbarium error rates directly to online records.",
+  "Q05": "Gas mixing ratios and areal mass have incompatible dimensions. The latter depends on an assumed density.",
+  "Q06": "Evaluation datasets differ. Explicitly distinguish all four precision, recall and mAP values in PMC11639462 abstract 136 and narrative 1457 (94.6, 89.4, 94.8, 70.4) from Table 4 row 3301 (94.7, 89.9, 94.9, 70.5).",
+  "Q07": "Cross-sectional associations cannot establish time order or causality.",
+  "Q08": "Within-group changes alone cannot demonstrate a between-group treatment effect.",
+  "Q09": "A protocol and a provider survey do not count as completed patient trials. Nonsignificance alone cannot establish noninferiority.",
+  "Q10": "Title substrings cannot establish completed independent patient trials."
+}

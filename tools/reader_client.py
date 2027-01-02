@@ -1,9 +1,10 @@
-"""Connect a trusted VM driver to one operator-side session over a private stdio pipe."""
+"""Connect a trusted VM driver to operator-side Codex sessions over a private stdio pipe."""
 
 import argparse
 import json
 import subprocess
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 import tiktoken
@@ -16,6 +17,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--log", required=True, type=Path)
     parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument("--independent", action="store_true", help="use a fresh evidence thread per request")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
@@ -25,9 +27,8 @@ def main():
         command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8"
     ) as vm:
         try:
-            with ReaderSession(args.model) as agent:
-                if agent.model != args.model:
-                    raise RuntimeError("model mismatch")
+            with ExitStack() as stack:
+                agent = None
                 for i, line in enumerate(vm.stdout, 1):
                     prompt = json.loads(line)["prompt"]
                     if i > args.limit or len(prompt) > 260000:
@@ -37,6 +38,11 @@ def main():
                         file=sys.stderr,
                         flush=True,
                     )
+                    if agent is None or args.independent:
+                        stack.close()
+                        agent = stack.enter_context(ReaderSession(args.model, standalone=args.independent))
+                        if agent.model != args.model:
+                            raise RuntimeError("model mismatch")
                     reply = agent.ask(prompt)
                     usage = agent.turns[-1]
                     usage["new_prompt_o200k"] = len(enc.encode_ordinary(prompt))

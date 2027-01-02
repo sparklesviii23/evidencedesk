@@ -270,6 +270,7 @@ evidencedesk compiled DIR --phrase TEXT           # search with counts and a lim
 evidencedesk compiled DIR --packets --all --tables  # XML statistics mentions and matching tables
 evidencedesk read-batch DIR questions.json --preview --out preview.json  # inspect the initial request offline
 evidencedesk read-batch DIR questions.json --out answers.json  # send selected XML evidence to Codex
+evidencedesk read-batch DIR questions.json --store papers.sqlite --out next.json  # resume or reuse stored evidence
 evidencedesk restore-source FILE.edc --out FILE   # verify and recover the original bytes
 evidencedesk example                              # load the worked example
 evidencedesk pack REVIEW / open FILE              # one .evidence file out, or in

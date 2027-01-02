@@ -30,14 +30,14 @@ def check_usage(calls):
     return {**previous, "turns": len(calls), "newPromptO200k": sum(c["new_prompt_o200k"] for c in calls)}
 
 
-def verify(record, key, tasks):
+def verify(record, key, tasks, usage_check=check_usage):
     if (
         record["questions_sha256"] != QUESTIONS_HASH
         or record["manifest_sha256"] != sha(MANIFEST.read_bytes())
         or record["coverage"] != {"xml": 1000}
     ):
         raise ValueError("study inputs changed")
-    result = check_usage(record["usage"])
+    result = usage_check(record["usage"])
     replies = {k: [None] * len(q["fields"]) for k, q in tasks.items()}
     when = {k: [None] * len(v) for k, v in replies.items()}
     seen = set()

@@ -93,6 +93,39 @@ The preview writes the exact first request, matched source IDs and coverage loca
 
 The [frozen batch](../benchmarks/persistent-1000/batch.json) and [measured comparison](../benchmarks/persistent-1000/REPORT.md) show how the reader handled ten questions over a 1,000-article snapshot.
 
+## Reuse evidence across sessions
+
+Add `--store` to the same batch command. The first run creates a private SQLite file. Use the same store and a new output path on later runs. Keep the store outside the repository in a private folder. It holds source excerpts, questions, model responses, source references and token records. Use trusted stores only.
+
+```bash
+evidencedesk read-batch DIR questions.json --store papers.sqlite --preview --out preview.json
+evidencedesk read-batch DIR questions.json --store papers.sqlite --out first.json
+evidencedesk read-batch DIR questions.json --store papers.sqlite --out next.json
+```
+
+The preview stays offline and leaves the store unchanged. In a live run, only unresolved work can trigger a model call. The reader checks the local archives even for a complete cache hit. The summary shows `cached_questions`, `turns`, `total_tokens` and any `unresolved` fields. Zero model calls still require local file reads.
+
+**What is reused?** Each question has a separate history. Its key covers the question, requested model, reader version, selected source IDs, checksums and text views. Title counts depend on the complete XML inventory. An unrelated new paper leaves detailed answers reusable. Changing a question, including its fields, creates a new entry. To pin model identity, supply the same `--model` on each run. Omitting it uses one shared default preference even if the configured model later changes. For an independent check, start a new store.
+
+**What goes into a call?** Each request uses a fresh read-only Codex thread. It gets the original question, missing fields, known field values and newly selected evidence. Previously supplied blocks stay in SQLite. Several tasks can share a passage in the same request. The store uses a base allowance of 3,800 characters per source per question, up to 1,100 more for matching tables and one additional measurement or definition paragraph up to 2,300 characters. The first follow-up allowance defaults to 5,200 characters and later ones double it. Title and request formatting cost additional tokens. These allowances guide retrieval and do not cap total model usage.
+
+**How do I resume?** The reader commits each valid response separately. If a call fails, run again with the same store and a fresh output name. Earlier fields stay locked and earlier explanations stay available. A confident wrong answer can persist. Inspect the sources and use a separate store for a fresh read when needed. A task may remain incomplete if there is no more relevant evidence.
+
+**What should an agent read?** Use the question ID to select `answers[id]`. Keep the latest `reason`, `earlier_reasons` and all `caveats` together. Use `sources_by_turn[id]` to reopen the blocks behind the answer. A caveat is a model observation, so verify it against the original text. A cached result can have an empty `history` because that field covers only new model calls.
+
+```python
+import json
+from pathlib import Path
+
+result = json.loads(Path("next.json").read_text())
+answer = result["answers"]["Q1"]
+print(answer["answers"], answer["reason"])
+print(answer["earlier_reasons"], answer["caveats"])
+print(result["sources_by_turn"]["Q1"])
+```
+
+See the [Codex Cloud evidence store study](../benchmarks/store-1000/REPORT.md) for measured savings, caveat checks and offline replay.
+
 ## What happens when agents answer scientific questions
 
 The [paired agent study](../benchmarks/agents-1000/REPORT.md) tested a short first read followed by a wider read when an answer was incomplete. A first pass missed 16 of 100 scored fields. Reopening abstracts, results and tables for five questions recovered those fields at 28.96% lower total token use than reading the selected complete papers on this sample. The study code implements this experimental retry logic. Regular compiler queries return evidence and never launch a model.

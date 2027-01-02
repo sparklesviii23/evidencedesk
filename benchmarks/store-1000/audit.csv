@@ -1,0 +1,101 @@
+question,index,field,key,cold_value,cold_turn,cold_status,repeat_value,repeat_turn,repeat_status,measured_value,measured_turn,measured_status,confirmed_value,confirmed_turn,confirmed_status
+Q01,1,PT timing cohort total N,569,569,1,correct,569,1,correct,569,1,correct,569,1,correct
+Q01,2,N starting under 12 hours,216,216,1,correct,216,1,correct,216,1,correct,216,1,correct
+Q01,3,N starting at 12–24 hours,262,262,1,correct,262,1,correct,262,1,correct,262,1,correct
+Q01,4,"LOS reduction in days for <24 h vs 24–48 h, positive magnitude",0.47,0.47,1,correct,0.47,1,correct,0.47,1,correct,0.47,1,correct
+Q01,5,"Additional hours saved for <12 h vs 12–24 h, from reported means",5.04,5.04,1,correct,5.04,1,correct,5.04,1,correct,5.04,1,correct
+Q01,6,P value for this additional LOS contrast,0.009,0.009,1,correct,0.009,1,correct,0.009,1,correct,0.009,1,correct
+Q01,7,Does timing cohort establish a causal functional advantage? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
+Q01,8,HAL-SJ trial randomized total N,76,76,1,correct,76,1,correct,76,1,correct,76,1,correct
+Q01,9,Last postoperative day of immediate active extension improvement per abstract,5,5,1,correct,5,1,correct,5,1,correct,5,1,correct
+Q01,10,Significant between-group KOOS advantage per abstract? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
+Q02,1,CHD training ROC AUC,0.987,0.987,1,correct,0.987,1,correct,0.987,1,correct,0.987,1,correct
+Q02,2,CHD validation ROC AUC,0.996,0.996,1,correct,0.996,1,correct,0.996,1,correct,0.996,1,correct
+Q02,3,CHD validation PR AUC,0.96,0.96,1,correct,0.96,1,correct,0.96,1,correct,0.96,1,correct
+Q02,4,CHD bootstrap ROC AUC stated in abstract,0.928,0.928,1,correct,0.928,1,correct,0.928,1,correct,0.928,1,correct
+Q02,5,CHD bootstrap ROC AUC stated in main results text,0.864,0.864,1,correct,0.864,1,correct,0.864,1,correct,0.864,1,correct
+Q02,6,Was the CHD validation split internal to the same national survey? yes/no,yes,yes,1,correct,yes,1,correct,yes,1,correct,yes,1,correct
+Q02,7,Hypertension ensemble Table 4 Korean test AUROC to four decimals,0.9022,0.9022,1,correct,0.9022,1,correct,0.9022,1,correct,0.9022,1,correct
+Q02,8,Same Table 4 Japanese external AUROC to four decimals,0.8242,0.8242,1,correct,0.8242,1,correct,0.8242,1,correct,0.8242,1,correct
+Q02,9,Absolute fall in AUROC using those Table 4 values,0.078,0.078,1,correct,0.078,1,correct,0.078,1,correct,0.078,1,correct
+Q02,10,Does a random holdout demonstrate international transportability by itself? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
+Q03,1,"Best ETL [TiO2, ZnO, MoO3]",TiO2,TiO2,1,correct,TiO2,1,correct,TiO2,1,correct,TiO2,1,correct
+Q03,2,Best simulated efficiency percent,35.21,35.21,1,correct,35.21,1,correct,35.21,1,correct,35.21,1,correct
+Q03,3,"Best absorber thickness for that ETL, nm",800,800,1,correct,800,1,correct,800,1,correct,800,1,correct
+Q03,4,"That ETL thickness, nm",60,60,1,correct,60,1,correct,60,1,correct,60,1,correct
+Q03,5,Tandem reported small-cell peak percent,29.4,29.4,1,correct,29.4,1,correct,29.4,1,correct,29.4,1,correct
+Q03,6,Certified efficiency percent,28.7,28.7,1,correct,28.7,1,correct,28.7,1,correct,28.7,1,correct
+Q03,7,16 cm2 aperture efficiency percent,26.3,26.3,1,correct,26.3,1,correct,26.3,1,correct,26.3,1,correct
+Q03,8,Peak to 16 cm2 decline in percentage points,3.1,3.1,1,correct,3.1,1,correct,3.1,1,correct,3.1,1,correct
+Q03,9,Encapsulated maximum power point tracking duration in hours associated with 96.8 percent retention,780,780,1,correct,780,1,correct,780,1,correct,780,1,correct
+Q03,10,Was the inverted optimum obtained by simulation? yes/no,yes,yes,1,correct,yes,1,correct,yes,1,correct,yes,1,correct
+Q04,1,Minimum relative abundance for common species in percent,1,1,2,correct,1,2,correct,1,1,correct,1,1,correct
+Q04,2,Site-scale total richness R squared,0.2,0.2,1,correct,0.2,1,correct,0.2,1,correct,0.2,1,correct
+Q04,3,Site-scale common richness R squared,0.89,0.89,1,correct,0.89,1,correct,0.89,1,correct,0.89,1,correct
+Q04,4,Plot-scale common richness R squared,0.78,0.78,1,correct,0.78,1,correct,0.78,1,correct,0.78,1,correct
+Q04,5,Plot-scale total richness R squared,0.69,0.69,1,correct,0.69,1,correct,0.69,1,correct,0.69,1,correct
+Q04,6,Common minus total R squared at the site scale,0.69,0.69,1,correct,0.69,1,correct,0.69,1,correct,0.69,1,correct
+Q04,7,Average herbarium misidentification percent,18,18,1,correct,18,1,correct,18,1,correct,18,1,correct
+Q04,8,H. hibernica misidentification percent,55,55,1,correct,55,1,correct,55,1,correct,55,1,correct
+Q04,9,H. azorica misidentification percent,48,48,1,correct,48,1,correct,48,1,correct,48,1,correct
+Q04,10,Did the authors directly verify the same error rate across all online records? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
+Q05,1,Microphone NH3 minimum detection limit in ppm,0.875,0.875,3,correct,0.875,3,correct,0.875,1,correct,0.875,1,correct
+Q05,2,External-cavity NH3 limit in ppm,11.2,11.2,2,correct,11.2,2,correct,11.2,1,correct,11.2,1,correct
+Q05,3,Intra-cavity NH3 limit in ppm,2.0,2.0,3,correct,2.0,3,correct,2.0,1,correct,2.0,1,correct
+Q05,4,External divided by microphone NH3 limit,12.8,12.8,3,correct,12.8,3,correct,12.8,1,correct,12.8,1,correct
+Q05,5,Intra-cavity water limit in ppm,41,41.0,2,correct,41.0,2,correct,41.0,1,correct,41.0,1,correct
+Q05,6,Laser tuning range in nm,9.44,9.44,1,correct,9.44,1,correct,9.44,1,correct,9.44,1,correct
+Q05,7,Cinnamoylglycine limit in micrograms per square cm,24.6,24.6,1,correct,24.6,1,correct,24.6,1,correct,24.6,1,correct
+Q05,8,Assumed analyte density in grams per cubic cm,1.23,1.23,1,correct,1.23,1,correct,1.23,1,correct,1.23,1,correct
+Q05,9,Minimum analyte layer thickness in micrometres,0.2,0.2,1,correct,0.2,1,correct,0.2,1,correct,0.2,1,correct
+Q05,10,Can the areal mass limit be directly divided by a gas mixing ratio for a fair rank? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
+Q06,1,Semi-natural grassland AP50 with greenhouse training only,44.1,44.1,1,correct,44.1,1,correct,44.1,1,correct,44.1,1,correct
+Q06,2,Same AP50 after adding experimental grassland training before adding natural data,71.9,71.9,1,correct,71.9,1,correct,71.9,1,correct,71.9,1,correct
+Q06,3,Same AP50 after adding natural data too,96.5,96.5,1,correct,96.5,1,correct,96.5,1,correct,96.5,1,correct
+Q06,4,First to final AP50 gain in points,52.4,52.4,1,correct,52.4,1,correct,52.4,1,correct,52.4,1,correct
+Q06,5,Final semi-natural AP without 50 suffix,65.4,65.4,1,correct,65.4,1,correct,65.4,1,correct,65.4,1,correct
+Q06,6,Bird precision percent,94.6,94.6,1,correct,94.6,1,correct,94.6,1,correct,94.6,1,correct
+Q06,7,Bird recall percent,89.4,89.4,1,correct,89.4,1,correct,89.4,1,correct,89.4,1,correct
+Q06,8,Bird mAP at 0.5 percent,94.8,94.8,1,correct,94.8,1,correct,94.8,1,correct,94.8,1,correct
+Q06,9,Bird mAP at 0.5 to 0.95 percent,70.4,70.4,1,correct,70.4,1,correct,70.4,1,correct,70.4,1,correct
+Q06,10,Would ranking them for a common target require comparable evaluation data? yes/no,yes,yes,1,correct,yes,1,correct,yes,1,correct,yes,1,correct
+Q07,1,Stroke sample N,275,275,1,correct,275,1,correct,275,1,correct,275,1,correct
+Q07,2,Stroke PSSS to SB coefficient before adding ESES per results narrative,-4.938,-4.938,1,correct,-4.938,1,correct,-4.938,1,correct,-4.938,1,correct
+Q07,3,Direct PSSS coefficient with ESES,-4.196,-4.196,1,correct,-4.196,1,correct,-4.196,1,correct,-4.196,1,correct
+Q07,4,Total minus direct coefficient signed,-0.742,-0.742,1,correct,-0.742,1,correct,-0.742,1,correct,-0.742,1,correct
+Q07,5,"Mediation in stroke [partial, complete, none]",partial,partial,1,correct,partial,1,correct,partial,1,correct,partial,1,correct
+Q07,6,Pregnancy sample N,180,180,1,correct,180,1,correct,180,1,correct,180,1,correct
+Q07,7,Self-esteem indirect effect in pregnancy,0.05,0.05,1,correct,0.05,1,correct,0.05,1,correct,0.05,1,correct
+Q07,8,Pregnancy stress by social support interaction p value,0.036,0.036,1,correct,0.036,1,correct,0.036,1,correct,0.036,1,correct
+Q07,9,"Role of social support in pregnancy model [mediator, moderator]",moderator,moderator,1,correct,moderator,1,correct,moderator,1,correct,moderator,1,correct
+Q07,10,Is temporal ordering unresolved by these cross-sectional models? yes/no,yes,yes,1,correct,yes,1,correct,yes,1,correct,yes,1,correct
+Q08,1,Mirror arm mean pain at baseline,5.15,5.15,1,correct,5.15,1,correct,5.15,1,correct,5.15,1,correct
+Q08,2,Mirror arm mean pain at week 8,2.25,2.25,1,correct,2.25,1,correct,2.25,1,correct,2.25,1,correct
+Q08,3,Control mean pain at baseline,6.1,6.1,1,correct,6.1,1,correct,6.1,1,correct,6.1,1,correct
+Q08,4,Control mean pain at week 8,4.1,4.1,1,correct,4.1,1,correct,4.1,1,correct,4.1,1,correct
+Q08,5,Mirror reduction minus control reduction from those means,0.9,0.9,1,correct,0.9,1,correct,0.9,1,correct,0.9,1,correct
+Q08,6,Was the between-arm difference in pain improvement nonsignificant for mirror therapy? yes/no,yes,yes,1,correct,yes,1,correct,yes,1,correct,yes,1,correct
+Q08,7,MS experimental group N,8,8,1,correct,8,1,correct,8,1,correct,8,1,correct
+Q08,8,MS control group N,10,10,1,correct,10,1,correct,10,1,correct,10,1,correct
+Q08,9,MS cognitive Timed Up and Go within-intervention p value in abstract,0.003,0.003,1,correct,0.003,1,correct,0.003,1,correct,0.003,1,correct
+Q08,10,MS abstract reports statistically significant between-group differences? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
+Q09,1,Number of eligible titles before design screening,4,4,1,correct,4,1,correct,4,1,correct,4,1,correct
+Q09,2,Completed randomized patient trials,2,2,1,correct,2,1,correct,2,1,correct,2,1,correct
+Q09,3,Protocols without patient results,1,1,1,correct,1,1,correct,1,1,correct,1,1,correct
+Q09,4,Provider surveys,1,1,1,correct,1,1,correct,1,1,correct,1,1,correct
+Q09,5,Hip replacement trial randomized N,64,64,1,correct,64,1,correct,64,1,correct,64,1,correct
+Q09,6,Low back pain trial randomized N,54,54,1,correct,54,1,correct,54,1,correct,54,1,correct
+Q09,7,Sum randomized across completed patient trials,118,118,1,correct,118,1,correct,118,1,correct,118,1,correct
+Q09,8,Low back pain completers across both arms,46,46,1,correct,46,1,correct,46,1,correct,46,1,correct
+Q09,9,"Hip trial noninferiority margin for HOOS quality of life, points",17,17,1,correct,17,1,correct,17,1,correct,17,1,correct
+Q09,10,Should a protocol and a provider survey be excluded from a completed patient trial efficacy pool? yes/no,yes,yes,1,correct,yes,1,correct,yes,1,correct,yes,1,correct
+Q10,1,R,31,31,1,correct,31,1,correct,31,1,correct,31,1,correct
+Q10,2,P,15,15,1,correct,15,1,correct,15,1,correct,15,1,correct
+Q10,3,Both R and P,7,7,1,correct,7,1,correct,7,1,correct,7,1,correct
+Q10,4,Both R and V,1,1,1,correct,1,1,correct,1,1,correct,1,1,correct
+Q10,5,R with neither P nor V,23,23,1,correct,23,1,correct,23,1,correct,23,1,correct
+Q10,6,T,4,4,1,correct,4,1,correct,4,1,correct,4,1,correct
+Q10,7,Both R and T,3,3,1,correct,3,1,correct,3,1,correct,3,1,correct
+Q10,8,All of R P and T,1,1,1,correct,1,1,correct,1,1,correct,1,1,correct
+Q10,9,R or P inclusive,39,39,1,correct,39,1,correct,39,1,correct,39,1,correct
+Q10,10,Do all remaining R titles necessarily report completed independent patient trials? yes/no,no,no,1,correct,no,1,correct,no,1,correct,no,1,correct
