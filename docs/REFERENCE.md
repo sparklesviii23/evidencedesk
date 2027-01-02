@@ -259,10 +259,16 @@ See [Paper search and cloud storage](PAPERS.md) for the reader profile, automati
 
 ## Command line
 
+The [paper compiler guide](COMPILER.md) covers offline snapshots, private attachments, node types and packet formats.
+
 ```bash
 evidencedesk serve [--port 8765] [--no-browser]   # the page and REST
 evidencedesk mcp                                  # MCP server on stdio (same as evidencedesk-mcp)
 evidencedesk agent <tool> [json | arguments]      # any agent tool from a shell
+evidencedesk compile REVIEW --out DIR             # compile attachments to a new private directory
+evidencedesk compiled DIR --phrase TEXT           # search with counts and a limit
+evidencedesk compiled DIR --packets --all --tables  # XML statistics mentions and matching tables
+evidencedesk restore-source FILE.edc --out FILE   # verify and recover the original bytes
 evidencedesk example                              # load the worked example
 evidencedesk pack REVIEW / open FILE              # one .evidence file out, or in
 evidencedesk exhibit REVIEW --out DIR [--names]   # read-only copy for a website; reviewers' names only with --names

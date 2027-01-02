@@ -1,0 +1,56 @@
+[
+  {
+    "paper": "PMC11310077",
+    "page": 26,
+    "ref": "e6fb91e73030059c.679",
+    "image_objects": 1,
+    "ocr_chars": 3572,
+    "method": "English Tesseract",
+    "review": "Check form layout and checkbox states against the source."
+  },
+  {
+    "paper": "PMC11310077",
+    "page": 27,
+    "ref": "e6fb91e73030059c.681",
+    "image_objects": 0,
+    "ocr_chars": 4674,
+    "method": "English Tesseract",
+    "review": "Check form layout and checkbox states against the source."
+  },
+  {
+    "paper": "PMC11310077",
+    "page": 28,
+    "ref": "e6fb91e73030059c.683",
+    "image_objects": 0,
+    "ocr_chars": 1876,
+    "method": "English Tesseract",
+    "review": "Check form layout and checkbox states against the source."
+  },
+  {
+    "paper": "PMC11310083",
+    "page": 23,
+    "ref": "ab2b9876e0374f32.470",
+    "image_objects": 1,
+    "ocr_chars": 3411,
+    "method": "English Tesseract",
+    "review": "Check form layout and checkbox states against the source."
+  },
+  {
+    "paper": "PMC11310083",
+    "page": 24,
+    "ref": "ab2b9876e0374f32.472",
+    "image_objects": 0,
+    "ocr_chars": 2889,
+    "method": "English Tesseract",
+    "review": "Check form layout and checkbox states against the source."
+  },
+  {
+    "paper": "PMC11310083",
+    "page": 25,
+    "ref": "ab2b9876e0374f32.474",
+    "image_objects": 0,
+    "ocr_chars": 444,
+    "method": "English Tesseract",
+    "review": "Check form layout and checkbox states against the source."
+  }
+]

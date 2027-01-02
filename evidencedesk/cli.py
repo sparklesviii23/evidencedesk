@@ -39,6 +39,24 @@ def main(argv=None):
     xb.add_argument("review", type=int)
     xb.add_argument("--out", required=True, help="an empty folder, or one written by this command before")
     xb.add_argument("--names", action="store_true", help="keep the names of people (left out by default)")
+    co = sub.add_parser("compile", help="compile every review attachment into a private, reversible local archive")
+    co.add_argument("review", type=int)
+    co.add_argument("--out", required=True, help="new directory, including restricted originals")
+    cq = sub.add_parser("compiled", help="query a compiled folder or .edc file, with coverage counts")
+    cq.add_argument("source")
+    cq.add_argument("--phrase", action="append", default=[])
+    cq.add_argument("--kind", default="paragraph")
+    cq.add_argument("--rule", choices=["statistics", "expanded"])
+    cq.add_argument("--format", dest="source_format", choices=["xml", "pdf", "text", "opaque"])
+    cq.add_argument("--ref")
+    cq.add_argument("--packets", action="store_true", help="one compact JSON array per XML file")
+    cq.add_argument("--tables", action="store_true", help="include matching tables with --packets --all")
+    cq.add_argument("--limit", type=int, default=3)
+    cq.add_argument("--offset", type=int, default=0)
+    cq.add_argument("--all", action="store_true", help="all remaining hits, best redirected to a private file")
+    cr = sub.add_parser("restore-source", help="recover one original file into a new path")
+    cr.add_argument("source")
+    cr.add_argument("--out", required=True)
     sc = sub.add_parser("scan", help="index a review, check its citations and optionally write local JSON Lines")
     sc.add_argument("review", type=int)
     sc.add_argument("--out", help="new private JSONL file, including all indexed text")
@@ -63,11 +81,48 @@ def main(argv=None):
         faulthandler.register(signal.SIGUSR1, all_threads=True)  # `kill -USR1 <pid>` dumps all thread stacks
     except (AttributeError, OSError, ValueError):
         pass  # no such signal on this system, or no real stderr
-    if a.cmd in {"scan", "backup", "restore", "vm"}:
+    if a.cmd in {"compiled", "restore-source", "compile", "scan", "backup", "restore", "vm"}:
         from . import cloud
         try:
             if a.cmd == "vm":
                 raise SystemExit(cloud.vm(a.profile, a.command, a.dir, a.config))
+            if a.cmd == "compiled":
+                from . import compiled
+                if a.packets:
+                    if (a.ref or a.phrase or a.offset or a.kind != "paragraph" or
+                            a.source_format not in (None, "xml") or a.limit < 1):
+                        raise ValueError("packets use XML statistics rules and a positive per-paper limit")
+                    if a.tables and not a.all:
+                        raise ValueError("use --all to include tables")
+                    count = 0
+                    for doc in compiled.documents(a.source):
+                        if doc.format == "xml":
+                            source_id = doc.path.stem.removesuffix(".xml")
+                            packet = compiled.packet(doc, source_id, a.rule or "expanded",
+                                                     None if a.all else a.limit, tables=a.tables)
+                            print(json.dumps(packet, ensure_ascii=False, separators=(",", ":")))
+                            count += 1
+                    if not count:
+                        raise ValueError("no compiled XML sources")
+                    return
+                if a.tables:
+                    raise ValueError("use --tables with --packets --all")
+                result = compiled.query(a.source, a.phrase, kind=a.kind, rule=a.rule, ref=a.ref,
+                                        limit=a.limit, offset=a.offset, full=a.all, source_format=a.source_format)
+                print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+                return
+            if a.cmd == "restore-source":
+                from . import compiler
+                doc = compiler.load(a.source)
+                print(json.dumps({"bytes": doc.restore(a.out), "sha256": doc.sha256}))
+                return
+            if a.cmd == "compile":
+                from . import compiler, service
+                result = compiler.compile_review(service.db(), a.review, a.out)
+                print(json.dumps(result))
+                if result["missing_or_changed"]:
+                    raise SystemExit(1)
+                return
             if a.cmd == "scan":
                 from . import papers, service
                 result = papers.scan(service.db(), a.review, a.out, a.refresh)
