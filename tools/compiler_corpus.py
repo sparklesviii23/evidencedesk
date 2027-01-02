@@ -32,7 +32,7 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def get(client, url, **params):
+def get(client, url, *, max_bytes=MAX_BYTES, **params):
     for delay in [1, 2, 4]:
         try:
             with client.stream("GET", url, params=params) as r:
@@ -41,7 +41,7 @@ def get(client, url, **params):
                     data = bytearray()
                     for chunk in r.iter_bytes(65536):
                         data.extend(chunk)
-                        if len(data) > MAX_BYTES:
+                        if len(data) > max_bytes:
                             raise ValueError("size-limit")
                     return bytes(data)
         except (httpx.TransportError, httpx.StreamError):

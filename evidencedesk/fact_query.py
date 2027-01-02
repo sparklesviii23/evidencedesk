@@ -360,6 +360,18 @@ def compare(db, source, rows, columns, part="main"):
 def configure(sub):
     root = sub.add_parser("facts", help="index and query cited scientific measurements")
     commands = root.add_subparsers(dest="action", required=True)
+    cross = commands.add_parser("forensics", help="index cross-paper reuse in a compiled collection")
+    cross.add_argument("source")
+    cross.add_argument("--out", required=True)
+    cross.add_argument("--figures", help="local XML-linked images grouped by paper ID")
+    cross.add_argument("--previous", help="reuse fingerprints of unchanged PDFs from this private index")
+    reuse = commands.add_parser("reuse", help="query a private forensic index without reading the originals")
+    reuse.add_argument("database")
+    reuse.add_argument("--paper")
+    reuse.add_argument("--rule")
+    reuse.add_argument("--focus", action="store_true", help="omit name-only and likely layout matches")
+    reuse.add_argument("--limit", type=int, default=5)
+    reuse.add_argument("--offset", type=int, default=0)
     study = commands.add_parser(
         "study", help="check the data, figures and supplements in one local study folder"
     )
@@ -416,6 +428,23 @@ def configure(sub):
 
 
 def cli(args):
+    if args.action in {"forensics", "study"}:
+        import sys
+
+        import pymupdf
+
+        # Keep native PDF diagnostics out of the machine-readable output.
+        if hasattr(pymupdf, "set_messages"):
+            pymupdf.set_messages(stream=sys.stderr)
+    if args.action in {"forensics", "reuse"}:
+        from . import forensics
+
+        if args.action == "forensics":
+            return forensics.build(args.source, args.out, args.previous, args.figures)
+        with forensics.connect(args.database) as db:
+            return forensics.query(
+                db, paper=args.paper, rule=args.rule, limit=args.limit, offset=args.offset, focus=args.focus
+            )
     if args.action == "study":
         from . import study
 

@@ -184,7 +184,7 @@ def regions(gray):
             }
 
 
-def scan(data, *, channels=False):
+def scan(data, *, channels=False, collect=None):
     """Skip shared page furniture and bound decoded size. Never follow embedded links."""
     stats = Counter()
     hits = []
@@ -207,7 +207,8 @@ def scan(data, *, channels=False):
             if min(w, h) < 80:
                 stats["small"] += 1
                 continue
-            if not xref or w * h > MAX_PIXELS or stats["attempted"] >= (800 if channels else MAX_IMAGES):
+            limit = 800 if channels or collect is not None else MAX_IMAGES
+            if not xref or w * h > MAX_PIXELS or stats["attempted"] >= limit:
                 stats["skipped"] += 1
                 continue
             stats["attempted"] += 1
@@ -223,9 +224,17 @@ def scan(data, *, channels=False):
                     stats["masked"] += 1
                 if len(numbers) > 1:
                     stats["shared_objects"] += 1
+                digest = None
                 if frame.std() > 5 and not smask and not pix.alpha:
                     digest = hashlib.sha256(f"{w} {h} {pix.n} ".encode() + pix.samples).hexdigest()
                     hashes.append((digest, loc))
+                if collect is not None:
+                    if digest:
+                        collect(frame, digest, loc)
+                    else:
+                        stats["masked_or_flat"] += 1
+                    stats["scanned"] += 1
+                    continue
                 for match in regions(frame):
                     hits.append(dict(rule="region-repeat", **loc, **match))
                 if channels and pix.colorspace.n == 3 and not pix.alpha:

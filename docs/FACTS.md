@@ -55,6 +55,37 @@ The tool reads local files without calling a model or network service. With `--o
 
 Use the report to decide which measurements need corroboration. Ask whether data were supposed to be independent, whether normalization, simulations or shared controls were disclosed, and whether raw data support the labels. Keep official notices separate from unreviewed patterns. An empty result gives no assurance of authenticity.
 
+## Check for reuse across papers
+
+Build a separate private SQLite index from compiled articles, then open just the findings relevant to the question.
+
+```bash
+evidencedesk facts forensics compiled --out reuse.sqlite
+evidencedesk facts reuse reuse.sqlite --limit 0
+evidencedesk facts reuse reuse.sqlite --focus
+evidencedesk facts reuse reuse.sqlite --paper PMC11106922 --rule accession
+evidencedesk facts reuse reuse.sqlite --rule exact-image --limit 2 --offset 0
+evidencedesk facts forensics updated --previous reuse.sqlite --out next.sqlite
+```
+
+Name paired archives `ID.xml.edc` and `ID.pdf.edc`, or supply a compiled review with its manifest. Different papers need different IDs. Files with identical source bytes count once. To include locally available JPEG or PNG assets, pass `--figures figures` and place the XML-linked files in `figures/ID/` under their original basenames. The indexer never follows URLs. A source folder with no assets provides no image coverage unless its paper has a usable PDF.
+
+The index contains source excerpts, fingerprints, grayscale thumbnails and measurement values. Keep it private. When adding papers, supply the whole updated collection and a trusted previous snapshot. Each source is verified again. Matching PDF and linked-image fingerprints can be reused. Tables, dataset identifiers and comparisons are rebuilt so removed sources cannot persist as peers. Use a new output name. Queries work without the originals. A paper with zero matches can still have limited coverage.
+
+| Rule | What the index matched |
+| --- | --- |
+| `accession`, `repository-doi` | A shared record identifier in article text. Verify the cohort, release and subset before pooling. |
+| `dataset-name` | A term from a limited benchmark vocabulary. A mention may refer to a metric, pretraining or someone else's work. |
+| `equal-values`, `scaled-values` | A non-monotone window of six adjacent main values with at least five distinct numbers across separate cells. Normalized candidates must agree within relative tolerance 0.000002. Inspect units and cell references. |
+| `reordered-values` | Two entire numeric runs contain the same multiset in different orders, with at least eight distinct values and four non-integers. |
+| `exact-image` | Identical decoded pixel samples, width, height and component count. A group can include many papers. |
+| `similar-image` | Resized or mirrored grayscale views agree in brightness pattern and fine detail. Compare the originals, including labels. |
+| `overlapping-image` | At least ten spatially distributed patches agree after alignment. Normalized boxes bound the matching patch centers. |
+
+`--focus` leaves out dataset names alone and likely page artwork. The latter includes images in at least eight papers, small elements covering less than 1.5% of each sampled page and graphics confined to the first 14% of page one. These heuristics can hide a research panel. Omit the flag for a full review. The group count combines different evidence types. It cannot be used as a count of fraudulent papers.
+
+These are bounded searches. Small, masked, flat and oversized images, vector drawings, missing files, common fingerprint buckets, short sequences and irregular tables can escape comparison. A PDF may contain several representations of the same panel. A numeric hit compares printed values at floating-point precision and does not establish shared raw observations. For supplementary spreadsheets use the separate study command above. See the [benchmark and controls](../benchmarks/forensics-1000/REPORT.md).
+
 ## Ask in English offline
 
 Ask for one measurement or a calculation within a table. Include a few distinctive words from the study topic and name the groups and measure.
