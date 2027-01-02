@@ -1,0 +1,1296 @@
+[
+  {
+    "label": "image_findings",
+    "pmcid": "PMC10216417",
+    "doi": "10.3390/biomedicines11051447",
+    "notice": "10.3390/biomedicines13040862",
+    "notice_pmc": "PMC11980957",
+    "record": "64365",
+    "mapped_main_figures": [
+      2
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC10270619",
+    "doi": "10.1371/journal.pone.0286817",
+    "notice": "10.1371/journal.pone.0322822",
+    "notice_pmc": "PMC11999155",
+    "record": "63776",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC10384278",
+    "doi": "10.3390/ph16070925",
+    "notice": "10.3390/ph19040599",
+    "notice_pmc": "PMC13063709",
+    "record": "70309",
+    "mapped_main_figures": [
+      3
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC2156135",
+    "doi": "10.1083/jcb.146.4.791",
+    "notice": "10.1083/jcb.199901060032505r",
+    "notice_pmc": "PMC2171898",
+    "record": "828",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      null,
+      null,
+      2,
+      3,
+      4,
+      5,
+      null,
+      null,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC2661595",
+    "doi": "10.2337/db08-1287",
+    "notice": "10.2337/db14-rt05a",
+    "notice_pmc": "PMC4274693",
+    "record": "3813",
+    "mapped_main_figures": [
+      4,
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC2871795",
+    "doi": "10.1371/journal.pone.0010581",
+    "notice": "10.1371/journal.pone.0194869",
+    "notice_pmc": "PMC5860794",
+    "record": "17677",
+    "mapped_main_figures": [
+      1,
+      4,
+      5,
+      6
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC3052388",
+    "doi": "10.1371/journal.pone.0017850",
+    "notice": "10.1371/journal.pone.0205300",
+    "notice_pmc": "PMC6168159",
+    "record": "19276",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3108612",
+    "doi": "10.1371/journal.pone.0020537",
+    "notice": "10.1371/journal.pone.0205289",
+    "notice_pmc": "PMC6168165",
+    "record": "19277",
+    "mapped_main_figures": [
+      1,
+      3
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC3247249",
+    "doi": "10.1371/journal.pone.0029170",
+    "notice": "10.1371/journal.pone.0233203",
+    "notice_pmc": "PMC7209240",
+    "record": "23349",
+    "mapped_main_figures": [
+      2
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3408049",
+    "doi": "10.1042/bj20112024",
+    "notice": "10.1042/bj4731111",
+    "notice_pmc": "PMC4948112",
+    "record": "1064",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3581775",
+    "doi": "10.1016/j.ijcard.2011.08.849",
+    "notice": "10.1016/j.ijcard.2018.10.031",
+    "notice_pmc": "PMC6250908",
+    "record": "19505",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC3844227",
+    "doi": "10.1155/2013/163062",
+    "notice": "10.1155/2014/784502",
+    "notice_pmc": "PMC4052203",
+    "record": "4165",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC3865184",
+    "doi": "10.1371/journal.pone.0083563",
+    "notice": "10.1371/journal.pone.0198542",
+    "notice_pmc": "PMC5983446",
+    "record": "18320",
+    "mapped_main_figures": [
+      1,
+      2,
+      6
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC3950448",
+    "doi": "10.4103/1658-354x.125917",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23504",
+    "mapped_main_figures": [],
+    "figure_numbers": []
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC3966261",
+    "doi": "10.1038/srep04136",
+    "notice": "10.1038/s41598-020-76500-9",
+    "notice_pmc": "PMC7691356",
+    "record": "24680",
+    "mapped_main_figures": [
+      3
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC3986092",
+    "doi": "10.1371/journal.pone.0094472",
+    "notice": "10.1371/journal.pone.0187146",
+    "notice_pmc": "PMC5653356",
+    "record": "14417",
+    "mapped_main_figures": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3995674",
+    "doi": "10.1371/journal.pone.0094830",
+    "notice": "10.1371/journal.pone.0155904",
+    "notice_pmc": "PMC4865198",
+    "record": "2172",
+    "mapped_main_figures": [
+      4,
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4024683",
+    "doi": "10.4103/1658-354x.130727",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23511",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4141387",
+    "doi": "10.4103/1658-354x.136435",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23510",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC4222912",
+    "doi": "10.1371/journal.pone.0111253",
+    "notice": "10.1371/journal.pone.0187171",
+    "notice_pmc": "PMC5653350",
+    "record": "14419",
+    "mapped_main_figures": [
+      1,
+      2,
+      3
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4236930",
+    "doi": "10.4103/1658-354x.140817",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23509",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4268534",
+    "doi": "10.4103/1658-354x.144082",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23508",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC4632727",
+    "doi": "10.3390/ijms161023823",
+    "notice": "10.3390/ijms26135922",
+    "notice_pmc": "PMC12183612",
+    "record": "67834",
+    "mapped_main_figures": [
+      2,
+      3,
+      8
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6,
+      7,
+      8,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4683496",
+    "doi": "10.4103/0259-1162.161806",
+    "notice": "10.4103/0259-1162.297841",
+    "notice_pmc": "PMC7819395",
+    "record": "25113",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC4729910",
+    "doi": "10.3389/fphar.2015.00313",
+    "notice": "10.3389/fphar.2016.00199",
+    "notice_pmc": "PMC4926803",
+    "record": "4841",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4760045",
+    "doi": "10.4103/1658-354x.169443",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23507",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4760048",
+    "doi": "10.4103/1658-354x.169480",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23503",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4799600",
+    "doi": "10.4103/1658-354x.168797",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23506",
+    "mapped_main_figures": [],
+    "figure_numbers": []
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC4829832",
+    "doi": "10.1038/srep24172",
+    "notice": "10.1038/srep29056",
+    "notice_pmc": "PMC4916487",
+    "record": "1988",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10,
+      12
+    ],
+    "figure_numbers": [
+      1,
+      10,
+      11,
+      12,
+      13,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC4916810",
+    "doi": "10.4103/1658-354x.174919",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23502",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5041909",
+    "doi": "10.18632/oncotarget.8129",
+    "notice": "10.18632/oncotarget.28695",
+    "notice_pmc": "PMC11837860",
+    "record": "71470",
+    "mapped_main_figures": [
+      6,
+      8,
+      9
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5095048",
+    "doi": "10.18632/oncotarget.9377",
+    "notice": "10.18632/oncotarget.28694",
+    "notice_pmc": "PMC11837861",
+    "record": "71493",
+    "mapped_main_figures": [
+      3,
+      5,
+      7
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5342511",
+    "doi": "10.18632/oncotarget.11947",
+    "notice": "10.18632/oncotarget.28763",
+    "notice_pmc": "PMC12581385",
+    "record": "66693",
+    "mapped_main_figures": [
+      3,
+      5,
+      6
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5369125",
+    "doi": "10.3390/ijerph14030289",
+    "notice": "10.3390/ijerph22040508",
+    "notice_pmc": "PMC11957950",
+    "record": "67774",
+    "mapped_main_figures": [
+      6,
+      8
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5410326",
+    "doi": "10.18632/oncotarget.15796",
+    "notice": "10.18632/oncotarget.28683",
+    "notice_pmc": "PMC11745484",
+    "record": "60823",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      7,
+      10
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5486031",
+    "doi": "10.3390/ijms18061208",
+    "notice": "10.3390/ijms26083823",
+    "notice_pmc": "PMC12027569",
+    "record": "67770",
+    "mapped_main_figures": [
+      3
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5581082",
+    "doi": "10.18632/oncotarget.17629",
+    "notice": "10.18632/oncotarget.28848",
+    "notice_pmc": "PMC13105815",
+    "record": "70978",
+    "mapped_main_figures": [
+      2,
+      6,
+      7
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5585406",
+    "doi": "10.1038/s41467-017-00508-5",
+    "notice": "10.1038/s41467-018-04653-3",
+    "notice_pmc": "PMC6031632",
+    "record": "18597",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5601928",
+    "doi": "10.1038/s41598-017-12056-5",
+    "notice": "10.1038/s41598-020-80467-y",
+    "notice_pmc": "PMC7791111",
+    "record": "24951",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5751136",
+    "doi": "10.3390/ijms18122533",
+    "notice": "10.3390/ijms26178250",
+    "notice_pmc": "PMC12408064",
+    "record": "68124",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5788666",
+    "doi": "10.18632/oncotarget.23522",
+    "notice": "10.18632/oncotarget.28729",
+    "notice_pmc": "PMC12219246",
+    "record": "71543",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC5789510",
+    "doi": "10.4103/sja.sja_301_17",
+    "notice": "10.4103/1658-354x.334743",
+    "notice_pmc": "PMC8846247",
+    "record": "34922",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC5826985",
+    "doi": "10.1002/advs.201700578",
+    "notice": "10.1002/advs.75901",
+    "notice_pmc": "PMC13336843",
+    "record": "73478",
+    "mapped_main_figures": [
+      3,
+      4
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5965018",
+    "doi": "10.12659/msm.910084",
+    "notice": "10.12659/msm.936571",
+    "notice_pmc": "PMC8915655",
+    "record": "37210",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC6180706",
+    "doi": "10.4103/sja.sja_81_18",
+    "notice": "10.4103/1658-354x.285417",
+    "notice_pmc": "PMC7458024",
+    "record": "23505",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC6281420",
+    "doi": "10.18632/oncotarget.23282",
+    "notice": "10.18632/oncotarget.28366",
+    "notice_pmc": "PMC10791073",
+    "record": "51080",
+    "mapped_main_figures": [
+      2,
+      3
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC6382351",
+    "doi": "10.7554/elife.44213",
+    "notice": "10.7554/elife.46993",
+    "notice_pmc": "PMC6435317",
+    "record": "20184",
+    "mapped_main_figures": [
+      3,
+      4
+    ],
+    "figure_numbers": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      4,
+      5,
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC6600170",
+    "doi": "10.3390/molecules24112165",
+    "notice": "10.3390/molecules30102139",
+    "notice_pmc": "PMC12070346",
+    "record": "67788",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC6710034",
+    "doi": "10.18632/aging.102157",
+    "notice": "10.18632/aging.206128",
+    "notice_pmc": "PMC11501389",
+    "record": "57890",
+    "mapped_main_figures": [
+      4,
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC6888474",
+    "doi": "10.3390/ijms20225788",
+    "notice": "10.3390/ijms26115263",
+    "notice_pmc": "PMC12154000",
+    "record": "67810",
+    "mapped_main_figures": [
+      4,
+      6,
+      7
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC6917643",
+    "doi": "10.3389/fimmu.2019.02862",
+    "notice": "10.3389/fimmu.2020.01863",
+    "notice_pmc": "PMC7396697",
+    "record": "24081",
+    "mapped_main_figures": [
+      4,
+      5,
+      9
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC7312570",
+    "doi": "10.3390/ijms21114138",
+    "notice": "10.3390/ijms252212012",
+    "notice_pmc": "PMC11546878",
+    "record": "58869",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC7394506",
+    "doi": "10.2147/cmar.s249066",
+    "notice": "10.2147/cmar.s355498",
+    "notice_pmc": "PMC8725259",
+    "record": "34964",
+    "mapped_main_figures": [
+      1,
+      2
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC7463966",
+    "doi": "10.3390/pharmaceutics12080761",
+    "notice": "10.3390/pharmaceutics16020156",
+    "notice_pmc": "PMC10891962",
+    "record": "51461",
+    "mapped_main_figures": [
+      7
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC7655165",
+    "doi": "10.18632/aging.103762",
+    "notice": "10.18632/aging.206195",
+    "notice_pmc": "PMC11810059",
+    "record": "61349",
+    "mapped_main_figures": [
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC7763304",
+    "doi": "10.3390/molecules25245875",
+    "notice": "10.3390/molecules30173542",
+    "notice_pmc": "PMC12416822",
+    "record": "68052",
+    "mapped_main_figures": [
+      2
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC8513678",
+    "doi": "10.1128/msphere.00819-21",
+    "notice": "10.1128/msphere.01072-24",
+    "notice_pmc": "PMC11853047",
+    "record": "62624",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC8774715",
+    "doi": "10.3390/gels8010058",
+    "notice": "10.3390/gels11080640",
+    "notice_pmc": "PMC12372962",
+    "record": "68073",
+    "mapped_main_figures": [
+      11
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC8781862",
+    "doi": "10.3390/life12010128",
+    "notice": "10.3390/life14091115",
+    "notice_pmc": "PMC11433467",
+    "record": "57595",
+    "mapped_main_figures": [
+      1
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC8798038",
+    "doi": "10.21037/tcr.2019.07.36",
+    "notice": "10.21037/tcr-2025b-5",
+    "notice_pmc": "PMC12170206",
+    "record": "65799",
+    "mapped_main_figures": [],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC9040802",
+    "doi": "10.1128/mbio.03197-21",
+    "notice": "10.1128/mbio.03921-24",
+    "notice_pmc": "PMC11898706",
+    "record": "62625",
+    "mapped_main_figures": [
+      3,
+      4,
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC9056284",
+    "doi": "10.1039/d0ra05192f",
+    "notice": "10.1039/d5ra90141c",
+    "notice_pmc": "PMC12645585",
+    "record": "68213",
+    "mapped_main_figures": [
+      1,
+      7,
+      8
+    ],
+    "figure_numbers": [
+      1,
+      10,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "fabrication",
+    "pmcid": "PMC9089811",
+    "doi": "10.1039/c8ra06896h",
+    "notice": "10.1039/d3ra90015k",
+    "notice_pmc": "PMC9978601",
+    "record": "43014",
+    "mapped_main_figures": [
+      2,
+      13
+    ],
+    "figure_numbers": [
+      1,
+      10,
+      11,
+      12,
+      13,
+      14,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC9145203",
+    "doi": "10.3390/toxics10050203",
+    "notice": "10.3390/toxics13020074",
+    "notice_pmc": "PMC11755090",
+    "record": "61566",
+    "mapped_main_figures": [
+      1
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "label": "image_findings",
+    "pmcid": "PMC9181785",
+    "doi": "10.3390/ijms23116139",
+    "notice": "10.3390/ijms27031519",
+    "notice_pmc": "PMC12875290",
+    "record": "70226",
+    "mapped_main_figures": [
+      5
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "benchmark": "Fresh paired offline screen",
+  "reference_commit": "669c0f38073742c2450871dfde19709ac235b2a5",
+  "sealed_sha256": "3e3c8d4d5cbd1726bb1ea626c53ff9c9b6b9008d73f08c2f6b3d7dc0cfd7bec3",
+  "keys_sha256": "488988f481d075599f59ee90385a466e471413487c71ceb27ae12c46f7b006c9",
+  "notices_sha256": "1de3552fde785a0941338bb5688171639d822a0d371c529272b157d1a2bb7b2a",
+  "registry_sha256": "35f28c91773431a1787664665229941ca1836b477a7dc513b072de4c3f976626",
+  "masked_sha256": "aaaa8c001f677d81628d771517fd9b2ac9dadc976fca90beccea2fb1c1a379fe",
+  "vm_manifest_sha256": "ced0c9312f5ec9779c7b28f148bac76a32c9b88036cc503c23013d45fb80f44e",
+  "examples": 1000,
+  "linked_figures": 5735,
+  "labels": {
+    "reference": 935,
+    "falsification_or_mixed": 16,
+    "image_findings": 34,
+    "fabrication": 15
+  },
+  "shared_notice": "10.4103/1658-354x.285417",
+  "baseline": "tools.blind_screen.rule primary review flag",
+  "upgrade": "evidencedesk.triage.decision score >= 3, at most two contributing families, only weights >= 2 eligible",
+  "endpoint": "Paired counts for each label and all cases. Count each paper once. Report gains and losses and the effect of excluding the shared notice.",
+  "secondary": "Check figure number overlap against mapped notice figures. In upgraded outputs require a contribution of at least two points and a review. Audit any overlapping figures manually.",
+  "control": "Assume comparison papers are legitimate only to estimate the false-positive rate.",
+  "blinding": "Scoring programs receive no labels. The designer knew membership and notice contents. No calibration on either prediction file."
+}

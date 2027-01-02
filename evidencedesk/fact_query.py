@@ -360,6 +360,11 @@ def compare(db, source, rows, columns, part="main"):
 def configure(sub):
     root = sub.add_parser("facts", help="index and query cited scientific measurements")
     commands = root.add_subparsers(dest="action", required=True)
+    tri = commands.add_parser("triage", help="screen local JATS study folders and extend a private index")
+    tri.add_argument("source", help="directory with one subfolder per paper, containing paper.xml and its figures")
+    tri.add_argument("--index", required=True, help="private SQLite index to create or extend")
+    tri.add_argument("--out", required=True, help="new JSON report including discounted signals")
+    tri.add_argument("--jobs", type=int, default=1)
     cross = commands.add_parser("forensics", help="index cross-paper reuse in a compiled collection")
     cross.add_argument("source")
     cross.add_argument("--out", required=True)
@@ -428,7 +433,7 @@ def configure(sub):
 
 
 def cli(args):
-    if args.action in {"forensics", "study"}:
+    if args.action in {"forensics", "study", "triage"}:
         import sys
 
         import pymupdf
@@ -436,6 +441,10 @@ def cli(args):
         # Keep native PDF diagnostics out of the machine-readable output.
         if hasattr(pymupdf, "set_messages"):
             pymupdf.set_messages(stream=sys.stderr)
+    if args.action == "triage":
+        from . import triage
+
+        return triage.run(args)
     if args.action in {"forensics", "reuse"}:
         from . import forensics
 
