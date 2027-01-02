@@ -69,7 +69,7 @@ def examples(xml, paper):
                 )
 
 
-def generate(compiled, out):
+def generate(compiled, out, *, fresh=False):
     skip = set(read(Path("benchmarks/store-1000/measured.json"))["fingerprints"])
     skip.update(
         s.split(":")[0] for q in read(Path("benchmarks/facts-1000/questions.json")) for s in q["sources"]
@@ -85,7 +85,13 @@ def generate(compiled, out):
             raise ValueError("unverified corpus")
         pool.extend(examples(xml, p))
     selection = sorted(pool)[:1000]
-    if len(selection) != 1000:
+    if fresh:
+        # A second split excludes every paper sampled in the first one.
+        used = {gold["source"].split(":")[0] for _, _, gold in selection}
+        skip.update(used)
+        pool = [row for row in pool if row[2]["source"].split(":")[0] not in used]
+        selection = sorted(pool)[:1000]
+    if not selection:
         raise ValueError("insufficient sample")
     out.mkdir(mode=0o700)
     for mode in ("plain", "quoted", "key"):
@@ -106,5 +112,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiled", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--fresh", action="store_true")
     args = parser.parse_args()
-    generate(args.compiled, args.out)
+    generate(args.compiled, args.out, fresh=args.fresh)

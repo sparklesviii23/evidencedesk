@@ -100,6 +100,12 @@ def operation(q):
     def has(pattern):
         return re.search(r"\b(?:" + pattern + r")\b", q, re.IGNORECASE)
 
+    # "Sum of squares", "ratio" and "range" can be measurement names.
+    # An explicit subtraction takes precedence over those nouns.
+    if has("minus"):
+        if has("plus|divided by|subtract|added to") or len(re.findall(r"\bminus\b", q, re.IGNORECASE)) != 1:
+            raise ValueError("use one operation per question")
+        return "difference"
     if has("range|width|wide") and has("ci|confidence interval|interval"):
         return "interval"
     if has("range"):
@@ -110,7 +116,7 @@ def operation(q):
         return "sum"
     if has("subtract|lower|smaller|lighter|less|fewer") and has("from|than"):
         return "reverse"
-    if has("minus|beat|exceed(?:ed)?|lose|lost|heavier|higher|more|greater|larger"):
+    if has("beat|exceed(?:ed)?|lose|lost|heavier|higher|more|greater|larger"):
         return "difference"
     if has("gap|apart|absolute difference|difference between"):
         return "gap"
@@ -214,6 +220,8 @@ TITLE = re.compile(r'^\s*in (?:the (?:paper|study) titled )?["“]([^"“”]+)[
 
 def exact_labels(t, labels, q, op):
     """Quoted labels must identify unique rows and headers literally, including signs and units."""
+    if re.search(r"±|\b(?:spread|interval|bound|upper|lower)\b", q, re.IGNORECASE):
+        raise ValueError("use unquoted wording for component selection")
     if set(words(q)) - FILLER - OPERATORS or op not in {
         "lookup",
         "difference",
@@ -235,6 +243,32 @@ def exact_labels(t, labels, q, op):
     if not all(chosen) or 1 in chosen[1]:
         raise ValueError("quote the row and measurement header separately")
     return expression(*chosen, ["main"], op, q)
+
+
+def literal_plan(t, q, op):
+    """Prefer complete labels to partial matches when the question supplies them.
+
+    Only recognize non-overlapping whole phrases. Leave qualifiers and any
+    unbound words to the ordinary parser. Never interpret a label as code.
+    """
+    labels = set(t["headers"][1:]) | {row[0][0] for row in t["body"]}
+    spans = []
+    for label in labels:
+        if not label or label not in q or label.casefold() in GLUE:
+            continue
+        for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", q):
+            spans.append((*match.span(), label))
+    rest, selected, offset = [], [], 0
+    for start, stop, label in sorted(spans, key=lambda span: (span[0], -span[1])):
+        if start < offset:
+            continue
+        rest.append(q[offset:start])
+        selected.append(label)
+        offset = stop
+    remainder = " ".join([*rest, q[offset:]])
+    if not selected or operation(remainder) != op or set(words(remainder)) - FILLER - OPERATORS:
+        raise ValueError("incomplete literal match")
+    return exact_labels(t, selected, remainder, op)
 
 
 def plan(t, q, op, topic):
@@ -318,18 +352,24 @@ class Parser:
                 if score < candidates[0][1] * 0.4:
                     break
                 t = facts.table(self.db, source)
+                literal = False
                 try:
                     if quoted:
                         expr, rows = exact_labels(t, quoted, request, op)
                     else:
-                        expr, rows = plan(t, q, op, self.topics[source])
+                        try:
+                            expr, rows = literal_plan(t, q, op)
+                            literal = True
+                        except ValueError:
+                            expr, rows = plan(t, q, op, self.topics[source])
                 except ValueError as e:
                     if source == candidates[0][0]:
                         reason = str(e)
                     continue
                 labels = set().union(*(set(words(t["body"][i - 1][0][0])) for i in rows))
                 specificity = len(labels & set(words(q)) - GLUE)
-                matches.append((score if title or quoted else score + 2 * specificity, t, expr, rows))
+                rank = score if title or quoted else score + 2 * specificity
+                matches.append((rank * (1.25 if literal else 1), t, expr, rows))
             if not matches:
                 raise ValueError(reason)
             matches.sort(key=lambda hit: -hit[0])

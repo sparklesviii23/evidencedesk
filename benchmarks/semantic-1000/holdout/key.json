@@ -1,0 +1,122 @@
+{
+  "answers": [
+    {
+      "source": "PMC11164326:1",
+      "cells": "1,2",
+      "value": "30.5"
+    },
+    {
+      "source": "PMC11164326:1",
+      "cells": "3,6.spread",
+      "value": "5.16"
+    },
+    {
+      "source": "PMC11164326:1",
+      "cells": "4,6-4,5",
+      "value": "0.53"
+    },
+    {
+      "source": "PMC11164326:1",
+      "cells": "2,2-2,3",
+      "value": "0.5"
+    },
+    {
+      "source": "PMC11164326:1",
+      "cells": "1,5-1,2",
+      "value": "0.1"
+    },
+    {
+      "source": "PMC11239011:4",
+      "cells": "2,3",
+      "value": "0.95"
+    },
+    {
+      "source": "PMC11239011:4",
+      "cells": "1,6-4,6",
+      "value": "0.04"
+    },
+    {
+      "source": "PMC11239011:4",
+      "cells": "3,4",
+      "value": "0.93"
+    },
+    {
+      "source": "PMC11239011:4",
+      "cells": "4,2",
+      "value": "0.88"
+    },
+    {
+      "source": "PMC11239011:4",
+      "cells": "2,5-3,5",
+      "value": "0.01"
+    },
+    {
+      "source": "PMC11365619:1",
+      "cells": "9,2",
+      "value": "84"
+    },
+    {
+      "source": "PMC11365619:1",
+      "cells": "1,3-1,2",
+      "value": "2"
+    },
+    {
+      "source": "PMC11365619:1",
+      "cells": "3,3",
+      "value": "24.8"
+    },
+    {
+      "source": "PMC11365619:1",
+      "cells": "8,3-8,2",
+      "value": "1"
+    },
+    {
+      "source": "PMC11365619:1",
+      "cells": "7,2",
+      "value": "3"
+    },
+    {
+      "source": "PMC11066637:2",
+      "cells": "2,3",
+      "value": "99.75"
+    },
+    {
+      "source": "PMC11066637:2",
+      "cells": "8,8",
+      "value": "18"
+    },
+    {
+      "source": "PMC11066637:2",
+      "cells": "3,5",
+      "value": "9.872"
+    },
+    {
+      "source": "PMC11066637:2",
+      "cells": "12,2-9,2",
+      "value": "1.24"
+    },
+    {
+      "source": "PMC11066637:2",
+      "cells": "11,4",
+      "value": "99.18"
+    }
+  ],
+  "caveats": {
+    "PMC11164326:1": [
+      "cross-sectional",
+      "failed to clarify the causal relationship"
+    ],
+    "PMC11239011:4": [
+      "test dataset",
+      "cannot establish causation"
+    ],
+    "PMC11365619:1": [
+      "median (interquartile range)",
+      "unless stated"
+    ],
+    "PMC11066637:2": [
+      "attention-fused",
+      "cannot establish causation"
+    ]
+  }
+}

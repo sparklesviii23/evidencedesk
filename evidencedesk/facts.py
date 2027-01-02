@@ -47,7 +47,7 @@ RELATION = re.compile(
     re.IGNORECASE,
 )
 UNITS = re.compile(
-    r"(?<![\w])(?:mA\s*cm[−-]2|kg[· ]m[−-]3|kg/m3|MPa|kPa|Pa|mmHg|m/s|cm/s|m2\s*g[−-]1|cm3\s*g[−-]1|Å|°C|°|"
+    r"(?<![\w])(?:mA\s*cm[−-]2|kg[· ]m[−-][23]|kg/m[23²³]|MPa|kPa|Pa|mmHg|m/s|cm/s|m2\s*g[−-]1|cm3\s*g[−-]1|Å|°C|°|"
     r"nm|mm|cm|kg|mg|mL|ppm|ppb|eV|mV|dB|years?|weeks?|days?|hours?|seconds?)(?!\w)"
 )
 

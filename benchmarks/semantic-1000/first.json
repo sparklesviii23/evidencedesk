@@ -1,0 +1,202 @@
+{
+  "questions": {
+    "total_tokens": 0,
+    "model_calls": 0,
+    "questions": 100,
+    "answered": 100,
+    "seconds": 1.2226,
+    "blocked_events": [],
+    "parser_sha256": "29e9d7039d02a731fc7280d764cfe3cb773fdd682e797c5bd6af522bb1dff8a0",
+    "questions_sha256": "f7a9160128abc5c5afece7deb7f275c6b6b96de070097f115ab99e5c1d0d0a28",
+    "answers_sha256": "2867ea56b9e839b5d41a71aa09a3f64fa04c0f6547a54947fc24670efba8416b",
+    "python": "3.13.5",
+    "corpus_verified": 1000,
+    "papers": 10,
+    "cited_cells": 112,
+    "indexed_qualifications": 48,
+    "preserved_checks": 34,
+    "total_checks": 34,
+    "missing_checks": {},
+    "operations": {
+      "lookup": 53,
+      "difference": 18,
+      "reverse": 6,
+      "gap": 10,
+      "ratio": 6,
+      "sum": 3,
+      "interval": 1,
+      "range": 3
+    },
+    "correct": 100
+  },
+  "controls": {
+    "total_tokens": 0,
+    "model_calls": 0,
+    "questions": 20,
+    "answered": 0,
+    "seconds": 0.3749,
+    "blocked_events": [],
+    "parser_sha256": "29e9d7039d02a731fc7280d764cfe3cb773fdd682e797c5bd6af522bb1dff8a0",
+    "questions_sha256": "a127dfe2876fa74392f505ec318620597c1e9e04e27e74774baacfab6f9d1d40",
+    "answers_sha256": "2db5006d7adae6318ce229c04a11054923446a3e23b823bbc6d6a9f808bd8134",
+    "python": "3.13.5",
+    "declined": 20
+  },
+  "plain": {
+    "total_tokens": 0,
+    "model_calls": 0,
+    "questions": 1000,
+    "answered": 717,
+    "seconds": 6.3443,
+    "blocked_events": [],
+    "parser_sha256": "29e9d7039d02a731fc7280d764cfe3cb773fdd682e797c5bd6af522bb1dff8a0",
+    "questions_sha256": "3f7207417b623ba87349b941f658acedd38ec0eac16ab2e40880b675229c52cb",
+    "answers_sha256": "b87ced94823d8fa873ecf3db82e58981006f8508cdccc9cc4489164d7bed84ce",
+    "python": "3.13.5",
+    "papers": 242,
+    "tables": 387,
+    "correct": 703,
+    "wrong": 14,
+    "unresolved": 283,
+    "errors": [
+      [
+        21,
+        "PMC11396377:1",
+        "A8C4-A7C4",
+        "PMC11396377:1",
+        "A8C4/A7C4"
+      ],
+      [
+        80,
+        "PMC11560777:5",
+        "A3C2-A2C2",
+        "PMC11560777:5",
+        "A3C2+A2C2"
+      ],
+      [
+        145,
+        "PMC11396377:1",
+        "A2C3-A1C3",
+        "PMC11396377:1",
+        "A2C3/A1C3"
+      ],
+      [
+        267,
+        "PMC11560777:5",
+        "A8C2-A7C2",
+        "PMC11560777:5",
+        "A8C2+A7C2"
+      ],
+      [
+        388,
+        "PMC11643742:12",
+        "A6C4-A5C4",
+        "PMC11643742:12",
+        "A6C4/A5C4"
+      ],
+      [
+        392,
+        "PMC11560777:5",
+        "A9C2-A8C2",
+        "PMC11560777:5",
+        "A9C2+A8C2"
+      ],
+      [
+        439,
+        "PMC11560777:5",
+        "A7C2-A6C2",
+        "PMC11560777:5",
+        "A7C2+A6C2"
+      ],
+      [
+        505,
+        "PMC11233586:1",
+        "A5C5-A4C5",
+        "PMC11233586:1",
+        "A5C5/A4C5"
+      ],
+      [
+        601,
+        "PMC11643742:13",
+        "A6C4-A5C4",
+        "PMC11643742:13",
+        "A6C4/A5C4"
+      ],
+      [
+        625,
+        "PMC10969334:1",
+        "A3C3-A2C3",
+        "PMC10969334:1",
+        "A3C3/A2C3"
+      ],
+      [
+        869,
+        "PMC11396377:1",
+        "A3C4-A2C4",
+        "PMC11396377:1",
+        "A3C4/A2C4"
+      ],
+      [
+        879,
+        "PMC11233586:1",
+        "A3C6-A2C6",
+        "PMC11233586:1",
+        "A3C6/A2C6"
+      ],
+      [
+        907,
+        "PMC11236936:2",
+        "A2C3-A1C3",
+        "PMC11236936:2",
+        "A2C3+A1C3"
+      ],
+      [
+        936,
+        "PMC11396377:1",
+        "A8C2-A7C2",
+        "PMC11396377:1",
+        "A8C2/A7C2"
+      ]
+    ],
+    "reasons": {
+      "unmatched terms": 84,
+      "multiple plausible tables, specify the study and table topic": 143,
+      "incompatible or missing units": 18,
+      "conflicting labels": 10,
+      "ask for one descriptive measurement or contrast": 9,
+      "specify one cell or two comparable measurements": 3,
+      "missing or ambiguous label": 11,
+      "no unambiguous numeric component at A27C4.spread": 1,
+      "no unambiguous numeric component at A8C4.hi": 1,
+      "no unambiguous numeric component at A3C6": 1,
+      "no unambiguous numeric component at A25C4.spread": 1,
+      "no unambiguous numeric component at A8C3.lo": 1
+    },
+    "key_sha256": "7484fb1b2ac0364df211d515981a0ba6ce51f46195d2316e703cfcdf34234a11"
+  },
+  "quoted": {
+    "total_tokens": 0,
+    "model_calls": 0,
+    "questions": 1000,
+    "answered": 837,
+    "seconds": 1.939,
+    "blocked_events": [],
+    "parser_sha256": "29e9d7039d02a731fc7280d764cfe3cb773fdd682e797c5bd6af522bb1dff8a0",
+    "questions_sha256": "59e3829c6c11ea20f7dd48389621c03c4a33279f6a0c809895d3e15e7348b7ce",
+    "answers_sha256": "5af9de24498298bb5a301e71415d713f9ff23fcc7414e99257a41913fbff076c",
+    "python": "3.13.5",
+    "papers": 242,
+    "tables": 387,
+    "correct": 837,
+    "wrong": 0,
+    "unresolved": 163,
+    "errors": [],
+    "reasons": {
+      "multiple plausible tables, specify the study and table topic": 129,
+      "quoted label missing or ambiguous": 11,
+      "incompatible or missing units": 22,
+      "quote the row and measurement header separately": 1
+    },
+    "key_sha256": "7484fb1b2ac0364df211d515981a0ba6ce51f46195d2316e703cfcdf34234a11"
+  }
+}

@@ -84,6 +84,10 @@ def test_refuse_ambiguous_or_unsupported(snapshot, question):
 
 
 def test_units(snapshot):
+    for unit in ("kg/m2", "kg/m²", "kg m−2", "kg/m3"):
+        assert list(facts.numbers("12", facts.measure_header("Group (n = 8)", f"Measure ({unit})"))) == [
+            ("main", "12", unit)
+        ]
     with facts.connect(snapshot) as db:
         p = semantic.Parser(db)
         for column, row, expected in [
@@ -93,6 +97,22 @@ def test_units(snapshot):
         ]:
             result = p.answer(f'In "Lake depth and ice", what was "{column}" for "{row}"?')
             assert result["unit"] == expected
+
+
+@pytest.mark.parametrize("header", ["Sum of Squares", "Energy ratio", "Range"])
+def test_subtraction_over_measurement_names(tmp_path, header):
+    xml = XML.replace("Rate (%)", header)
+    compiler.compile_bytes(xml.encode(), "example.xml", tmp_path / "example.xml.edc")
+    path = tmp_path / "facts.db"
+    facts.build(tmp_path, path)
+    with facts.connect(path) as db:
+        p = semantic.Parser(db)
+        r = p.answer(f'In "Lake depth and ice", what was {header} for West minus that for East?')
+        assert r["value"] == "15" and r["expression"] == "A2C3-A1C3"
+        assert (
+            p.answer("In the lake ice study, what was mean depth in West minus East plus East?")["value"]
+            is None
+        )
 
 
 def test_batch_and_private_output(snapshot, tmp_path, capsys):

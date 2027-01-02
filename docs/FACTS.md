@@ -12,6 +12,43 @@ Use the directory from `evidencedesk compile`. To include a previous review's sc
 
 Keep the database and output files private. They contain source excerpts. Choose new output names. When the papers change, rebuild into another file. A snapshot stays usable without the XML files, but you need the original archives to check context. Review the build counts. The index skips non-XML sources and flags unusable tables. An omitted table or search miss cannot establish a zero result.
 
+## Ask in English offline
+
+Ask for one measurement or a calculation within a table. Include a few distinctive words from the study topic and name the groups and measure.
+
+```bash
+evidencedesk facts ask facts.sqlite \
+  "How much heavier was the Tesla Model S than the Toyota Prius in the electric vehicle emissions comparison?"
+evidencedesk facts ask facts.sqlite \
+  "How wide was the 95% CI for the total indirect effect in the myasthenia gravis study?"
+evidencedesk facts ask facts.sqlite --batch benchmarks/semantic-1000/questions.json --out results.json
+```
+
+In the [benchmark corpus](../benchmarks/semantic-1000/REPORT.md) the first question returns **846 kg** from two printed vehicle weights. The second returns **0.05** from the endpoints of one printed interval. The study's cross-sectional design limits causal interpretation.
+
+The batch input is a JSON array of 1–10,000 question strings, each up to 1,000 characters. With `--out`, only counts go to standard output. The new private file contains the full answers in input order. Without it, the full JSON goes to standard output. Keep the results file private. An agent can check the counts, examine unresolved cases and open just the individual results it needs.
+
+* Ask for differences using “A minus B” for a signed result or “how far apart” for an absolute gap. Specify the numerator first for a ratio. Sums, observed ranges, printed CI bounds, widths and values after ± are also supported. A difference of percentages is in percentage points.
+* For exact matching, start with `In "Full article title",` and optionally quote both the first-column row names and the measurement header exactly as printed. For example, `In "Full article title", what was "Rate (%)" for "East" minus that for "West"?` Quoted labels select leading values. Leave labels unquoted when asking for interval bounds and spreads.
+* Inspect `answers[i].evidence` and `context`. They preserve the source checksum, literal cells, references, headers, rows, caption, footnotes, all sentences tagged as possible limitations and any prior notes associated with that article. The tagged sentences may include descriptions of other studies. Verify the source before applying a qualification. A blank unit signals that the parser could not determine it.
+* A null value and `unresolved` indicate an abstention. Check `facts tables` and `facts layout`, then use named lookups or a verified formula when labels overlap. An answer can still be wrong. Check group definitions, signs, units, comparison direction and population before using a result.
+
+The parser uses a local title and caption index, word frequency, a small vocabulary of equivalent terms, and rules for measurement labels and arithmetic. It searches up to 24 candidates for a topic. An exact title restricts the search to that article's tables. Input text never runs as SQL or program code. There is no model fallback. A second model reading the JSON incurs its own usage.
+
+For repeated queries in Python, reuse the read-only connection and the in-memory vocabulary.
+
+```python
+from evidencedesk import facts, semantic
+
+with facts.connect("facts.sqlite") as db:
+    parser = semantic.Parser(db)
+    answer = parser.answer("What was the median age in the concrete strength GUI study?")
+    if answer["value"] is None:
+        print(answer["unresolved"])
+    else:
+        print(answer["value"], answer["unit"], answer["context"]["source"])
+```
+
 ## Look up evidence offline
 
 ```bash
