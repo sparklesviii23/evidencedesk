@@ -1,0 +1,308 @@
+{
+  "audit": {
+    "fabrication": {
+      "coverage": {
+        "accession": 2,
+        "count-percent": 2,
+        "fingerprinted": 145,
+        "interval-order": 16,
+        "linked": 145,
+        "local_features": 101,
+        "monotone_windows": 2,
+        "numeric_cells": 424,
+        "p-value-range": 52,
+        "runs": 27,
+        "skipped_tables": 11,
+        "tables": 31,
+        "usable_tables": 20,
+        "windows": 38,
+        "within_scanned": 145,
+        "xml": 25
+      },
+      "papers_by_rule": {
+        "channel-repeat": 2,
+        "count-percent": 1,
+        "region-repeat": 1
+      },
+      "papers_with_scanned_images": 25
+    },
+    "falsification_or_mixed": {
+      "coverage": {
+        "accession": 3,
+        "fingerprinted": 272,
+        "interval-order": 7,
+        "linked": 272,
+        "local_features": 227,
+        "monotone_windows": 46,
+        "numeric_cells": 1325,
+        "p-value-range": 51,
+        "runs": 94,
+        "tables": 30,
+        "usable_tables": 30,
+        "windows": 163,
+        "within_scanned": 272,
+        "xml": 40
+      },
+      "papers_by_rule": {
+        "channel-repeat": 7,
+        "region-repeat": 6
+      },
+      "papers_with_scanned_images": 39
+    },
+    "recent": {
+      "coverage": {
+        "accession": 38,
+        "count-percent": 375,
+        "dataset-name": 2,
+        "fingerprinted": 726,
+        "interval-order": 61,
+        "linked": 726,
+        "local_features": 625,
+        "monotone_windows": 146,
+        "numeric_cells": 3373,
+        "p-value-range": 308,
+        "runs": 194,
+        "skipped_tables": 5,
+        "tables": 125,
+        "usable_tables": 120,
+        "windows": 813,
+        "within_scanned": 726,
+        "xml": 100
+      },
+      "papers_by_rule": {
+        "channel-repeat": 40,
+        "count-percent": 1,
+        "region-repeat": 32
+      },
+      "papers_with_scanned_images": 100
+    },
+    "reference": {
+      "coverage": {
+        "accession": 120,
+        "count-percent": 252,
+        "dataset-name": 6,
+        "fingerprinted": 5254,
+        "interval-order": 364,
+        "linked": 5257,
+        "local_features": 3710,
+        "monotone_windows": 1317,
+        "numeric_cells": 41457,
+        "p-value-range": 2809,
+        "runs": 3717,
+        "skipped_tables": 165,
+        "small_or_flat": 3,
+        "tables": 1264,
+        "usable_tables": 1099,
+        "windows": 12628,
+        "within_scanned": 5254,
+        "xml": 935
+      },
+      "papers_by_rule": {
+        "channel-repeat": 79,
+        "count-percent": 9,
+        "p-value-range": 3,
+        "region-repeat": 91
+      },
+      "papers_with_scanned_images": 920
+    }
+  },
+  "key_sha256": "1e85a37458ee2747b17ab11d3fef66ab3976a6dd760311600502967589ccc8b1",
+  "metrics": {
+    "broad": {
+      "by_label": {
+        "all_cases": {
+          "flagged": 13,
+          "fraction": 0.2,
+          "papers": 65,
+          "wilson95": [
+            0.12078,
+            0.312701
+          ]
+        },
+        "fabrication": {
+          "flagged": 3,
+          "fraction": 0.12,
+          "papers": 25,
+          "wilson95": [
+            0.041668,
+            0.299558
+          ]
+        },
+        "falsification_or_mixed": {
+          "flagged": 10,
+          "fraction": 0.25,
+          "papers": 40,
+          "wilson95": [
+            0.141871,
+            0.40194
+          ]
+        },
+        "recent": {
+          "flagged": 51,
+          "fraction": 0.51,
+          "papers": 100,
+          "wilson95": [
+            0.41348,
+            0.60578
+          ]
+        },
+        "reference": {
+          "flagged": 138,
+          "fraction": 0.147594,
+          "papers": 935,
+          "wilson95": [
+            0.126301,
+            0.17177
+          ]
+        }
+      },
+      "matrix_against_assumed_labels": {
+        "fn": 52,
+        "fp": 138,
+        "tn": 797,
+        "tp": 13
+      }
+    },
+    "review": {
+      "by_label": {
+        "all_cases": {
+          "flagged": 12,
+          "fraction": 0.184615,
+          "papers": 65,
+          "wilson95": [
+            0.108889,
+            0.29554
+          ]
+        },
+        "fabrication": {
+          "flagged": 2,
+          "fraction": 0.08,
+          "papers": 25,
+          "wilson95": [
+            0.02222,
+            0.249661
+          ]
+        },
+        "falsification_or_mixed": {
+          "flagged": 10,
+          "fraction": 0.25,
+          "papers": 40,
+          "wilson95": [
+            0.141871,
+            0.40194
+          ]
+        },
+        "recent": {
+          "flagged": 50,
+          "fraction": 0.5,
+          "papers": 100,
+          "wilson95": [
+            0.403832,
+            0.596168
+          ]
+        },
+        "reference": {
+          "flagged": 127,
+          "fraction": 0.135829,
+          "papers": 935,
+          "wilson95": [
+            0.115353,
+            0.159285
+          ]
+        }
+      },
+      "matrix_against_assumed_labels": {
+        "fn": 53,
+        "fp": 127,
+        "tn": 808,
+        "tp": 12
+      }
+    },
+    "strong_patch": {
+      "by_label": {
+        "all_cases": {
+          "flagged": 8,
+          "fraction": 0.123077,
+          "papers": 65,
+          "wilson95": [
+            0.063705,
+            0.224515
+          ]
+        },
+        "fabrication": {
+          "flagged": 2,
+          "fraction": 0.08,
+          "papers": 25,
+          "wilson95": [
+            0.02222,
+            0.249661
+          ]
+        },
+        "falsification_or_mixed": {
+          "flagged": 6,
+          "fraction": 0.15,
+          "papers": 40,
+          "wilson95": [
+            0.070612,
+            0.290723
+          ]
+        },
+        "recent": {
+          "flagged": 30,
+          "fraction": 0.3,
+          "papers": 100,
+          "wilson95": [
+            0.218949,
+            0.395849
+          ]
+        },
+        "reference": {
+          "flagged": 73,
+          "fraction": 0.078075,
+          "papers": 935,
+          "wilson95": [
+            0.062553,
+            0.097049
+          ]
+        }
+      },
+      "matrix_against_assumed_labels": {
+        "fn": 57,
+        "fp": 73,
+        "tn": 862,
+        "tp": 8
+      }
+    }
+  },
+  "runs": {
+    "main": {
+      "comparisons": {
+        "common_word_buckets": 466,
+        "order_independent_runs": 1036,
+        "partial_comparisons": 585,
+        "whole_comparisons": 2
+      },
+      "model_calls": 0,
+      "model_tokens": 0,
+      "network_guard": true,
+      "predictions_sha256": "c05c41bd3442cf876884928e9f5f53c4dffc743506e2809a14033930fc0ed818",
+      "processing_seconds": 1061.706,
+      "wall_seconds": 1062.079,
+      "workers": 3
+    },
+    "recent": {
+      "comparisons": {
+        "common_word_buckets": 4,
+        "order_independent_runs": 62,
+        "partial_comparisons": 60
+      },
+      "model_calls": 0,
+      "model_tokens": 0,
+      "network_guard": true,
+      "predictions_sha256": "8c50ca7bf0be16c7ab6689a6f197fb5ad62fbb960241df90f868085574024584",
+      "processing_seconds": 1693.258,
+      "wall_seconds": 1693.305,
+      "workers": 1
+    }
+  }
+}

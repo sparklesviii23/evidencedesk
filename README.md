@@ -260,6 +260,8 @@ For a paper with supplementary files, put them together in one folder and run [`
 
 To check whether papers share data or figures, [build a forensic index](docs/FACTS.md#check-for-reuse-across-papers). Run `evidencedesk facts forensics compiled --out reuse.sqlite`, then `evidencedesk facts reuse reuse.sqlite --focus`. The [1,000-paper cloud run](benchmarks/forensics-1000/REPORT.md) includes a shared cohort that matters for evidence synthesis.
 
+A separate [blind test of 1,000 papers](benchmarks/blind-1000/REPORT.md) flagged 12 of 65 documented cases and 127 of 935 matched controls. Only one of the marked panel comparisons directly reproduced a mapped finding. Use the images and notices to decide what needs review.
+
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
 - **Papers are only read.** Instructions found inside a paper are not to be followed, and the tools say so.

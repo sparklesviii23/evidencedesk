@@ -1,0 +1,979 @@
+[
+  {
+    "pmcid": "PMC10119268",
+    "notice_pmc": "PMC13179879",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": true,
+    "broad": true,
+    "strong_patch": false,
+    "flagged_main_figures": [
+      6,
+      9
+    ],
+    "overlap": [],
+    "signal_types": [
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC10362562",
+    "notice_pmc": "PMC10542665",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC1257595",
+    "notice_pmc": "PMC3508455",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC2211879",
+    "notice_pmc": "PMC7927431",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC2762981",
+    "notice_pmc": "PMC5422936",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      2
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC2834758",
+    "notice_pmc": "PMC10368252",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC2861599",
+    "notice_pmc": "PMC9581375",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      1
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC2966405",
+    "notice_pmc": "PMC6988956",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3020967",
+    "notice_pmc": "PMC6168148",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3071376",
+    "notice_pmc": "PMC9635885",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3175175",
+    "notice_pmc": "PMC5422979",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3239372",
+    "notice_pmc": "PMC11304760",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3317980",
+    "notice_pmc": "PMC5667861",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3342296",
+    "notice_pmc": "PMC6988904",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      1,
+      6
+    ],
+    "overlap": [
+      1
+    ],
+    "signal_types": [
+      "channel-repeat",
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC3463541",
+    "notice_pmc": "PMC12919784",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      3,
+      6,
+      7,
+      8
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": false,
+    "flagged_main_figures": [
+      7
+    ],
+    "overlap": [
+      7
+    ],
+    "signal_types": [
+      "channel-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC3464147",
+    "notice_pmc": "PMC5423030",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3567084",
+    "notice_pmc": "PMC6716638",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      1,
+      3,
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3629101",
+    "notice_pmc": "PMC4090003",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3631190",
+    "notice_pmc": "PMC11651622",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3646490",
+    "notice_pmc": "PMC13317509",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3653944",
+    "notice_pmc": "PMC10368255",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      3,
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3686768",
+    "notice_pmc": "PMC6084959",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3711036",
+    "notice_pmc": "PMC4232773",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      3
+    ],
+    "overlap": [],
+    "signal_types": [
+      "channel-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC3738522",
+    "notice_pmc": "PMC9037903",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      6,
+      7
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      2
+    ],
+    "overlap": [],
+    "signal_types": [
+      "channel-repeat",
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC3788032",
+    "notice_pmc": "PMC4089913",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3792944",
+    "notice_pmc": "PMC4089922",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3851815",
+    "notice_pmc": "PMC11229018",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC3976090",
+    "notice_pmc": "PMC4660631",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      2
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4031199",
+    "notice_pmc": "PMC12912534",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      11
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      4
+    ],
+    "overlap": [],
+    "signal_types": [
+      "channel-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC4381602",
+    "notice_pmc": "PMC6779283",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4452711",
+    "notice_pmc": "PMC6013161",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4466659",
+    "notice_pmc": "PMC13112264",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      3,
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4542341",
+    "notice_pmc": "PMC6219539",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4639868",
+    "notice_pmc": "PMC5346964",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      3,
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4704783",
+    "notice_pmc": "PMC8262912",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      2,
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4831549",
+    "notice_pmc": "PMC4794887",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4836704",
+    "notice_pmc": "PMC11251615",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      2,
+      4
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC4990195",
+    "notice_pmc": "PMC11341012",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5063353",
+    "notice_pmc": "PMC5479587",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5120334",
+    "notice_pmc": "PMC6858308",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      2,
+      3
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      2,
+      9
+    ],
+    "overlap": [
+      2
+    ],
+    "signal_types": [
+      "channel-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC5159552",
+    "notice_pmc": "PMC7672421",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      5,
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5218505",
+    "notice_pmc": "PMC12716739",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5223108",
+    "notice_pmc": "PMC6530639",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      1,
+      2,
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5239549",
+    "notice_pmc": "PMC6779283",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      7
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5341839",
+    "notice_pmc": "PMC13112269",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5355679",
+    "notice_pmc": "PMC5830956",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5403080",
+    "notice_pmc": "PMC9997786",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": true,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": [
+      "count-percent"
+    ]
+  },
+  {
+    "pmcid": "PMC5477131",
+    "notice_pmc": "PMC7027109",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5835222",
+    "notice_pmc": "PMC8055540",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5835225",
+    "notice_pmc": "PMC8055537",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      2
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC5883307",
+    "notice_pmc": "PMC11542229",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      5
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      1,
+      2,
+      6
+    ],
+    "overlap": [],
+    "signal_types": [
+      "channel-repeat",
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC5937723",
+    "notice_pmc": "PMC8208776",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC6002139",
+    "notice_pmc": "PMC8208769",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC6054090",
+    "notice_pmc": "PMC8220507",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC6329241",
+    "notice_pmc": "PMC6753762",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC6367597",
+    "notice_pmc": "PMC10242437",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      2
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      1,
+      3,
+      7
+    ],
+    "overlap": [],
+    "signal_types": [
+      "channel-repeat",
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC7041754",
+    "notice_pmc": "PMC10817370",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      3,
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC8055832",
+    "notice_pmc": "PMC9178413",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      5
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC8199894",
+    "notice_pmc": "PMC11119706",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": true,
+    "broad": true,
+    "strong_patch": false,
+    "flagged_main_figures": [
+      6
+    ],
+    "overlap": [],
+    "signal_types": [
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC8763260",
+    "notice_pmc": "PMC9584779",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC8850555",
+    "notice_pmc": "PMC9957977",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC9053370",
+    "notice_pmc": "PMC9549962",
+    "label": "fabrication",
+    "mapped_main_figures": [],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC9061809",
+    "notice_pmc": "PMC11494913",
+    "label": "fabrication",
+    "mapped_main_figures": [
+      3
+    ],
+    "review": false,
+    "broad": false,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": []
+  },
+  {
+    "pmcid": "PMC9419067",
+    "notice_pmc": "PMC12478200",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [],
+    "review": true,
+    "broad": true,
+    "strong_patch": false,
+    "flagged_main_figures": [],
+    "overlap": [],
+    "signal_types": [
+      "region-repeat"
+    ]
+  },
+  {
+    "pmcid": "PMC9675439",
+    "notice_pmc": "PMC11382873",
+    "label": "falsification_or_mixed",
+    "mapped_main_figures": [
+      1
+    ],
+    "review": true,
+    "broad": true,
+    "strong_patch": true,
+    "flagged_main_figures": [
+      5
+    ],
+    "overlap": [],
+    "signal_types": [
+      "channel-repeat"
+    ]
+  }
+]
