@@ -1,0 +1,52 @@
+[
+  {
+    "id":"F01","sources":["PMC11311570:3"],
+    "question":"In the knee rehabilitation pilot, reconstruct gait velocity changes from the rounded means in m/s. Compare post minus pre with the signs of the reported Change entries and keep variability separate.",
+    "fields":["Experimental pre mean","Experimental post mean","Control pre mean","Control post mean","Experimental post minus pre","Control post minus pre","Difference in those changes, experimental minus control","Experimental printed Change mean","Control printed Change mean","Control post SD"]
+  },
+  {
+    "id":"F02","sources":["PMC11661889:3"],
+    "question":"How did access to regular follow-up with a healthcare professional after stroke compare between the North and South of Brazil? Use the regional percentages and their 95% intervals. Express differences in percentage points.",
+    "fields":["North estimate","South estimate","South minus North","North lower bound","North upper bound","South lower bound","South upper bound","North interval width","South interval width","South lower minus North upper"]
+  },
+  {
+    "id":"F03","sources":["PMC11477871:6"],
+    "question":"Compare compressive strength trajectories for the RAC-2 reference and AF1%RAC-2 mix. Keep the four ages separate. Give strengths in MPa.",
+    "fields":["RAC-2 at 3 d","RAC-2 at 7 d","RAC-2 at 28 d","RAC-2 at 90 d","AF1%RAC-2 at 3 d","AF1%RAC-2 at 7 d","AF1%RAC-2 at 28 d","AF1%RAC-2 at 90 d","AF1%RAC-2 minus RAC-2 at 28 d","Same contrast at 90 d"]
+  },
+  {
+    "id":"F04","sources":["PMC11350609:2"],
+    "question":"Does adding P-2BTh-F to the binary D18:L8-BO device change the reported lead and average PCE by the same amount? Use percentages for PCE and FF and points for their differences.",
+    "fields":["Binary leading PCE","Ternary leading PCE","Binary parenthesized PCE","Ternary parenthesized PCE","Leading PCE ternary minus binary","Average PCE ternary minus binary","Binary leading minus average PCE","Ternary leading minus average PCE","Binary FF","Ternary FF"]
+  },
+  {
+    "id":"F05","sources":["PMC11666067:3"],
+    "question":"In the urban noise classification study, compare random forest (RF) with gradient boosting (GB). Where does the F1 ranking reverse between training and test? Preserve proportions.",
+    "fields":["RF test F1","GB test F1","RF training F1","GB training F1","RF training minus test F1","GB training minus test F1","RF minus GB test F1","RF minus GB training F1","RF AUC","GB AUC"]
+  },
+  {
+    "id":"F06","sources":["PMC11600749:3","PMC11600749:4"],
+    "question":"For the potato study compare the reported best random forest (first table) with Bayesian neural network (second table). Match pitted scab to Scabpit and keep the two yield endpoints distinct. Use F1 scores.",
+    "fields":["RF pitted scab","NN pitted scab","RF black scurf","NN black scurf","RF yield per plant","NN yield per plant","RF yield per meter","NN yield per meter","RF minus NN for pitted scab","RF minus NN for yield per meter"]
+  },
+  {
+    "id":"F07","sources":["PMC11643957:1"],
+    "question":"Compare surface area and pore volume of PSC-800-20 with PSC-900 biochar. Check whether the printed micropore and mesopore volumes account for the entire total. Keep the units from the table.",
+    "fields":["PSC-800-20 SBET","PSC-900 SBET","PSC-800-20 Vtotal","PSC-900 Vtotal","PSC-800-20 Vmicro","PSC-900 Vmicro","PSC-800-20 Vmeso","PSC-900 Vmeso","PSC-800-20 total minus micro minus meso","PSC-900 total minus micro minus meso"]
+  },
+  {
+    "id":"F08","sources":["PMC11477968:2","PMC11643957:1"],
+    "question":"Compare BET surface area across nickel doping levels and put the values in context using two biochars with the same area units. Compare point values only. Keep the ZnS pore diameter in angstroms.",
+    "fields":["Undoped ZnS SBET","2% Ni SBET","4% Ni SBET","6% Ni SBET","8% Ni SBET","2% Ni minus undoped SBET","6% Ni DBJH","PSC-600 SBET","PSC-700 SBET","PSC-700 minus PSC-600 SBET"]
+  },
+  {
+    "id":"F09","sources":["PMC11103524:4"],
+    "question":"Reconcile the reported smartphone addiction mediation coefficients with the three specific indirect paths. Use the printed beta coefficients, not standard errors, and retain any rounding residual.",
+    "fields":["Total beta","Direct beta","Overall indirect beta","Indirect 1 beta","Indirect 2 beta","Indirect 3 beta","Sum of three specific indirect betas","Total minus direct minus reported overall indirect beta","Overall indirect lower 95% bound","Overall indirect upper 95% bound"]
+  },
+  {
+    "id":"F10","sources":["PMC10955139:4"],
+    "question":"Audit the health care worker mediation table. Contrast the subjective support and utilization paths. Keep the printed standardized coefficients and confidence limits separate even when apparently inconsistent. Do not repair them.",
+    "fields":["Subjective support standardized coefficient","Subjective support LLCI","Subjective support ULCI","Utilization of support standardized coefficient","Utilization of support LLCI","Utilization of support ULCI","Direct standardized coefficient","Total standardized coefficient","Subjective coefficient minus its ULCI","Utilization coefficient minus its ULCI"]
+  }
+]

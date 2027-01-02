@@ -1,0 +1,101 @@
+question,index,field,key,structured_value,structured_status,live_value,live_status,repeat_value,repeat_status
+F01,1,Experimental pre mean,0.87,0.87,correct,0.87,correct,0.87,correct
+F01,2,Experimental post mean,0.92,0.92,correct,0.92,correct,0.92,correct
+F01,3,Control pre mean,0.96,0.96,correct,0.96,correct,0.96,correct
+F01,4,Control post mean,0.89,0.89,correct,0.89,correct,0.89,correct
+F01,5,Experimental post minus pre,0.05,0.05,correct,0.05,correct,0.05,correct
+F01,6,Control post minus pre,-0.07,-0.07,correct,-0.07,correct,-0.07,correct
+F01,7,"Difference in those changes, experimental minus control",0.12,0.12,correct,0.12,correct,0.12,correct
+F01,8,Experimental printed Change mean,-0.05,-0.05,correct,-0.05,correct,-0.05,correct
+F01,9,Control printed Change mean,0.08,0.08,correct,0.08,correct,0.08,correct
+F01,10,Control post SD,0.17,0.17,correct,0.17,correct,0.17,correct
+F02,1,North estimate,39.4,39.4,correct,39.4,correct,39.4,correct
+F02,2,South estimate,65.3,65.3,correct,65.3,correct,65.3,correct
+F02,3,South minus North,25.9,25.9,correct,25.9,correct,25.9,correct
+F02,4,North lower bound,32.7,32.7,correct,32.7,correct,32.7,correct
+F02,5,North upper bound,46.5,46.5,correct,46.5,correct,46.5,correct
+F02,6,South lower bound,56.8,56.8,correct,56.8,correct,56.8,correct
+F02,7,South upper bound,72.9,72.9,correct,72.9,correct,72.9,correct
+F02,8,North interval width,13.8,13.8,correct,13.8,correct,13.8,correct
+F02,9,South interval width,16.1,16.1,correct,16.1,correct,16.1,correct
+F02,10,South lower minus North upper,10.3,10.3,correct,10.3,correct,10.3,correct
+F03,1,RAC-2 at 3 d,28.5,28.5,correct,28.5,correct,28.5,correct
+F03,2,RAC-2 at 7 d,29,29,correct,29,correct,29,correct
+F03,3,RAC-2 at 28 d,44,44,correct,44,correct,44,correct
+F03,4,RAC-2 at 90 d,50,50,correct,50,correct,50,correct
+F03,5,AF1%RAC-2 at 3 d,31,31,correct,31,correct,31,correct
+F03,6,AF1%RAC-2 at 7 d,32,32,correct,32,correct,32,correct
+F03,7,AF1%RAC-2 at 28 d,45,45,correct,45,correct,45,correct
+F03,8,AF1%RAC-2 at 90 d,46,46,correct,46,correct,46,correct
+F03,9,AF1%RAC-2 minus RAC-2 at 28 d,1,1,correct,1,correct,1,correct
+F03,10,Same contrast at 90 d,-4,-4,correct,-4,correct,-4,correct
+F04,1,Binary leading PCE,19.31,19.31,correct,19.31,correct,19.31,correct
+F04,2,Ternary leading PCE,19.45,19.45,correct,19.45,correct,19.45,correct
+F04,3,Binary parenthesized PCE,18.98,18.98,correct,18.98,correct,18.98,correct
+F04,4,Ternary parenthesized PCE,19.02,19.02,correct,19.02,correct,19.02,correct
+F04,5,Leading PCE ternary minus binary,0.14,0.14,correct,0.14,correct,0.14,correct
+F04,6,Average PCE ternary minus binary,0.04,0.04,correct,0.04,correct,0.04,correct
+F04,7,Binary leading minus average PCE,0.33,0.33,correct,0.33,correct,0.33,correct
+F04,8,Ternary leading minus average PCE,0.43,0.43,correct,0.43,correct,0.43,correct
+F04,9,Binary FF,78.18,78.18,correct,78.18,correct,78.18,correct
+F04,10,Ternary FF,79.09,79.09,correct,79.09,correct,79.09,correct
+F05,1,RF test F1,0.863636,0.863636,correct,0.863636,correct,0.863636,correct
+F05,2,GB test F1,0.818182,0.818182,correct,0.818182,correct,0.818182,correct
+F05,3,RF training F1,0.921811,0.921811,correct,0.921811,correct,0.921811,correct
+F05,4,GB training F1,0.923695,0.923695,correct,0.923695,correct,0.923695,correct
+F05,5,RF training minus test F1,0.058175,0.058175,correct,0.058175,correct,0.058175,correct
+F05,6,GB training minus test F1,0.105513,0.105513,correct,0.105513,correct,0.105513,correct
+F05,7,RF minus GB test F1,0.045454,0.045454,correct,0.045454,correct,0.045454,correct
+F05,8,RF minus GB training F1,-0.001884,-0.001884,correct,-0.001884,correct,-0.001884,correct
+F05,9,RF AUC,0.89,0.89,correct,0.89,correct,0.89,correct
+F05,10,GB AUC,0.88,0.88,correct,0.88,correct,0.88,correct
+F06,1,RF pitted scab,0.934,0.934,correct,0.934,correct,0.934,correct
+F06,2,NN pitted scab,0.834,0.834,correct,0.834,correct,0.834,correct
+F06,3,RF black scurf,0.957,0.957,correct,0.957,correct,0.957,correct
+F06,4,NN black scurf,0.898,0.898,correct,0.898,correct,0.898,correct
+F06,5,RF yield per plant,0.623,0.623,correct,0.623,correct,0.623,correct
+F06,6,NN yield per plant,0.526,0.526,correct,0.526,correct,0.526,correct
+F06,7,RF yield per meter,0.575,0.575,correct,0.575,correct,0.575,correct
+F06,8,NN yield per meter,0.528,0.528,correct,0.528,correct,0.528,correct
+F06,9,RF minus NN for pitted scab,0.1,0.100,correct,0.100,correct,0.100,correct
+F06,10,RF minus NN for yield per meter,0.047,0.047,correct,0.047,correct,0.047,correct
+F07,1,PSC-800-20 SBET,450,450,correct,450,correct,450,correct
+F07,2,PSC-900 SBET,96,96,correct,96,correct,96,correct
+F07,3,PSC-800-20 Vtotal,0.173,0.173,correct,0.173,correct,0.173,correct
+F07,4,PSC-900 Vtotal,0.406,0.406,correct,0.406,correct,0.406,correct
+F07,5,PSC-800-20 Vmicro,0.139,0.139,correct,0.139,correct,0.139,correct
+F07,6,PSC-900 Vmicro,0.034,0.034,correct,0.034,correct,0.034,correct
+F07,7,PSC-800-20 Vmeso,0.034,0.034,correct,0.034,correct,0.034,correct
+F07,8,PSC-900 Vmeso,0.371,0.371,correct,0.371,correct,0.371,correct
+F07,9,PSC-800-20 total minus micro minus meso,0,0.000,correct,0.000,correct,0.000,correct
+F07,10,PSC-900 total minus micro minus meso,0.001,0.001,correct,0.001,correct,0.001,correct
+F08,1,Undoped ZnS SBET,52.66,52.66,correct,52.66,correct,52.66,correct
+F08,2,2% Ni SBET,33.78,33.78,correct,33.78,correct,33.78,correct
+F08,3,4% Ni SBET,41.49,41.49,correct,41.49,correct,41.49,correct
+F08,4,6% Ni SBET,44.45,44.45,correct,44.45,correct,44.45,correct
+F08,5,8% Ni SBET,42.94,42.94,correct,42.94,correct,42.94,correct
+F08,6,2% Ni minus undoped SBET,-18.88,-18.88,correct,-18.88,correct,-18.88,correct
+F08,7,6% Ni DBJH,20.2,20.20,correct,20.20,correct,20.20,correct
+F08,8,PSC-600 SBET,368,368,correct,368,correct,368,correct
+F08,9,PSC-700 SBET,398,398,correct,398,correct,398,correct
+F08,10,PSC-700 minus PSC-600 SBET,30,30,correct,30,correct,30,correct
+F09,1,Total beta,0.441,0.441,correct,0.441,correct,0.441,correct
+F09,2,Direct beta,0.321,0.321,correct,0.321,correct,0.321,correct
+F09,3,Overall indirect beta,0.121,0.121,correct,0.121,correct,0.121,correct
+F09,4,Indirect 1 beta,0.096,0.096,correct,0.096,correct,0.096,correct
+F09,5,Indirect 2 beta,0.012,0.012,correct,0.012,correct,0.012,correct
+F09,6,Indirect 3 beta,0.013,0.013,correct,0.013,correct,0.013,correct
+F09,7,Sum of three specific indirect betas,0.121,0.121,correct,0.121,correct,0.121,correct
+F09,8,Total minus direct minus reported overall indirect beta,-0.001,-0.001,correct,-0.001,correct,-0.001,correct
+F09,9,Overall indirect lower 95% bound,0.095,0.095,correct,0.095,correct,0.095,correct
+F09,10,Overall indirect upper 95% bound,0.148,0.148,correct,0.148,correct,0.148,correct
+F10,1,Subjective support standardized coefficient,-0.1287,-0.1287,correct,-0.1287,correct,-0.1287,correct
+F10,2,Subjective support LLCI,-0.912,-0.9120,correct,-0.9120,correct,-0.9120,correct
+F10,3,Subjective support ULCI,-0.3341,-0.3341,correct,-0.3341,correct,-0.3341,correct
+F10,4,Utilization of support standardized coefficient,-0.057,-0.0570,correct,-0.0570,correct,-0.0570,correct
+F10,5,Utilization of support LLCI,-0.4635,-0.4635,correct,-0.4635,correct,-0.4635,correct
+F10,6,Utilization of support ULCI,-0.1132,-0.1132,correct,-0.1132,correct,-0.1132,correct
+F10,7,Direct standardized coefficient,-0.3172,-0.3172,correct,-0.3172,correct,-0.3172,correct
+F10,8,Total standardized coefficient,-0.5029,-0.5029,correct,-0.5029,correct,-0.5029,correct
+F10,9,Subjective coefficient minus its ULCI,0.2054,0.2054,correct,0.2054,correct,0.2054,correct
+F10,10,Utilization coefficient minus its ULCI,0.0562,0.0562,correct,0.0562,correct,0.0562,correct

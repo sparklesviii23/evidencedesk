@@ -1,0 +1,12 @@
+{
+  "F01":"Preserve the small pilot limitation, SD convention and printed change signs. Rounded subtraction need not exactly reproduce reported changes.",
+  "F02":"Percentages use 95% CIs. The distance between two bounds is not a CI for the regional contrast or a significance test.",
+  "F03":"Keep specimen identity, mix conditions, MPa and age. Descriptive contrasts cannot isolate the cause of the reversal.",
+  "F04":"The parenthesized PCE is the mean over ten devices. Preserve the footnote and distinguish leading values.",
+  "F05":"Keep training and test F1 separate. These splits do not demonstrate external generalization.",
+  "F06":"These are selected best configurations. Retain the preprocessing context. A difference does not establish a general model advantage.",
+  "F07":"A small volume residual can arise from rounding. Do not infer an unmeasured pore class.",
+  "F08":"The materials differ. A surface-area contrast alone does not establish equivalent performance or causality. Preserve the diameter unit.",
+  "F09":"Cross-sectional mediation cannot identify causal paths. Preserve the indirect path definitions and the rounding residual.",
+  "F10":"Both standardized paths lie outside their printed intervals. Flag possible scale differences without correcting the source. Keep the cross-sectional limitation."
+}

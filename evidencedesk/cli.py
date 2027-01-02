@@ -54,6 +54,8 @@ def main(argv=None):
     cq.add_argument("--limit", type=int, default=3)
     cq.add_argument("--offset", type=int, default=0)
     cq.add_argument("--all", action="store_true", help="all remaining hits, best redirected to a private file")
+    from . import fact_query
+    fact_query.configure(sub)
     rb = sub.add_parser("read-batch", help="answer a batch from compiled XML with Codex or a saved evidence store")
     rb.add_argument("source", help="compiled folder or XML .edc file")
     rb.add_argument("questions", help="JSON file of prompts, requested fields and title filters")
@@ -91,6 +93,13 @@ def main(argv=None):
         faulthandler.register(signal.SIGUSR1, all_threads=True)  # `kill -USR1 <pid>` dumps all thread stacks
     except (AttributeError, OSError, ValueError):
         pass  # no such signal on this system, or no real stderr
+    if a.cmd == "facts":
+        import sqlite3
+        try:
+            print(json.dumps(fact_query.cli(a), ensure_ascii=False))
+            return
+        except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
+            raise SystemExit(str(exc)) from None
     if a.cmd == "read-batch":
         import sqlite3
         from . import evidence_store, reading

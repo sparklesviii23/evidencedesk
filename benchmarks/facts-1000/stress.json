@@ -1,0 +1,118 @@
+{
+  "pool": 30963,
+  "excluded": 30,
+  "tested": 1000,
+  "papers": 336,
+  "tables": 548,
+  "correct": 979,
+  "unresolved": 21,
+  "wrong": 0,
+  "errors": [
+    [
+      "PMC10891981:3",
+      "A7C2-A6C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11477686:2",
+      "A5C2-A4C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11654173:2",
+      "A14C10-A13C10",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC10891981:2",
+      "A2C4-A1C4",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11012729:3",
+      "A3C3-A2C3",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11632028:4",
+      "A2C2-A1C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11173991:3",
+      "A9C3-A8C3",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11478294:5",
+      "A2C2-A1C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC10934535:2",
+      "A12C2-A11C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11595522:6",
+      "A3C3-A2C3",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11477686:2",
+      "A5C6-A4C6",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11623303:1",
+      "A7C4-A6C4",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11595522:6",
+      "A3C2-A2C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11106283:1",
+      "A4C2-A3C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11547864:1",
+      "A5C8-A4C8",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11547916:2",
+      "A5C2-A4C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11683808:2",
+      "A8C4-A7C4",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC10934535:2",
+      "A12C6-A11C6",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11508052:2",
+      "A3C2-A2C2",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC10858430:5",
+      "A4C3-A3C3",
+      "incompatible or missing units"
+    ],
+    [
+      "PMC11398019:2",
+      "A3C4-A2C4",
+      "incompatible or missing units"
+    ]
+  ],
+  "model_calls": 0
+}

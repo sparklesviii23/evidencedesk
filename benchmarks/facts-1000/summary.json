@@ -1,0 +1,146 @@
+{
+  "index": {
+    "papers": 1000,
+    "statements": 151234,
+    "quantity": 124599,
+    "limitation": 4267,
+    "relationship": 51390,
+    "usable_tables": 3076,
+    "components": 122231,
+    "skipped_tables": 183
+  },
+  "structured": {
+    "usage": {
+      "totalTokens": 0,
+      "turns": 0
+    },
+    "score": {
+      "correct": 100
+    },
+    "unresolved": 0,
+    "wrong": 0,
+    "caveatChecks": {
+      "F01": true,
+      "F02": true,
+      "F03": true,
+      "F04": true,
+      "F05": true,
+      "F06": true,
+      "F07": true,
+      "F08": true,
+      "F09": true,
+      "F10": true
+    },
+    "outputSHA256": "c8b9c03ca26e530e9ec61ad411efebaba4708abefe01ca500091061fd2b3a8f3"
+  },
+  "corpus": {
+    "papers": 1000,
+    "resolvedCells": 66,
+    "screens": [
+      {
+        "terms": [
+          "cross-sectional",
+          "self-reported"
+        ],
+        "raw": {
+          "left": 123,
+          "right": 67,
+          "both": 26,
+          "left_only": 97,
+          "right_only": 41,
+          "neither": 836
+        },
+        "index": {
+          "left": 123,
+          "right": 67,
+          "both": 26,
+          "left_only": 97,
+          "right_only": 41,
+          "neither": 836
+        },
+        "disagreeingPapers": []
+      },
+      {
+        "terms": [
+          "baseline",
+          "regression"
+        ],
+        "raw": {
+          "left": 44,
+          "right": 58,
+          "both": 8,
+          "left_only": 36,
+          "right_only": 50,
+          "neither": 906
+        },
+        "index": {
+          "left": 44,
+          "right": 58,
+          "both": 8,
+          "left_only": 36,
+          "right_only": 50,
+          "neither": 906
+        },
+        "disagreeingPapers": []
+      }
+    ]
+  },
+  "live": {
+    "usage": {
+      "inputTokens": 9565,
+      "cachedInputTokens": 0,
+      "outputTokens": 711,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 10276,
+      "turns": 1,
+      "newPromptO200k": 2774
+    },
+    "score": {
+      "correct": 100
+    },
+    "unresolved": 0,
+    "wrong": 0,
+    "caveatChecks": {
+      "F01": true,
+      "F02": true,
+      "F03": true,
+      "F04": true,
+      "F05": true,
+      "F06": true,
+      "F07": true,
+      "F08": true,
+      "F09": true,
+      "F10": true
+    },
+    "outputSHA256": "c8b9c03ca26e530e9ec61ad411efebaba4708abefe01ca500091061fd2b3a8f3"
+  },
+  "repeat": {
+    "usage": {
+      "inputTokens": 9563,
+      "cachedInputTokens": 0,
+      "outputTokens": 811,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 10374,
+      "turns": 1,
+      "newPromptO200k": 2774
+    },
+    "score": {
+      "correct": 100
+    },
+    "unresolved": 0,
+    "wrong": 0,
+    "caveatChecks": {
+      "F01": true,
+      "F02": true,
+      "F03": true,
+      "F04": true,
+      "F05": true,
+      "F06": true,
+      "F07": true,
+      "F08": true,
+      "F09": true,
+      "F10": true
+    },
+    "outputSHA256": "c8b9c03ca26e530e9ec61ad411efebaba4708abefe01ca500091061fd2b3a8f3"
+  }
+}

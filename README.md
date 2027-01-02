@@ -250,6 +250,8 @@ For related questions, [read a batch in one Codex thread](docs/COMPILER.md#read-
 
 To keep answers across sessions, add [`--store papers.sqlite`](docs/COMPILER.md#reuse-evidence-across-sessions). The tool saves evidence, source references and scientific caveats locally. In the [evidence store test](benchmarks/store-1000/REPORT.md), two independent runs scored 100/100 using about half the tokens of the single-thread reader. Reopening the complete batch required zero model calls.
 
+For new comparisons, [query measurements by row and column](docs/FACTS.md). `evidencedesk facts` builds a local index of article statements, tables and caveats. Named lookups and formulas run offline. An optional Codex call translates English questions into formulas over selected tables. The [fresh-question study](benchmarks/facts-1000/REPORT.md) compares both paths on the same 100 fields.
+
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
 - **Papers are only read.** Instructions found inside a paper are not to be followed, and the tools say so.
@@ -414,7 +416,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                133 offline tests
+tests/                139 offline tests
 ```
 
 | | |
@@ -434,7 +436,7 @@ tests/                133 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 133 offline tests
+.venv/bin/python -m pytest tests -q                              # 139 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

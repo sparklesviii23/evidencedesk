@@ -95,6 +95,8 @@ The [frozen batch](../benchmarks/persistent-1000/batch.json) and [measured compa
 
 ## Reuse evidence across sessions
 
+For an entirely new calculation over previously compiled articles, the [fact index](FACTS.md) can read table cells directly and retain notes from an existing evidence store.
+
 Add `--store` to the same batch command. The first run creates a private SQLite file. Use the same store and a new output path on later runs. Keep the store outside the repository in a private folder. It holds source excerpts, questions, model responses, source references and token records. Use trusted stores only.
 
 ```bash

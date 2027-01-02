@@ -271,6 +271,10 @@ evidencedesk compiled DIR --packets --all --tables  # XML statistics mentions an
 evidencedesk read-batch DIR questions.json --preview --out preview.json  # inspect the initial request offline
 evidencedesk read-batch DIR questions.json --out answers.json  # send selected XML evidence to Codex
 evidencedesk read-batch DIR questions.json --store papers.sqlite --out next.json  # resume or reuse stored evidence
+evidencedesk facts build DIR --out facts.sqlite   # local index of XML statements and table measurements
+evidencedesk facts tables facts.sqlite TERM       # discover tables by article title or table caption
+evidencedesk facts layout facts.sqlite PAPER:1    # numbered labels for the first table
+evidencedesk facts run facts.sqlite questions.json --plan plan.json --out results.json
 evidencedesk restore-source FILE.edc --out FILE   # verify and recover the original bytes
 evidencedesk example                              # load the worked example
 evidencedesk pack REVIEW / open FILE              # one .evidence file out, or in
