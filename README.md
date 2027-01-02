@@ -424,7 +424,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                195 offline tests
+tests/                201 offline tests
 ```
 
 | | |
@@ -444,7 +444,7 @@ tests/                195 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 195 offline tests
+.venv/bin/python -m pytest tests -q                              # 201 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

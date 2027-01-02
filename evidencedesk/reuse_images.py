@@ -58,8 +58,34 @@ def index(db, paper, sha, raw, coverage):
     coverage.update(stats)
 
 
+def webp_rgb(raw):
+    """Bound the canvas before decoding a static WebP from a public archive."""
+    if len(raw) < 30 or raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+        raise ValueError("invalid WebP")
+    kind = raw[12:16]
+    if kind == b"VP8 ":
+        w, h = (int.from_bytes(raw[i : i + 2], "little") & 16383 for i in (26, 28))
+    elif kind == b"VP8L":
+        value = int.from_bytes(raw[21:25], "little")
+        w, h = (value & 16383) + 1, ((value >> 14) & 16383) + 1
+    elif kind == b"VP8X" and not raw[20] & 2:
+        w, h = (int.from_bytes(raw[i : i + 3], "little") + 1 for i in (24, 27))
+    else:
+        raise ValueError("unsupported WebP")
+    if w * h > figure_checks.MAX_PIXELS or min(w, h) < 1:
+        raise ValueError("oversized or empty raster")
+    data = cv.imdecode(np.frombuffer(raw, dtype=np.uint8), cv.IMREAD_UNCHANGED)
+    if data is None or data.shape != (h, w, 3):
+        raise ValueError("inconsistent or masked WebP")
+    return cv.cvtColor(data, cv.COLOR_BGR2RGB)
+
+
 def _asset(raw):
     # A linked asset is an image file, never an arbitrary path or request from XML.
+    if raw[:4] == b"RIFF":
+        rgb = webp_rgb(raw)
+        h, w = rgb.shape[:2]
+        return cv.cvtColor(rgb, cv.COLOR_RGB2GRAY), compiler.digest(f"{w} {h} 3 ".encode() + rgb.tobytes())
     if not raw.startswith((b"\xff\xd8", b"\x89PNG", b"GIF8")):
         raise ValueError("unsupported raster encoding")
     with pymupdf.open(stream=raw) as img:

@@ -10,7 +10,7 @@ from lxml import etree
 from . import compiler, data_checks, figure_checks, paper_checks
 
 TABLES = {".csv", ".tsv", ".xlsx"}
-PICTURES = {".jpg", ".jpeg", ".png"}
+PICTURES = {".jpg", ".jpeg", ".png", ".webp"}
 SUPPORTED = TABLES | PICTURES | {".pdf", ".xml", ".nxml", ".txt", ".edc"}
 DISCLOSURE = re.compile(
     r"\b(?:simulat(?:e[ds]?|ion[s]?)|synthetic data|random seed|random number generator|pseudo-?random)\b",
@@ -28,6 +28,10 @@ def _image(raw):
     import numpy as np
     import pymupdf
 
+    if raw[:4] == b"RIFF":
+        from .reuse_images import webp_rgb
+
+        return _matches(webp_rgb(raw))
     # Inspect the advertised size before decoding a local raster.
     with pymupdf.open(stream=raw, filetype="png" if raw.startswith(b"\x89PNG") else "jpeg") as doc:
         obj = doc[0].get_image_info()[0]
@@ -37,6 +41,10 @@ def _image(raw):
     if p.colorspace.n != 3:
         p = pymupdf.Pixmap(pymupdf.csRGB, p)
     rgb = np.frombuffer(p.samples, dtype=np.uint8).reshape(p.height, p.width, p.n)[:, :, :3].copy()
+    return _matches(rgb)
+
+
+def _matches(rgb):
     gray = figure_checks.cv.cvtColor(rgb, figure_checks.cv.COLOR_RGB2GRAY)
     return [{"rule": "region-repeat", **m} for m in figure_checks.regions(gray)] + list(
         figure_checks.channel_regions(rgb)

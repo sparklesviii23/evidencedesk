@@ -1,0 +1,65 @@
+{
+  "blind_ids_sha256": {
+    "a": "5d4bc7e70f705b40704af28296a8e2254251945516708b4fd04d908b9d8f6057",
+    "b": "b169c461c91c9efaff91ceb173896e05efddcd2235a2894c09507916b3bc074c"
+  },
+  "case_figure_map_sha256": "839894d5fbb4bc4c784172ea0db418f1b0df504afffe852104c9bdbfc7326819",
+  "code_sha256": {
+    "evidencedesk/compiler.py": "513bfdd34730163d1ed1022b65df45b9520e603057ff5a931b7def6216060c6c",
+    "evidencedesk/figure_checks.py": "98ba1d4539127dd9acc3259a13eaf39d4b17af76e026b83078068b95f7e97163",
+    "evidencedesk/paper_checks.py": "2bc2c2839400fb40e073eb504169cd5011bd4cc48f6fd45583d093109e337db6",
+    "evidencedesk/reuse_data.py": "267d4b8f500c3a33360b751c8ac79a8fe86118bc4eedf26b50caa710a118fb71",
+    "evidencedesk/reuse_images.py": "e06e79e78548105f64c60ab4d02f23643f55234d504a435ea4d261b037e17324",
+    "evidencedesk/study.py": "fb97d09fc8d8938457f31d15f58cb82d1a114c57fe0921f4ce158ead061e96f9",
+    "tools/blind_inputs.py": "8ce384e50272f94f39542c5fabd4cadcb5af3a352e46bb5d52d3b73b81f1c344",
+    "tools/blind_screen.py": "db0f24853aee612c002d9049f6a175c3fe2d788f18a4877ef3afcc8910a7d46d",
+    "tools/forensic_bench.py": "fc6ce78698d7e535dcd177d0690183da6222c7ceaa880f426b8f36fe3d5969f6"
+  },
+  "data": {
+    "figures_by_extension": {
+      ".jpg": 5836,
+      ".webp": 564
+    },
+    "matched_year": 935,
+    "matched_year_and_journal": 916,
+    "prior_1000_pmcid_overlap": 0,
+    "recent_citations": {
+      "0": 87,
+      "1": 9,
+      "2": 2,
+      "3": 2
+    },
+    "registry": "Crossref Retraction Watch",
+    "registry_sha256": "35f28c91773431a1787664665229941ca1836b477a7dc513b072de4c3f976626",
+    "rows": 75141,
+    "selection": {
+      "fabrication": 25,
+      "falsification_or_mixed": 40,
+      "recent": 100,
+      "reference": 935
+    }
+  },
+  "environment": {
+    "host": "Codex cloud VM, Linux",
+    "lxml": "5.4.0",
+    "mupdf": "1.28.7",
+    "numpy": "2.2.4",
+    "opencv": "4.14.0",
+    "pymupdf": "2.3",
+    "python": "3.13.5",
+    "workers": {
+      "main": 3,
+      "recent": 1
+    }
+  },
+  "exploratory": "Overlap of image warnings with 89 main figures mapped from 43 papers before opening predictions",
+  "key_sha256": "1e85a37458ee2747b17ab11d3fef66ab3976a6dd760311600502967589ccc8b1",
+  "primary": "review",
+  "reference_assumption": "Presumed negatives, unknown error rate",
+  "secondary": [
+    "strong_patch",
+    "broad"
+  ],
+  "unit": "paper",
+  "version": 1
+}
