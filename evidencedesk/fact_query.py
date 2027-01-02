@@ -82,16 +82,20 @@ def lookup(db, tables, address):
     value = Decimal(row["value"])
     if not value.is_finite() or value.adjusted() not in range(-100, 101):
         raise ValueError("value outside supported range")
+    # Apply unit corrections to existing snapshots too, including marked-up footnotes.
+    literal = t["body"][i - 1][j - 1][0]
+    header = facts.measure_header(t["headers"][j - 1], t["body"][i - 1][0][0] if j > 1 else "")
+    unit = next((u for p, _, u in facts.numbers(literal, header) if p == part), row["unit"])
     return value, {
         "address": address,
         "source": t["source"],
         "ref": row["ref"],
         "header": t["headers"][j - 1],
         "row": facts.layout(t)["rows"][i],
-        "literal": t["body"][i - 1][j - 1][0],
+        "literal": literal,
         "component": part,
         "value": row["value"],
-        "unit": row["unit"],
+        "unit": unit,
     }
 
 
@@ -153,14 +157,14 @@ def interval_checks(db, t, rows):
     return warnings
 
 
-def context(db, t, rows):
+def context(db, t, rows, *, all_qualifications=False):
     paper = t["paper"]
     claims = [
         dict(r)
         for r in db.execute(
             "SELECT ref,text FROM claims WHERE paper=? AND instr(kind,'limitation') ORDER BY "
-            "(instr(lower(text),'small sample')+instr(lower(text),'cross-sectional')+instr(lower(text),'self-report')>0) DESC, rowid LIMIT 4",
-            (paper,),
+            "(instr(lower(text),'small sample')+instr(lower(text),'cross-sectional')+instr(lower(text),'self-report')>0) DESC, rowid LIMIT ?",
+            (paper, -1 if all_qualifications else 4),
         )
     ]
     related = [
@@ -321,9 +325,14 @@ def configure(sub):
     b.add_argument("source")
     b.add_argument("--out", required=True)
     b.add_argument("--store", help="include historical notes matched by source checksum")
-    for action in ("find", "tables", "layout", "compare", "run", "notes"):
+    for action in ("find", "tables", "layout", "compare", "run", "notes", "ask"):
         p = commands.add_parser(action)
         p.add_argument("database")
+        if action == "ask":
+            group = p.add_mutually_exclusive_group(required=True)
+            group.add_argument("question", nargs="?", help="one English measurement question")
+            group.add_argument("--batch", help="JSON array of English questions")
+            p.add_argument("--out", help="new private results file")
         if action == "notes":
             p.add_argument("question", help="prior question ID")
         if action in ("find", "tables"):
@@ -348,6 +357,10 @@ def configure(sub):
 
 
 def cli(args):
+    if args.action == "ask":
+        from .semantic import ask
+
+        return ask(args.database, args.question, args.batch, args.out)
     if args.action == "build":
         return facts.build(args.source, args.out, args.store)
     if args.action == "run":

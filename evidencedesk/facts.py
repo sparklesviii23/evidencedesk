@@ -47,7 +47,7 @@ RELATION = re.compile(
     re.IGNORECASE,
 )
 UNITS = re.compile(
-    r"(?<![\w])(?:mA\s*cm[−-]2|kg[· ]m[−-]3|MPa|kPa|Pa|mmHg|m/s|cm/s|m2\s*g[−-]1|cm3\s*g[−-]1|Å|°|"
+    r"(?<![\w])(?:mA\s*cm[−-]2|kg[· ]m[−-]3|kg/m3|MPa|kPa|Pa|mmHg|m/s|cm/s|m2\s*g[−-]1|cm3\s*g[−-]1|Å|°C|°|"
     r"nm|mm|cm|kg|mg|mL|ppm|ppb|eV|mV|dB|years?|weeks?|days?|hours?|seconds?)(?!\w)"
 )
 
@@ -149,6 +149,16 @@ def numbers(text, header):
         yield "second", num(m["second"]), "%" if m["inner"] else unit
 
 
+def measure_header(header, label):
+    """Keep condition labels such as 'Group (10 mm)' distinct from the measurement."""
+    header = re.sub(r"\(\s*\d+(?:\.\d+)?\s*(?:mm|cm|kg|mg|days?|years?)\s*\)", "", header)
+    if re.fullmatch(r"(?:p(?:[ -]?value)?\s*\*?|count|sample size|n)", header.strip(), re.IGNORECASE):
+        return header
+    if not UNITS.search(header):
+        header += " " + " ".join(re.findall(r"\(([^()]+)\)", label))
+    return header
+
+
 def index_document(db, doc, counts):
     paper = doc.path.stem.removesuffix(".xml")
     if ":" in paper:
@@ -225,14 +235,7 @@ def index_document(db, doc, counts):
         for i, row in enumerate(body, 1):
             for j, (s, ref) in enumerate(row, 1):
                 numeric = s.removesuffix(markers[ref]).strip() if ref in markers else s
-                header = headers[j - 1]
-                if (
-                    j > 1
-                    and not UNITS.search(header)
-                    and not re.fullmatch(r"p(?:[ -]?value)?(?:\s*\*)?", header.strip(), re.IGNORECASE)
-                ):
-                    # Only use a row unit when explicitly bracketed in the row label.
-                    header += " " + " ".join(re.findall(r"\(([^()]+)\)", row[0][0]))
+                header = measure_header(headers[j - 1], row[0][0] if j > 1 else "")
                 for part, value, unit in numbers(numeric, header):
                     db.execute(
                         "INSERT INTO facts VALUES (?,?,?,?,?,?,?)", (key, i, j, part, value, unit, ref)
