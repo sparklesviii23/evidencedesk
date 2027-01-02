@@ -21,6 +21,7 @@ SERVICE = "evidencedesk"
 CREDENTIAL_FIELDS: dict[str, list[dict]] = {
     "contact": [{"key": "email", "label": "Contact e-mail (NCBI tool/email, OpenAlex/Crossref polite pool, "
                                          "Unpaywall – required by Unpaywall)", "secret": False}],
+    "firecrawl": [{"key": "api_key", "label": "Firecrawl API key (optional web importer)", "secret": True}],
     "pubmed": [{"key": "api_key", "label": "NCBI API key (optional; raises limit 3 -> 10 req/s)", "secret": True}],
     "europepmc": [],
     "ctgov": [],

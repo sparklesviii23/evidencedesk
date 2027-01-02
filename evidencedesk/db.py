@@ -132,6 +132,7 @@ CREATE TABLE IF NOT EXISTS benchmark_sets (
 
 # Added in 0.2. Every statement only adds tables or nullable columns, so an older EvidenceDesk still opens the file.
 SCHEMA_V2 = """
+CREATE TABLE IF NOT EXISTS citation_cache (identifier TEXT PRIMARY KEY, checked INTEGER NOT NULL, payload TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY, seq INTEGER, review_id INTEGER, at TEXT NOT NULL, op TEXT NOT NULL, summary TEXT,
   actor TEXT, actor_kind TEXT, session_id INTEGER, channel TEXT, args_json TEXT, status TEXT NOT NULL, error TEXT,

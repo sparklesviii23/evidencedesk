@@ -1,7 +1,7 @@
 """Agent toolkit: a small set of high-level, token-frugal operations that cover the whole review end to end.
 
 Design rules
-  * Few tools (30) so tool schemas cost little context; everything else stays reachable through `op`.
+  * Few tools so tool schemas cost little context; everything else stays reachable through `op`.
   * Outputs are terse plain text or compact JSON: no indentation, no nulls, no repeated metadata.
   * Batch in, batch out: one call screens 20 records, one call resolves 30 duplicate candidates.
   * Targeted reading: `read` returns an outline or only the passages that match, never a whole paper by default.
@@ -16,7 +16,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import engine, evidence, jobs, ledger, prisma, screening, service
+from . import engine, evidence, integrity, jobs, ledger, papers, prisma, screening, service
 from . import fulltext as ft
 from .db import loads
 from .query.parser import validate
@@ -64,6 +64,8 @@ FLOW
 3 dedup(review_id[, decisions=[{id,d}]])  d: merge|not_duplicate|same_study
 4 batch(review_id, "ta", n=20) -> decide(review_id, "ta", [{id,d,c,q,loc,miss,conf,why}])  d: include|exclude|unclear ; c: criterion id (required to exclude) ; q: VERBATIM passage
 5 fulltext(review_id) -> job(id) ; batch(review_id, "ft") ; read(RPT-n) outline ; read(RPT-n, find="regex") passages ; decide(review_id,"ft",[{..., reason}])
+  paper(review_id, query="keywords | synonyms") returns short cited passages with registry checks. Pass ref for context. In take facts/findings use ref instead of passage and location.
+  page(review_id, url) indexes one permitted public article. Web extracts may be incomplete.
 6 take(review_id, RPT-n, facts, findings, appraisal)  one paper, everything you took from it, each with its verbatim passage
   facts={design, setting, country, years, people, n, test, device, reference, target, registration, dataset, funding, industry: "yes: ..."|"no"|"unclear", limits, summary} each a value or {value, passage}
   findings=[{kind, label, target, method, reference, counted, value_origin, passage, location, derivation?, null_result?}] + numbers by kind:
@@ -459,7 +461,7 @@ def read(report_id: int | str, find: str | None = None, section: str | None = No
         return "report not found"
     segs = ft.segments(d, rid)
     head = [f"RPT-{rid} | {r['year']} | {r['report_kind']} | ft {r['ft_status']} | doi {r['doi'] or '-'} | pmid {r['pmid'] or '-'}",
-            f"T: {r['title']}", SRC]
+            f"Registry: {integrity.label(integrity.inspect_report(d, r))}", SRC, f"T: {r['title']}"]
     if not segs:
         return "\n".join(head + [f"A: {r['abstract'] or '[no abstract]'}",
                                  f"No full text ({r['ft_unavailable_reason'] or 'not retrieved'}). Next: fulltext(review_id, ['RPT-{rid}']) "
@@ -669,6 +671,7 @@ def take(review_id: int | str, report_id: int | str, facts: dict | None = None, 
     rid, out, bad = _id(review_id), [], []
     if not (facts or findings or appraisal):
         return "give facts, findings or appraisal; op('fact_fields') lists the names"
+    facts, findings = papers.resolve(_db(), rid, _id(report_id), facts, findings)
     if findings:  # checked first: the strictest part, so nothing is half entered
         r = service.add_findings(rid, report_id, findings)
         out.append("findings " + ", ".join(r["findings"]))
@@ -850,7 +853,29 @@ def version(review_id: int | str, keep: str | None = None, note: str | None = No
 
 def find(query: str, review_id: int | str | None = None, limit: int = 8) -> str:
     r = service.search_library(query, review_id, limit)
-    return "\n".join([SRC] + [f"RPT-{x['report']}" + ("" if review_id else f" (R{x['review_id']})") + f" {x['label']} [{x['location']}] {x['text']}" for x in r]) if r else "nothing found; try other words, several wordings with | between them"
+    if not r:
+        return "nothing found; try other words, several wordings with | between them"
+    seen, lines = set(), [SRC]
+    for x in r:
+        rep = x["report"]
+        if rep not in seen:
+            row = _db().one("SELECT * FROM reports WHERE id=?", (rep,))
+            lines.append(f"RPT-{rep} {integrity.label(integrity.inspect_report(_db(), row))}")
+            seen.add(rep)
+        lines.append(f"RPT-{rep}" + ("" if review_id else f" (R{x['review_id']})") + f" {x['label']} [{x['location']}] {x['text']}")
+    return "\n".join(lines)
+
+
+def paper(review_id: int | str, query: str = "", report_id: int | str | None = None,
+          ref: str | None = None, limit: int = 3, budget: int = 1100, offset: int = 0) -> str:
+    return papers.search(_db(), _id(review_id), query, _id(report_id) if report_id is not None else None,
+                         ref, limit, budget, offset)
+
+
+def page(review_id: int | str, url: str) -> str:
+    from .webpage import capture
+    return capture(_db(), _id(review_id), url)
+
 
 
 def waiting(review_id: int | str) -> str:
@@ -858,11 +883,11 @@ def waiting(review_id: int | str) -> str:
     return "\n".join(f"{x['ref']} {x['kind']}: {_clip(x['title'], 110)}" + (f" ({_clip(x['detail'], 110)})" if x["detail"] else "") for x in w[:60]) or "Nothing waits for a person."
 
 
-AGENT_TOOLS = [guide, join, resume, status, plan, note, setup_review, protocol, plan_search, search, dedup, batch, decide, fulltext, job, read, find, take, claim, check, flag, pool, whatif, write, audit,
+AGENT_TOOLS = [guide, join, resume, status, plan, note, setup_review, protocol, plan_search, search, dedup, batch, decide, fulltext, job, read, find, paper, page, take, claim, check, flag, pool, whatif, write, audit,
                version, waiting, extract, export, analysis, ops, op]
 # what a person watching sees while a tool runs
 DOING = {"join": "arriving", "resume": "reading the notes", "status": "looking around", "plan": "planning", "note": "writing a note", "setup_review": "starting a review", "protocol": "setting the question", "plan_search": "planning the search",
-         "search": "searching", "dedup": "sorting duplicates", "batch": "reading titles", "decide": "deciding on papers", "fulltext": "fetching papers", "job": "waiting for a job", "read": "reading", "find": "looking for a passage", "take": "taking out results",
+         "search": "searching", "dedup": "sorting duplicates", "batch": "reading titles", "decide": "deciding on papers", "fulltext": "fetching papers", "job": "waiting for a job", "read": "reading", "find": "looking for a passage", "paper": "checking passages", "page": "indexing a web page", "take": "taking out results",
          "claim": "weighing a claim", "check": "looking for what does not fit", "flag": "raising a flag", "pool": "pooling results", "whatif": "asking what if", "write": "writing", "audit": "auditing a manuscript", "version": "keeping a version",
          "waiting": "seeing what waits", "extract": "taking out results", "export": "packing files", "analysis": "running R", "ops": "looking around", "op": "working"}
 

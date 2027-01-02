@@ -38,6 +38,22 @@ def main(argv=None):
     xb.add_argument("review", type=int)
     xb.add_argument("--out", required=True, help="an empty folder, or one written by this command before")
     xb.add_argument("--names", action="store_true", help="keep the names of people (left out by default)")
+    sc = sub.add_parser("scan", help="index a review, check its citations and optionally write local JSON Lines")
+    sc.add_argument("review", type=int)
+    sc.add_argument("--out", help="new private JSONL file, including all indexed text")
+    sc.add_argument("--refresh", action="store_true", help="refresh registry lookups even when cached")
+    bk = sub.add_parser("backup", help="send a portable review directly to a named rclone folder")
+    bk.add_argument("review", type=int)
+    bk.add_argument("destination", help="e.g. drive:EvidenceDesk")
+    bk.add_argument("--texts", choices=["none", "open", "all"], default="open")
+    bk.add_argument("--plain", action="store_true", help="explicitly skip project encryption")
+    rs = sub.add_parser("restore", help="verify a remote backup and import it as a new review")
+    rs.add_argument("remote")
+    vm = sub.add_parser("vm", help="install or run EvidenceDesk over a verified Codex VM SSH profile")
+    vm.add_argument("--config", help="OpenSSH configuration file")
+    vm.add_argument("--dir", default="/workspace/evidencedesk", help="absolute VM project directory")
+    vm.add_argument("profile")
+    vm.add_argument("command", nargs=argparse.REMAINDER)
     sub.add_parser("verify", help="recompute the checksums of the recorded history")
     a = ap.parse_args(argv)
     import faulthandler
@@ -46,7 +62,22 @@ def main(argv=None):
         faulthandler.register(signal.SIGUSR1, all_threads=True)  # `kill -USR1 <pid>` dumps all thread stacks
     except (AttributeError, OSError, ValueError):
         pass  # no such signal on this system, or no real stderr
-    if a.cmd == "serve":
+    if a.cmd in {"scan", "backup", "restore", "vm"}:
+        from . import cloud
+        try:
+            if a.cmd == "vm":
+                raise SystemExit(cloud.vm(a.profile, a.command, a.dir, a.config))
+            if a.cmd == "scan":
+                from . import papers, service
+                result = papers.scan(service.db(), a.review, a.out, a.refresh)
+            elif a.cmd == "backup":
+                result = cloud.backup(a.review, a.destination, a.texts, a.plain)
+            else:
+                result = cloud.restore(a.remote)
+            print(json.dumps(result, ensure_ascii=False))
+        except (ValueError, OSError) as exc:
+            raise SystemExit(str(exc)) from None
+    elif a.cmd == "serve":
         import uvicorn
         from .api import get_app, token
         url = f"http://127.0.0.1:{a.port}/"
