@@ -49,6 +49,17 @@ with facts.connect("facts.sqlite") as db:
         print(answer["value"], answer["unit"], answer["context"]["source"])
 ```
 
+### When several readings fit
+
+The resolver checks the row, column, time point, group, caption and supporting notes. If a topic search fails, it can search by distinctive table labels. It checks statistical terms such as mean, median and spread against the table. The optional `resolution` field explains which clues it used. Inspect `context.column_conditions` and `context.condition_labels` for differences between groups and data splits.
+
+For example, “What F1 did the temporal features network achieve in the fish feeding intensity study?” matches two tables in the [benchmark](../benchmarks/resolve-1000/REPORT.md). The response gives 94.1% for training and 89.6% for evaluation in separate `alternatives[].answer` objects. Each has its own citations. The top-level `value` stays null. Ask for the split you need. The tool lists up to four candidates and only calculates alternatives when at most four tables tie within a single paper.
+
+* If you name a dedicated table, check `related_tables` for competing measurements in a broader comparison.
+* If `needs_review` is true, inspect the literal and warning on the cited cell. For an unclosed signed parenthesis the parser can use an intact leading decimal when two other cells in the column confirm the notation. It leaves the damaged secondary value unread.
+* Rebuild older snapshots once to include `context.author_comment_qualifications`. These passages come from published author replies and may quote reviewers. Keep them separate from the main article's `source_qualifications`. Both lists use text patterns, so read the cited passage before drawing conclusions.
+* A blank unit leaves the measurement scale open. For instance, a specificity printed as 82.94 without a percent sign or unit label stays 82.94. Confirm the scale in the source.
+
 ## Look up evidence offline
 
 ```bash

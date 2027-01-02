@@ -252,7 +252,7 @@ To keep answers across sessions, add [`--store papers.sqlite`](docs/COMPILER.md#
 
 For new comparisons, [query measurements by row and column](docs/FACTS.md). `evidencedesk facts` builds a local index of article statements, tables and caveats. Named lookups and formulas run offline. An optional Codex call translates English questions into formulas over selected tables. The [fresh-question study](benchmarks/facts-1000/REPORT.md) compares both paths on the same 100 fields.
 
-For an English measurement question, try [`evidencedesk facts ask`](docs/FACTS.md#ask-in-english-offline). It searches across papers, resolves table labels and returns the calculation with cited cells and qualifications. The [cloud test](benchmarks/semantic-1000/REPORT.md) used zero model calls. The parser answered 100 of 100 development questions and 15 of 20 new free-form questions correctly. It declined the remaining five.
+For an English measurement question, try [`evidencedesk facts ask`](docs/FACTS.md#ask-in-english-offline). It uses labels, captions and footnotes to resolve ambiguous questions and returns cited cells with the calculation. When multiple readings fit, it can show each result separately. On the [last set of 100 new questions](benchmarks/resolve-1000/REPORT.md), it answered 93 correctly on first exposure, declined seven and passed 28 of 29 context checks with zero model calls. After fixes, the same set scored 100/100 and 29/29 on replay.
 
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
@@ -418,7 +418,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                154 offline tests
+tests/                174 offline tests
 ```
 
 | | |
@@ -438,7 +438,7 @@ tests/                154 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 154 offline tests
+.venv/bin/python -m pytest tests -q                              # 174 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

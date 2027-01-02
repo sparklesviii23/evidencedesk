@@ -1,0 +1,555 @@
+{
+  "answers": [
+    {
+      "source": "PMC11645003:2",
+      "cells": "1,2",
+      "value": "10.61"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "2,3",
+      "value": "3.40"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "3,2",
+      "value": "27.62"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "4,3",
+      "value": "3.32"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "5,2",
+      "value": "17.82"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "6,3",
+      "value": "2.51"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "3,2-2,2",
+      "value": "11.38"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "4,3-5,3",
+      "value": "0.22"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "6,2-1,2",
+      "value": "0.65"
+    },
+    {
+      "source": "PMC11645003:2",
+      "cells": "3,3-1,3",
+      "value": "1.07"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "1,3",
+      "value": "51"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "2,3",
+      "value": "46"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "3,3",
+      "value": "54"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "4,2",
+      "value": "64"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "5,3",
+      "value": "197"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "3,3-4,3",
+      "value": "8"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "1,3-2,3",
+      "value": "5"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "1,3+3,3",
+      "value": "105"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "2,3-4,3",
+      "value": "0"
+    },
+    {
+      "source": "PMC11578467:1",
+      "cells": "5,2-5,3",
+      "value": "59"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "1,2",
+      "value": "2.2"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "1,4",
+      "value": "3.26"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "2,2",
+      "value": "3.2"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "2,3",
+      "value": "3.9"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "3,4",
+      "value": "10"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "3,2",
+      "value": "9.4"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "1,4-1,2",
+      "value": "1.06"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "2,4-2,2",
+      "value": "0.8"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "3,4-3,2",
+      "value": "0.6"
+    },
+    {
+      "source": "PMC11153638:1",
+      "cells": "2,4-1,4",
+      "value": "0.74"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "1,2",
+      "value": "2.99"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "2,2",
+      "value": "2.13"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "3,2",
+      "value": "2.97"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "4,2",
+      "value": "1.57"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "2,3",
+      "value": "2"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "3,3",
+      "value": "3"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "4,3",
+      "value": "1"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "1,2-2,2",
+      "value": "0.86"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "3,2-4,2",
+      "value": "1.4"
+    },
+    {
+      "source": "PMC11687925:5",
+      "cells": "2,2-4,2",
+      "value": "0.56"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "3,3",
+      "value": "6.7"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "8,4",
+      "value": "1.3"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "10,5",
+      "value": "2.2"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "4,6",
+      "value": "0.40"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "5,7",
+      "value": "0.44"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "9,3",
+      "value": "20.0"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "7,6-7,7",
+      "value": "0.13"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "10,5-10,4",
+      "value": "0.4"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "6,3-2,3",
+      "value": "8.9"
+    },
+    {
+      "source": "PMC11175266:1",
+      "cells": "5,6-4,6",
+      "value": "0.32"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "1,2",
+      "value": "3.53"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "2,3",
+      "value": "66.57"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "3,2",
+      "value": "16.42"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "4,3",
+      "value": "8.59"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "5,2",
+      "value": "128.55"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "1,3",
+      "value": "280.69"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "3,2-2,2",
+      "value": "1.18"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "2,3-3,3",
+      "value": "3.83"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "5,2-4,2",
+      "value": "14.54"
+    },
+    {
+      "source": "PMC11623212:4",
+      "cells": "1,3-2,3",
+      "value": "214.12"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "1,3",
+      "value": "10.09"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "2,2",
+      "value": "28"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "3,3",
+      "value": "2.69"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "4,3.spread",
+      "value": "0.08"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "5,3",
+      "value": "19.82"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "6,3.spread",
+      "value": "0.03"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "1,3-1,2",
+      "value": "0.09"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "5,2-5,3",
+      "value": "0.18"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "6,3-3,3",
+      "value": "0.76"
+    },
+    {
+      "source": "PMC11616886:1",
+      "cells": "2,2-5,2",
+      "value": "8"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "3,2",
+      "value": "69.1"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "4,3",
+      "value": "162.8"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "5,3",
+      "value": "67.3"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "6,2",
+      "value": "24.8"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "3,3.spread",
+      "value": "10.8"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "4,2.spread",
+      "value": "10.0"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "6,3.spread",
+      "value": "3.3"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "3,3-3,2",
+      "value": "1.1"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "5,3-5,2",
+      "value": "2.2"
+    },
+    {
+      "source": "PMC11642471:1",
+      "cells": "6,3-6,2",
+      "value": "0.5"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "5,2",
+      "value": "7.84"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "8,5",
+      "value": "9.84"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "2,4",
+      "value": "10"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "10,3",
+      "value": "7.17"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "7,5",
+      "value": "9.84"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "4,7",
+      "value": "0.001"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "5,5-5,3",
+      "value": "2.17"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "8,4-8,2",
+      "value": "2"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "10,4-10,2",
+      "value": "2.5"
+    },
+    {
+      "source": "PMC11492792:3",
+      "cells": "2,4-2,5",
+      "value": "0"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "1,2",
+      "value": "124467"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "2,7",
+      "value": "334698"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "3,4",
+      "value": "148640"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "4,9",
+      "value": "212305"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "5,6",
+      "value": "5173"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "6,3",
+      "value": "9401"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "3,2",
+      "value": "0"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "1,2-2,2",
+      "value": "88149"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "5,6+6,6",
+      "value": "10440"
+    },
+    {
+      "source": "PMC11310083:2",
+      "cells": "1,8-1,4",
+      "value": "115549"
+    }
+  ],
+  "caveats": {
+    "PMC11645003:2": [
+      "Memory usage and training time",
+      "computational load",
+      "limitations in the designed method"
+    ],
+    "PMC11578467:1": [
+      "videos analysed per each taste",
+      "smaller-than-expected sample size",
+      "selected facial expressions"
+    ],
+    "PMC11153638:1": [
+      "Parameters used in SCAPS",
+      "transmission data for each layer",
+      "cannot establish causation"
+    ],
+    "PMC11687925:5": [
+      "average ranks",
+      "statistical significance"
+    ],
+    "PMC11175266:1": [
+      "out-of-plane fatigue crack detection",
+      "bridge girder specimen",
+      "cannot be uniquely defined"
+    ],
+    "PMC11623212:4": [
+      "five defect detection methods",
+      "existing limitations",
+      "statistical significance"
+    ],
+    "PMC11616886:1": [
+      "Lorenz attractor parameters",
+      "10 repeats",
+      "major limitation of the proposed approach"
+    ],
+    "PMC11642471:1": [
+      "Baseline Characteristics",
+      "implantable cardioverter defibrillator",
+      "protect the privacy"
+    ],
+    "PMC11492792:3": [
+      "before and after implementation",
+      "PEO innovative teaching model",
+      "cannot establish causation"
+    ],
+    "PMC11310083:2": [
+      "by subtype and continent",
+      "IUCN categories",
+      "uncategorized protected areas"
+    ]
+  }
+}

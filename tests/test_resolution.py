@@ -5,6 +5,19 @@ import pytest
 from evidencedesk import compiler, facts, semantic
 
 
+def test_preserve_measurement_scale():
+    def unit(header, number):
+        return next(facts.numbers(number, facts.measure_header(header, "")))[2]
+
+    assert unit("Specificity", "0.91") == "proportion"
+    assert unit("Specificity", "91.0") == ""
+    assert unit("Specificity (%)", "91.0") == "%"
+    assert unit("Group (10 ms)", "25") == ""
+    assert unit("Time/ms", "25") == "ms"
+    assert unit("Memory (GB)", "2.5") == "GB"
+    assert unit("Area (km²)", "25") == "km²"
+
+
 def table(caption, headers, rows, foot=""):
     head = "".join(f"<th>{s}</th>" for s in headers)
     body = "".join("<tr>" + "".join(f"<td>{s}</td>" for s in row) + "</tr>" for row in rows)
@@ -59,6 +72,28 @@ def test_tie_shows_candidates_without_choosing(parser):
     assert a["value"] is None
     assert {t["caption"] for t in a["alternatives"]} == {"Dry season", "Wet season"}
     assert "evidence" not in a
+
+
+def test_author_comments_keep_provenance(tmp_path):
+    grid = table("Winter", ["Site", "Rainfall"], [["Maple", "8"], ["Oak", "4"]])
+    xml = f"""<article><front><article-title>Mountain ecology</article-title></front>
+      <body><p>Small sample.</p>{grid}</body>
+      <sub-article article-type="editor-report"><body><p>Potential bias.</p></body></sub-article>
+      <sub-article article-type="author-comment"><body><sec>
+        <p>A limitation is the training cost. We used 12 inputs.</p>
+      </sec></body></sub-article></article>"""
+    archive = tmp_path / "field.xml.edc"
+    compiler.compile_bytes(xml.encode(), "field.xml", archive)
+    facts.build(tmp_path, tmp_path / "field.db")
+    with facts.connect(tmp_path / "field.db") as con:
+        answer = semantic.Parser(con).answer('In "Mountain ecology", what was "Rainfall" for "Maple"?')
+        ctx = answer["context"]
+        assert [q["text"] for q in ctx["source_qualifications"]] == ["Small sample."]
+        (reply,) = ctx["author_comment_qualifications"]
+        assert reply["text"] == "A limitation is the training cost."
+        assert reply["text"] in compiler.load(archive).resolve(reply["ref"]).plain
+        assert facts.find(con, "inputs")["total"] == 0
+        assert facts.find(con, "bias")["total"] == 0
 
 
 def test_caption_changes_source(parser):
@@ -227,3 +262,24 @@ def test_source_defect_preserved_and_flagged(tmp_path):
         for a in ["A1C3", "A1C2.second", "A1C2.spread"]:
             with pytest.raises(ValueError):
                 fact_query.calculate(con, t, a, allow_leading=True)
+
+
+def test_prefix_ties_and_repeated_short_names(tmp_path):
+    data = table(
+        "Annual survey",
+        ["Site", "Average rank", "Rank"],
+        [["Delta", "2.1", "3"], ["South Delta", "1.7", "2"], ["West", "1.1", "1"]],
+    )
+    xml = (
+        "<article><front><article-meta><article-title>Mountain ecology</article-title></article-meta></front><body>"
+        + data
+        + "</body></article>"
+    )
+    compiler.compile_bytes(xml.encode(), "field.xml", tmp_path / "field.xml.edc")
+    db = tmp_path / "field.db"
+    facts.build(tmp_path, db)
+    with facts.connect(db) as con:
+        p = semantic.Parser(con)
+        assert p.answer("In the mountain ecology study, what rank was listed for Delta?")["value"] == "3"
+        assert p.answer("In the mountain ecology study, give average rank for Delta.")["value"] == "2.1"
+        assert p.answer("In the mountain ecology study, give average rank for South Delta.")["value"] == "1.7"

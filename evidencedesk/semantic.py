@@ -59,6 +59,8 @@ ALIASES = {
     "largest": "maximum",
     "smallest": "minimum",
     "batteries": "battery",
+    "used": "use",
+    "followed": "follow",
 }
 PHRASES = {
     r"u\.s": "us",
@@ -190,7 +192,7 @@ def segments(q, topic):
     return [set(words(chunk)) for chunk in BOUNDARY.split(q)]
 
 
-def select(labels, chunks, title, *, pair=False, trace=None):
+def select(labels, chunks, title, *, pair=False, trace=None, names=None):
     """Resolve labels by their distinguishing words. Reject incompatible or tied mentions."""
     vocab = set().union(*labels.values())
     common = set.intersection(*labels.values()) if len(labels) > 1 else set()
@@ -209,6 +211,10 @@ def select(labels, chunks, title, *, pair=False, trace=None):
                 options = [i for i in options if len(hits & labels[i]) == best]
         if len(options) > 1:
             exact = [i for i in options if labels[i] - GLUE <= chunk]
+            if not exact and names:
+                # The layout can append values from other columns to a row
+                # name. Use the actual stub to break prefix ties, never a value.
+                exact = [i for i in options if names[i] - GLUE == hits]
             if len(exact) == 1:
                 options = exact
             elif "alone" in chunk:
@@ -250,6 +256,16 @@ def select(labels, chunks, title, *, pair=False, trace=None):
             selected = list(common_options)
             if trace is not None:
                 trace.append("Matched the shared measurement and condition across both operands")
+    if not selected and not ambiguous:
+        # A complete short label ("Rank") may be shared by every longer
+        # label ("Average rank"). Require a unique exact, non-generic name.
+        mentioned = set.union(*chunks) & vocab - GLUE
+        if mentioned - FILLER:
+            exact = [i for i, label in labels.items() if label - GLUE == mentioned]
+            if len(exact) == 1:
+                selected = exact
+                if trace is not None:
+                    trace.append("Matched the complete short label")
     if not selected or any(not group.intersection(selected) for group in ambiguous):
         raise ValueError("missing or ambiguous label")
     return selected
@@ -411,7 +427,8 @@ def plan(t, q, op, topic, trace=None):
     title = set(words(t["title"]))
     rchunks = [chunk - col_vocab if "through" in chunk else chunk for chunk in chunks]
     pair = op in {"ratio", "sum", "difference", "reverse", "gap"}
-    r = select(rows, rchunks, title, pair=pair, trace=trace)
+    names = {i: label(row[0][0]) for i, row in enumerate(t["body"], 1)}
+    r = select(rows, rchunks, title, pair=pair, trace=trace, names=names)
     if len(r) == 3 and rows[r[0]] < rows[r[1]] and rows[r[0]] < rows[r[2]]:
         r = r[1:]
     covered = set.union(*(rows[i] for i in r))

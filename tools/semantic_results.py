@@ -43,7 +43,8 @@ def original_cells(xml, source):
     return [[plain(c) for c in tr if c.tag in ("td", "th")] for tr in wrap.findall(".//tbody/tr")]
 
 
-def main_audit(db, compiled, answers, gold):
+def source_evidence(db, compiled, sources):
+    """Verify the manifest once and retain only the selected evidence for repeated scoring."""
     refs = {}
     raw = {}
     indexed = {}
@@ -56,7 +57,7 @@ def main_audit(db, compiled, answers, gold):
             or db.execute("SELECT sha FROM papers WHERE id=?", (p,)).fetchone()[0] != entry["xml_sha256"]
         ):
             raise ValueError("corpus mismatch")
-        for source in gold["caveats"]:
+        for source in sources:
             if source.split(":")[0] != p:
                 continue
             raw[source] = original_cells(xml, source)
@@ -67,6 +68,11 @@ def main_audit(db, compiled, answers, gold):
                     "SELECT ref,text FROM claims WHERE paper=? AND instr(kind,'limitation')", (p,)
                 )
             )
+    return refs, raw, indexed
+
+
+def main_audit(db, compiled, answers, gold, *, evidence_set=None):
+    refs, raw, indexed = evidence_set or source_evidence(db, compiled, gold["caveats"])
     terms = {s: set(checks) for s, checks in gold["caveats"].items()}
     seen = set()
     cited = set()
@@ -116,9 +122,9 @@ def main_audit(db, compiled, answers, gold):
         terms[s].clear()
     return {
         "corpus_verified": 1000,
-        "papers": len(raw),
+        "papers": len({s.split(":")[0] for s in terms}),
         "cited_cells": len(cited),
-        "indexed_qualifications": sum(c.total() for c in indexed.values()),
+        "indexed_qualifications": sum(indexed[s].total() for s in terms),
         "preserved_checks": sum(map(len, terms.values())),
         "total_checks": sum(map(len, gold["caveats"].values())),
         "missing_checks": {

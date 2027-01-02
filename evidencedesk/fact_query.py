@@ -231,6 +231,13 @@ def context(db, t, rows, *, all_qualifications=False):
         "caption": t["caption"],
         "footnotes": t["notes"],
         "source_qualifications": claims,
+        "author_comment_qualifications": [
+            dict(r)
+            for r in db.execute(
+                "SELECT ref,text FROM claims WHERE paper=? AND kind='author-comment' ORDER BY rowid",
+                (paper,),
+            )
+        ],
         "prior_question_notes": related,
         "checks": warnings,
         "interval_flags": interval_checks(db, t, rows),

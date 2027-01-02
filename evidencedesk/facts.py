@@ -48,7 +48,8 @@ RELATION = re.compile(
 )
 UNITS = re.compile(
     r"(?<![\w])(?:mA\s*cm[−-]2|kg[· ]m[−-][23]|kg/m[23²³]|MPa|kPa|Pa|mmHg|m/s|cm/s|m2\s*g[−-]1|cm3\s*g[−-]1|Å|°C|°|"
-    r"nm|mm|cm|kg|mg|mL|ppm|ppb|eV|mV|dB|years?|weeks?|days?|hours?|seconds?)(?!\w)"
+    r"nm|mm|cm|kg|mg|mL|ppm|ppb|eV|mV|dB|years?|weeks?|days?|[Hh]ours?|seconds?|"
+    r"GB|MB|ms|fps|kN|km[2²])(?!\w)"
 )
 
 
@@ -134,7 +135,11 @@ def numbers(text, header):
     if not unit and re.search(
         r"\b(?:auc|f1[- ]?score|precision|recall|sensitivity|specificity)\b", header, re.IGNORECASE
     ):
-        unit = "proportion"
+        # A score above one might use a 0–100 scale. Preserve the printed
+        # number and leave its scale open unless the publisher specifies it.
+        score = Decimal(m["main"].replace("−", "-").replace(",", ""))
+        if 0 <= score <= 1:
+            unit = "proportion"
 
     def num(raw):
         return str(Decimal(raw.replace("−", "-").replace(",", "")))
@@ -151,7 +156,11 @@ def numbers(text, header):
 
 def measure_header(header, label):
     """Keep condition labels such as 'Group (10 mm)' distinct from the measurement."""
-    header = re.sub(r"\(\s*\d+(?:\.\d+)?\s*(?:mm|cm|kg|mg|days?|years?)\s*\)", "", header)
+    header = re.sub(
+        r"\(\s*\d+(?:\.\d+)?\s*(?:mm|cm|kg|mg|days?|years?|[Hh]ours?|GB|MB|ms|fps|kN|km[2²])\s*\)",
+        "",
+        header,
+    )
     if re.fullmatch(r"(?:p(?:[ -]?value)?\s*\*?|count|sample size|n)", header.strip(), re.IGNORECASE):
         return header
     if not UNITS.search(header):
@@ -168,9 +177,16 @@ def index_document(db, doc, counts):
     db.execute("INSERT INTO papers VALUES (?,?,?,?)", (paper, doc.sha256, title, compact(doc.warnings)))
     counts["papers"] += 1
 
-    def visit(t):
+    def visit(t, *, author_comment=False):
         kind = tag(t)
-        if kind in {"ref-list", "sub-article", "front-stub", "permissions", "table-wrap"}:
+        if kind == "sub-article":
+            # Replies can quote reviewers. Keep them out of the article's claims.
+            if t[1].get("article-type") == "author-comment":
+                for child in t[4]:
+                    if tag(child) == "body":
+                        visit(child, author_comment=True)
+            return
+        if kind in {"ref-list", "front-stub", "permissions", "table-wrap"}:
             return
         if kind == "p":
             content = t[2] + "".join(
@@ -187,6 +203,8 @@ def index_document(db, doc, counts):
                     roles.append("relationship")
                 if re.search(r"\d", s):
                     roles.append("quantity")
+                if author_comment:
+                    roles = ["author-comment"] if "limitation" in roles else []
                 if not roles:
                     continue
                 db.execute("INSERT INTO claims VALUES (?,?,?,?)", (paper, refs[id(t)], ",".join(roles), s))
@@ -194,7 +212,7 @@ def index_document(db, doc, counts):
                 counts.update(roles)
             return
         for c in t[4]:
-            visit(c)
+            visit(c, author_comment=author_comment)
 
     visit(doc.tree)
     for n, w in enumerate((t for t in compiler._walk(doc.tree) if tag(t) == "table-wrap"), 1):
