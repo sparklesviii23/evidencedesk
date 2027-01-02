@@ -43,13 +43,29 @@ Each eight-page PDF contains a different measurement among repeated calibration 
 
 This is a stress test of repeated language on long pages. The original search often matched a title or a generic mention early on a page. A small response by itself was a poor measure of success. The indexed lookup requires the keywords together in one short block. That can miss terms spanning blocks. Use synonyms, a broader search or the source section when appropriate.
 
+### Batching and selecting sentences
+
+The same six generated PDFs were searched for the same six measurements. Each method recovered all six expected strings. The single keyword call used `query="gauge recorded"` and a large enough budget to return all hits. The template used `select="gauge recorded {n} mm"`. It assumes the wording and unit are known.
+
+| Approach | Calls | Argument tokens | Reply tokens | Median local time |
+| --- | ---: | ---: | ---: | ---: |
+| One keyword lookup per measurement | 6 | 94 | 570 | 2.45 ms |
+| One keyword lookup for all measurements | 1 | 21 | 510 | 0.61 ms |
+| One template for all measurements | 1 | 20 | 234 | 0.74 ms |
+
+Selecting sentences reduced reply tokens by 54% compared with the single keyword call. The six separate calls used 664 tokens of arguments and replies combined, compared with 254 for the template. The timing covers ten repetitions of each method on a warm local index, with registry networking off. It excludes PDF extraction, model latency and network transport. The template does extra work to filter the hits. It does not always improve execution time.
+
+The [Python interface](PAPERS.md#use-the-numbers-locally) also produced the six expected decimal values, 13 through 18, with source references. An ordinary Python program can process these without a model call. Passing a value to a model still consumes context.
+
+As a separate wording-specific check on the public arXiv article, `select="{n} queries"` found the expected count in one 66-token reply. This single lookup does not test the other two public article questions.
+
 ### MCP overhead
 
-A live MCP client enumerated 34 tools in the normal profile and one in `mcp --reader`. Compact JSON containing each tool's name, description and input schema measured 3,986 and 159 tokens respectively. Clients can cache or defer schemas, so this is a payload measurement. The reader client also retrieved a page-specific measurement remotely over SSH.
+A live MCP client enumerated 34 tools in the normal profile and one in `mcp --reader`. Compact JSON containing each tool's name, description and input schema measured 4,021 and 194 tokens respectively with the optional selection argument. Clients can cache or defer schemas, so this is a payload measurement. The reader client also retrieved a page-specific measurement remotely over SSH.
 
 ## Verification notes
 
-- The full suite passed on macOS and on a Codex Cloud Linux x86-64 VM, with 84 tests on each host. The test suite uses invented records and mocked external responses.
+- The original 84 tests passed on macOS and on a Codex Cloud Linux x86-64 VM. With the new selection tests, 89 tests passed on macOS. The test suite uses invented records and mocked external responses.
 - A separate live Crossref check used the [original record with an incoming retraction](https://api.crossref.org/works/10.1021/am300292v) and the [original record with a correction](https://api.crossref.org/works/10.1088/1361-6595/aaebdb). An intentionally incorrect local title triggered a third, independent warning. The mismatch was introduced in the test fixture.
 - The direct importer fetched two public arXiv pages. Repeated URLs used saved extracts. The optional Firecrawl path was tested with a simulated provider response.
 - Both live transfers below ran from the VM using temporary access. Each backup included one generated three-page PDF and a proposed measurement with a verified passage on page 2. The tests used `--texts all` for the invented document and a new random password for the test run. File sizes vary between runs.

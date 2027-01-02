@@ -242,7 +242,7 @@ Agents bring the thinking. EvidenceDesk searches, stores, checks quotes and arit
 | **Shell** | `evidencedesk agent status 1` | Agents that can only run commands |
 | **REST** | `POST /api/agent/<tool>` | Everything else |
 
-Start with [a short passage and its source](docs/PAPERS.md). `evidencedesk agent paper 1 'keywords'` searches a review and checks citation metadata. `evidencedesk mcp --reader` exposes only that lookup. A [small benchmark](docs/PAPER_TESTS.md) compares the text returned by each approach.
+Start with [a short passage and its source](docs/PAPERS.md). `evidencedesk agent paper 1 'keywords'` searches a review and checks citation metadata. `evidencedesk mcp --reader` exposes only that lookup. You can also [query measurements directly from Python](docs/PAPERS.md#use-the-numbers-locally). A [small benchmark](docs/PAPER_TESTS.md) compares the text returned by each approach.
 
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
@@ -408,7 +408,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                84 tests with invented papers, no network
+tests/                89 tests with invented papers, no network
 ```
 
 | | |
@@ -427,7 +427,7 @@ tests/                84 tests with invented papers, no network
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 84 tests with invented papers, no network
+.venv/bin/python -m pytest tests -q                              # 89 tests with invented papers, no network
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```

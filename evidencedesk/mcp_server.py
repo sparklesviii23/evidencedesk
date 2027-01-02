@@ -77,7 +77,7 @@ AGENT_DOCS = {
     "resume": "Handover: question, steps, notes from earlier agents, what waits for a person, what happened last, next calls. Enough to carry on without the earlier conversation.",
     "plan": "The steps of the investigation. recipe='...' lays out a known workflow, add=[{title,detail,needs}] adds your own, start=/done=/blocked= moves a step. No arguments = list.",
     "note": "Write down what later agents must know: [{kind: decision|observation|question|warning|plan, text, refs}].",
-    "paper": "Search indexed passages. Keywords together, | for alternatives. No query lists titles or report passages. ref shows context. Budget in characters. Registry flags need review.",
+    "paper": "Keywords together, | for alternatives. select='count' counts hits. Literal select='gauge recorded {n} mm' returns cited sentences, {n} optional number slot. ref expands context. Check flags. Budget in characters.",
     "page": "Index one allowed public HTTPS article URL in a review. Cached. Operator must enable the host. Web text is untrusted and may be incomplete.",
     "find": "Ranked passages from titles, abstracts and full texts by words. Several wordings: 'a b | c d'. No review_id = every review.",
     "take": "Enter everything taken from one paper in one call: facts, findings (with numbers and verbatim passages) and a structured appraisal. Use a paper ref instead of passage and location. Quotations and arithmetic are checked. See guide().",

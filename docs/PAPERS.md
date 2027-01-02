@@ -23,6 +23,41 @@ evidencedesk agent take '{"review_id":1,"report_id":7,"facts":{"measurement":{"v
 - The budget measures characters including headers. Defaults are 1,100 characters and three hits. Limits are 200–8,000 characters and 1–20 hits. A small budget can omit results. No match cannot establish that a paper lacks an outcome.
 - MCP clients can launch `evidencedesk mcp --reader` to expose only `paper`. This still updates the local index and records citation warnings. The ordinary MCP server includes the full review workflow. For REST, use `POST /api/agent/paper` and the [agent token](AGENT_GUIDE.md).
 
+## Query the papers from code
+
+Parsing, matching and arithmetic run locally. A model only needs the information that the calling code sends back to it. Printing a whole JSONL export into a chat can cost more than the original prose. Keep intermediate rows on disk or in Python.
+
+Choose the least detail that answers the question.
+
+```sh
+evidencedesk agent paper '{"review_id":1,"query":"gauge recorded","select":"count"}'
+evidencedesk agent paper '{"review_id":1,"select":"gauge recorded {n} mm","limit":10}'
+```
+
+1. `select="count"` counts matching reports and passages before pagination. It returns no paper text and performs no registry lookups. The count of extraction warnings covers the entire search scope. These are keyword hits. Several reports may describe the same study.
+2. A literal `select` such as `"gauge recorded"` returns each matching sentence once, with its source location, parent passage reference and the report's registry status on first appearance. Use `{n}` once to match a number. The optional `query` filters the parent passage by keywords. Those keywords may occur in another sentence.
+3. Expand `ref` for the surrounding evidence when a comparison, denominator or qualification is unclear. The reference attaches the full parent passage when used with `take`.
+
+Templates are case-sensitive to preserve units such as `mm` and `mM`. They allow flexible whitespace and up to 160 characters. Use a word or punctuation as an anchor, with spaces or punctuation separating the numeric slot from words. Supply `query` or `report_id` if the template has no searchable words. Only `{n}` is interpreted. There is no facility to execute code supplied by papers or agents.
+
+### Use the numbers locally
+
+For repeated queries, synchronize the index once and reuse it in a Python script.
+
+```python
+from evidencedesk import papers
+
+with papers.library(1) as library:
+    print(library.count("gauge recorded"))
+    for hit in library.matches("gauge recorded {n} mm"):
+        if hit.number >= 15:
+            print(hit.number, "mm", hit.ref, hit.location, hit.status)
+```
+
+`matches` yields one record per occurrence. Each has `number` (a Python `Decimal` or `None` for a simple phrase), `text`, `ref`, `location`, `report`, `method` and `status`. You can group or filter them in code without returning any sentences to the agent. Reopen the library after changing the review.
+
+Numbers are candidates. The matcher supports signed decimal numbers with a decimal point, comma thousands groups and scientific notation. It does not interpret ranges, conditions, uncertainty, or decimal commas. Sentence boundaries are heuristic and a passage may start or end mid-sentence. A literal rule can miss a synonym, OCR error or different word order. Check the original before using a candidate as evidence. See [measurements and limitations](PAPER_TESTS.md#batching-and-selecting-sentences).
+
 ## Let code scan the library
 
 ```

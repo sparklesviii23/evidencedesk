@@ -69,6 +69,31 @@ def benchmark():
                               median_tokens=statistics.median(counts), median_ms=round(statistics.median(durations), 2))))
 
 
+    # Hold the information request fixed. Vary batching and sentence selection.
+    batch = {
+        "six keyword calls": [{"query": q, "limit": 1} for _, q, _ in cases],
+        "one keyword call": [{"query": "gauge recorded", "limit": 10, "budget": 8000}],
+        "one literal template": [{"select": "gauge recorded {n} mm", "limit": 10}],
+    }
+    for method, calls in batch.items():
+        args = [{"review_id": review, **call} for call in calls]
+        times = []
+        for _ in range(10):
+            start = time.perf_counter()
+            answers = [agent.paper(**request) for request in args]
+            times.append((time.perf_counter() - start) * 1000)
+        hits = sum(any(expected in answer for answer in answers) for _, _, expected in cases)
+        inputs = sum(len(enc.encode_ordinary(json.dumps(a, separators=(",", ":")))) for a in args)
+        outputs = sum(len(enc.encode_ordinary(a)) for a in answers)
+        print(json.dumps(dict(method=method, hits=hits, calls=len(calls), argument_tokens=inputs,
+                              reply_tokens=outputs, median_ms=round(statistics.median(times), 2))))
+    with papers.library(review) as lib:
+        rows = list(lib.matches("gauge recorded {n} mm"))
+        assert len(rows) == len(cases)
+        assert [x.number for x in rows] == list(range(13, 19))
+        print("Local Python", len(rows), "numbers with references.", lib.count("gauge recorded"))
+
+
 def web_benchmark():
     # Keep prompts, scoring and the expansion rule visible. Do not print or distribute the paper.
     enc = tiktoken.get_encoding("o200k_base")
@@ -101,6 +126,11 @@ def web_benchmark():
                     counts.append(len(enc.encode_ordinary(result)))
             found += answer.lower() in result.lower()
         print(json.dumps(dict(method=method, hits=found, tokens=sum(counts), calls=len(counts), context_calls=extra)))
+
+    # A separate, format-specific task. This string pattern assumes the paper calls them queries.
+    specific = agent.paper(review, select="{n} queries", limit=1)
+    print(json.dumps(dict(method="known wording, query count only", hit="2655" in specific,
+                          tokens=len(enc.encode_ordinary(specific)))))
 
 
 if __name__ == "__main__":

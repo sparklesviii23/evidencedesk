@@ -65,6 +65,7 @@ FLOW
 4 batch(review_id, "ta", n=20) -> decide(review_id, "ta", [{id,d,c,q,loc,miss,conf,why}])  d: include|exclude|unclear ; c: criterion id (required to exclude) ; q: VERBATIM passage
 5 fulltext(review_id) -> job(id) ; batch(review_id, "ft") ; read(RPT-n) outline ; read(RPT-n, find="regex") passages ; decide(review_id,"ft",[{..., reason}])
   paper(review_id, query="keywords | synonyms") returns short cited passages with registry checks. Pass ref for context. In take facts/findings use ref instead of passage and location.
+  For counts use select="count". For cited sentences use a literal select="gauge recorded {n} mm". Check context before treating numeric matches as evidence.
   page(review_id, url) indexes one permitted public article. Web extracts may be incomplete.
 6 take(review_id, RPT-n, facts, findings, appraisal)  one paper, everything you took from it, each with its verbatim passage
   facts={design, setting, country, years, people, n, test, device, reference, target, registration, dataset, funding, industry: "yes: ..."|"no"|"unclear", limits, summary} each a value or {value, passage}
@@ -872,9 +873,10 @@ def find(query: str, review_id: int | str | None = None, limit: int = 8) -> str:
 
 
 def paper(review_id: int | str, query: str = "", report_id: int | str | None = None,
-          ref: str | None = None, limit: int = 3, budget: int = 1100, offset: int = 0) -> str:
+          ref: str | None = None, limit: int = 3, budget: int = 1100, offset: int = 0,
+          select: str | None = None) -> str:
     return papers.search(_db(), _id(review_id), query, _id(report_id) if report_id is not None else None,
-                         ref, limit, budget, offset)
+                         ref, limit, budget, offset, select)
 
 
 def page(review_id: int | str, url: str) -> str:

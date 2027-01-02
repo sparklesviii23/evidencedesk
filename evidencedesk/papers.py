@@ -7,6 +7,8 @@ import re
 import sqlite3
 from collections import defaultdict
 from contextlib import closing, contextmanager
+from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from . import fulltext, integrity
@@ -175,16 +177,170 @@ def resolve(db, review, report, facts, findings):
     return facts, findings
 
 
-def search(db, review, query="", report=None, ref=None, limit=3, budget=1100, offset=0):
+# Templates are data. Only this fixed numeric slot is interpreted. All other
+# characters, including punctuation used in regular expressions, are literal.
+_NUMBER = (r"(?<![\w.,+\-−–/^×])(?P<number>[+−-]?"
+           r"(?:(?:\d{1,3}(?:,\d{3})++|\d++)(?:\.\d++)?|\.\d++)"
+           r"(?:[eE][+−-]?\d{1,6}+)?)(?!\w|[.,]\d)")
+_BREAK = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“])")
+
+
+def _template(pattern):
+    pattern = " ".join(pattern.split())
+    if not pattern or len(pattern) > 160 or pattern.count("{n}") > 1:
+        raise ValueError("use a literal phrase up to 160 characters with at most one {n}")
+    if re.search(r"[{}]", pattern.replace("{n}", "")):
+        raise ValueError("only {n} is a supported slot")
+    if re.search(r"\w\{n\}|\{n\}\w", pattern):
+        raise ValueError("separate {n} from words with spaces or punctuation")
+    parts = pattern.split("{n}")
+    expr = _NUMBER.join(re.escape(p).replace(r"\ ", r"\s++") for p in parts)
+    if pattern[0].isalnum():
+        expr = r"(?<!\w)" + expr
+    if pattern[-1].isalnum():
+        # A literal unit must not silently match the numerator of a compound unit.
+        expr += r"(?!\w|\s*[/·^⁻])" if len(parts) == 2 else r"(?!\w)"
+    words = re.findall(r"[^\W_]+", " ".join(parts))
+    return re.compile(expr), " ".join(words)
+
+
+def _sentences(text):
+    """Preserve the exact extraction, including uncertainty, units and negation."""
+    start = 0
+    for at in _BREAK.finditer(text):
+        # Keep common abbreviations and authors' initials with what follows.
+        if re.search(r"(?:\b[A-Z]|\b(?:Fig|Eq|Dr|Mr|Ms|vs|al|No|e\.g|i\.e))\.$", text[:at.start()]):
+            continue
+        yield text[start:at.start()]
+        start = at.end()
+    yield text[start:]
+
+
+@dataclass(frozen=True)
+class Match:
+    report: int
+    ref: str
+    location: str
+    text: str
+    number: Decimal | None
+    status: str
+    method: str
+
+
+class PaperLibrary:
+    """One review snapshot for a batch of trusted Python queries. Open with library()."""
+
+    def __init__(self, db, index, reports):
+        self.db, self.index, self.reports = db, index, reports
+        self.warnings = dict(index.execute("SELECT report,problem FROM docs WHERE problem IS NOT NULL"))
+        self._checks = {}
+
+    def _where(self, query, report, words=""):
+        clauses, params = [], []
+        if report is not None:
+            if report not in self.reports:
+                raise ValueError("report not found in this review")
+            clauses.append("report=?")
+            params.append(report)
+        terms = [_query(q) for q in (query, words) if q]
+        if terms:
+            clauses.append("blocks MATCH ?")
+            params.append(" AND ".join(f"({t})" for t in terms))
+        return " AND ".join(clauses) or "1", params
+
+    def count(self, query="", *, report=None):
+        """Count lexical hits before pagination. No source text or registry requests."""
+        where, params = self._where(query, report)
+        row = self.index.execute(f"SELECT count(DISTINCT report), count(*) FROM blocks WHERE {where}", params).fetchone()
+        return dict(reports=row[0], passages=row[1],
+                    extraction_warnings=len(self.warnings) if report is None else int(report in self.warnings))
+
+    def _sentences_matching(self, pattern, query, report, offset):
+        if offset < 0:
+            raise ValueError("offset must be nonnegative")
+        rx, words = _template(pattern)
+        if not words and not query and report is None:
+            raise ValueError("include a word in the template, supply query or choose a report")
+        where, params = self._where(query, report, words)
+        rows = self.index.execute(f"SELECT * FROM blocks WHERE {where} ORDER BY rowid", params)
+        for row in rows:
+            for sentence in _sentences(row["text"]):
+                matches = list(rx.finditer(sentence))
+                if not matches:
+                    continue
+                if offset:
+                    offset -= 1
+                    continue
+                yield row, sentence, matches
+
+    def _status(self, rep):
+        if rep not in self._checks:
+            check = integrity.inspect_report(self.db, self.reports[rep])
+            self._checks[rep] = integrity.label(check)
+            if rep in self.warnings:
+                self._checks[rep] += f" extraction:{self.warnings[rep]}"
+        return self._checks[rep]
+
+    def matches(self, pattern, *, query="", report=None):
+        """Stream one candidate per literal match. A ref identifies the whole parent passage."""
+        for row, sentence, matches in self._sentences_matching(pattern, query, report, 0):
+            rep = row["report"]
+            for match in matches:
+                raw = match.groupdict().get("number")
+                number = Decimal(raw.replace(",", "").replace("−", "-")) if raw else None
+                yield Match(rep, row["ref"], row["location"], sentence, number, self._status(rep), row["method"])
+
+    def render(self, pattern, query, report, limit, budget, offset):
+        from .agent import SRC
+        if pattern == "count":
+            if offset:
+                raise ValueError("count uses all matches, omit offset")
+            return json.dumps(self.count(query, report=report), separators=(",", ":"))
+        out, seen, n = SRC, set(), 0
+        for row, sentence, _ in self._sentences_matching(pattern, query, report, offset):
+            if n == limit:
+                return out + f"\nMore at offset={offset + n}"
+            rep = row["report"]
+            status = "" if rep in seen else f" {self._status(rep)}"
+            loc = " ".join(row["location"].split())[:110]
+            tag = " OCR" if "ocr" in row["method"] else ""
+            line = f"\n{row['ref']} [{loc}{tag}{status}] {json.dumps(sentence, ensure_ascii=False)}"
+            if len(out) + len(line) > budget - 40:
+                if not n:
+                    return "Raise budget to read the matching sentence with its citation."
+                return out + f"\nMore at offset={offset + n}"
+            seen.add(rep)
+            out += line
+            n += 1
+        if not n:
+            problems = len(self.warnings) if report is None else int(report in self.warnings)
+            return "No literal match. Try a broader query." + (f" {problems} extraction warnings." if problems else "")
+        return out
+
+
+@contextmanager
+def library(review_id):
+    """Synchronize once for a batch of local reads. Reopen after changing the review."""
+    from . import service
+    db = service.db()
+    with opened(db, service._id(review_id)) as (index, reports, _):
+        yield PaperLibrary(db, index, reports)
+
+
+def search(db, review, query="", report=None, ref=None, limit=3, budget=1100, offset=0, select=None):
     """Bound the complete response, including provenance. Never cut a quote in half."""
     from .agent import SRC
     if not 200 <= budget <= 8000 or not 1 <= limit <= 20 or offset < 0:
         raise ValueError("budget 200..8000 characters, limit 1..20, offset >= 0")
-    if ref and (query or offset):
+    if ref and (query or offset or select is not None):
         raise ValueError("use ref alone for surrounding passages")
     with opened(db, review) as (index, reports, _):
         if report is not None and report not in reports:
             raise ValueError("report not found in this review")
+        if select is not None:
+            if not isinstance(select, str):
+                raise ValueError("select must be a phrase or count")
+            return PaperLibrary(db, index, reports).render(select, query, report, limit, budget, offset)
         if ref:
             center = _get(index, ref, report)
             rows = index.execute("""SELECT * FROM blocks WHERE report=? AND file_id IS ?

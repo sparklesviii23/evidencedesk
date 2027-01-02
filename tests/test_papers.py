@@ -240,4 +240,10 @@ def test_reader_mcp_and_rest(review, monkeypatch):
         headers = {"x-evidencedesk-token": agent_token(), "x-evidencedesk-agent": "Lark"}
         res = client.post("/api/agent/paper", headers=headers, json={"review_id": review, "query": "gauge"})
         assert res.status_code == 200 and "six millimetres" in res.text
+        counts = client.post("/api/agent/paper", headers=headers,
+                             json={"review_id": review, "query": "gauge", "select": "count"})
+        assert counts.json()["reports"] == 1
+        line = client.post("/api/agent/paper", headers=headers,
+                           json={"review_id": review, "select": "gauge recorded"})
+        assert "six millimetres" in line.text
         assert client.post("/api/agent/backup", headers=headers, json={}).status_code == 404
