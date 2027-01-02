@@ -89,7 +89,7 @@ reports shown listed list recorded printed presented table study paper article a
 database survey comparison model measure measured value values result reading observations available
 score point points percentage sign number alone low high achieve reach covered method algorithm
 content concentration group sample compared compare respectively than goes observed follow
-calculate compute obtain tell me show find recorded measurement read indicate
+calculate compute obtain tell me show find recorded measurement read indicate use given
 """.split()  # noqa: SIM905
 )
 GLUE = set("a an as by in on at for of to with from is was were the and".split())  # noqa: SIM905
@@ -113,7 +113,8 @@ def words(text):
     text = re.sub(r"'s\b", "", text)
     for pattern, sub in PHRASES.items():
         text = re.sub(r"\b" + pattern + r"\b", sub, text)
-    terms = re.findall(r"\d+(?:\.\d+)?|[^\W_]+", text)
+    # Keep group names such as 2A intact. Splitting them loses A as an article.
+    terms = re.findall(r"\d+\.\d+|[^\W_]+", text)
     return [
         ALIASES.get(
             w, w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith(("ss", "is", "us", "ies")) else w
@@ -146,7 +147,7 @@ def operation(q):
         return "range"
     if has("ratio|divid(?:e|ed)|fraction|how many times"):
         return "ratio"
-    if has("combined|add|sum|plus|in total"):
+    if has("add|sum|plus|in total"):
         return "sum"
     if has("subtract|lower|smaller|lighter|less|fewer|younger") and has("from|than"):
         return "reverse"
@@ -154,6 +155,12 @@ def operation(q):
         return "difference"
     if has("gap|apart|absolute difference|difference between"):
         return "gap"
+    if (
+        has("combined")
+        and has("and")
+        and not has(r"combined(?:\s+[\w-]+){0,6}\s+(?:trial|paper|study|analysis|survey|article)")
+    ):
+        return "sum"
     return "lookup"
 
 
@@ -212,17 +219,18 @@ def select(labels, chunks, title, *, pair=False, trace=None):
             # Require both parallel labels to exist with exactly that qualifier.
             for other in chunks:
                 context = (other & vocab) - common - GLUE
-                if not context or context & hits or not any(context <= label for label in labels.values()):
+                if not (context - hits and hits - context):
                     continue
+                parallels = [label for label in labels.values() if context <= label]
+                if len(parallels) != 1:
+                    continue
+                other_label = parallels[0]
                 parallel = [
                     i
                     for i in options
-                    if any(
-                        labels[i] - hits == label - (context - labels[i])
-                        and context <= label
-                        and context & labels[i]
-                        for label in labels.values()
-                    )
+                    if labels[i] - hits <= other_label
+                    and context & (labels[i] - hits)
+                    and other_label - labels[i] <= context
                 ]
                 if len(parallel) == 1:
                     options = parallel
@@ -399,6 +407,8 @@ def plan(t, q, op, topic, trace=None):
         r = r[1:]
     covered = set.union(*(rows[i] for i in r))
     cchunks = [chunk - covered for chunk in chunks]
+    if op == "ratio" and re.search(r"\bratio of\b", q, re.IGNORECASE):
+        cchunks = [chunk - {"ratio"} if chunk & (col_vocab - {"ratio"}) else chunk for chunk in cchunks]
     if op == "range":
         cchunks = [{"maximum"}, {"minimum"}]
     c = select(columns, cchunks, title, pair=pair, trace=trace)
@@ -419,6 +429,10 @@ def plan(t, q, op, topic, trace=None):
 
 
 SCOPE = re.compile(r'\b(?:in|using|from) the ((?:(?!\bin\b)[^,?"“]){2,85}?) table\b', re.IGNORECASE)
+CONDITION = re.compile(
+    r"\b(?:train(?:ing)?|test(?:ing)?|validation|holdout|baseline|before|after|follow.up|pre|post|adjusted|unadjusted)\b",
+    re.IGNORECASE,
+)
 
 
 def scoped_question(t, q, trace):
@@ -521,6 +535,32 @@ class Parser:
             matches.append((rank * (1.25 if literal else 1), t, expr, rows, trace))
         return matches, reason
 
+    def evaluate(self, t, expr, rows, op):
+        tables = {"A": t}
+        answer = fact_query.calculate(self.db, tables, expr)
+        if op == "gap" and answer["value"].startswith("-"):
+            answer = fact_query.calculate(self.db, tables, "-".join(reversed(expr.split("-"))))
+        ctx = fact_query.context(self.db, t, rows, all_qualifications=True)
+        ctx["title"] = t["title"]
+        ctx["headers"] = t["headers"]
+        # Study splits may be printed in sibling row names instead of headers.
+        ctx["condition_labels"] = {
+            i: row[0][0] for i, row in enumerate(t["body"], 1) if CONDITION.search(row[0][0])
+        }
+        split_terms = set(words(" ".join(ctx["condition_labels"].values())))
+        if split_terms & {"train", "training"} and split_terms & {"test", "testing", "validation", "holdout"}:
+            ctx["checks"].append(
+                "Check which rows refer to training, testing or validation. A training score cannot establish performance on unseen data."
+            )
+        ctx["checks"][0] = (
+            "Rounded cells can yield residuals. Descriptive contrasts cannot establish causation or statistical significance. Check the methods and population."
+        )
+        if not answer["unit"] or any(not x["unit"] for x in answer["evidence"]):
+            ctx["checks"].append(
+                "A unit was not resolved. Check the printed labels and footnotes before interpreting the result."
+            )
+        return {**answer, "operation": op, "context": ctx}
+
     def answer(self, q):
         if not isinstance(q, str) or not q.strip() or len(q) > 1000:
             raise ValueError("use a non-empty English question up to 1000 characters")
@@ -544,31 +584,27 @@ class Parser:
             matches.sort(key=lambda hit: -hit[0])
             score, t, expr, rows, trace = matches[0]
             if len(matches) > 1 and matches[1][0] >= 0.9 * score:
-                result["alternatives"] = [
-                    {k: candidate[k] for k in ("source", "title", "label", "caption")}
-                    for rank, candidate, *_ in matches[:4]
-                    if rank >= 0.9 * score
-                ]
+                tied = [item for item in matches if item[0] >= 0.9 * score]
+                comparable = len(tied) <= 4 and len({item[1]["paper"] for item in tied}) == 1
+                alternatives = []
+                for _, candidate, formula, selected, explanation in tied[:4]:
+                    item = {k: candidate[k] for k in ("source", "title", "label", "caption")}
+                    if comparable:
+                        try:
+                            item["answer"] = self.evaluate(candidate, formula, selected, op)
+                            if explanation:
+                                item["answer"]["resolution"] = explanation
+                        except ValueError as e:
+                            item["unresolved"] = str(e)
+                    alternatives.append(item)
+                result["alternatives"] = alternatives
+                result["candidate_count"] = len(tied)
                 raise ValueError("multiple plausible tables, specify the study and table topic")
             if fallback:
                 trace.append("Recovered the table from its row and column labels")
             if trace:
                 result["resolution"] = trace
-            tables = {"A": t}
-            answer = fact_query.calculate(self.db, tables, expr)
-            if op == "gap" and answer["value"].startswith("-"):
-                answer = fact_query.calculate(self.db, tables, "-".join(reversed(expr.split("-"))))
-            ctx = fact_query.context(self.db, t, rows, all_qualifications=True)
-            ctx["title"] = t["title"]
-            ctx["headers"] = t["headers"]
-            ctx["checks"][0] = (
-                "Rounded cells can yield residuals. Descriptive contrasts cannot establish causation or statistical significance. Check the methods and population."
-            )
-            if not answer["unit"] or any(not x["unit"] for x in answer["evidence"]):
-                ctx["checks"].append(
-                    "A unit was not resolved. Check the printed labels and footnotes before interpreting the result."
-                )
-            return {**result, **answer, "operation": op, "context": ctx}
+            return {**result, **self.evaluate(t, expr, rows, op)}
         except ValueError as e:
             return {**result, "unresolved": str(e)}
 

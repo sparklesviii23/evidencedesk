@@ -117,3 +117,61 @@ def test_timing_is_not_a_filler_word(parser):
 )
 def test_unresolved_when_context_is_insufficient(parser, q):
     assert parser.answer(q)["value"] is None
+
+
+def test_report_distinct_contexts_for_an_unresolved_table(parser):
+    r = parser.answer("In the mountain ecology study, what winter value was reported for Maple?")
+    assert r["value"] is None and r["candidate_count"] == 2
+    answers = {m["caption"]: m["answer"] for m in r["alternatives"]}
+    assert answers["Dry season"]["value"] == "12"
+    assert answers["Wet season"]["value"] == "18"
+    assert "median" in answers["Dry season"]["context"]["footnotes"]
+    assert "mean" in answers["Wet season"]["context"]["footnotes"]
+
+
+def test_study_title_must_not_trigger_arithmetic(tmp_path):
+    data = table(
+        "Results",
+        ["Site", "Group 2A", "Group 2B"],
+        [["Weight (kg)", "50", "42"], ["Height (cm)", "160", "150"]],
+    )
+    xml = (
+        "<article><front><article-meta><article-title>Combined interval training study</article-title></article-meta></front><body>"
+        + data
+        + "</body></article>"
+    )
+    compiler.compile_bytes(xml.encode(), "field.xml", tmp_path / "field.xml.edc")
+    db = tmp_path / "field.db"
+    facts.build(tmp_path, db)
+    with facts.connect(db) as con:
+        parser = semantic.Parser(con)
+        a = parser.answer("In the combined interval training study, what was the weight of group 2A?")
+        assert a["value"] == "50" and a["operation"] == "lookup"
+        b = parser.answer(
+            "How much heavier was group 2A than group 2B in the combined interval training study?"
+        )
+        assert b["value"] == "8"
+        assert (
+            parser.answer("In the combined interval training study, give weight for group 2.")["value"]
+            is None
+        )
+
+
+def test_sibling_conditions_are_preserved(tmp_path):
+    data = table(
+        "Classifier", ["Metric", "RF"], [["Error (training)", 1], ["Error (test)", 2], ["Recall", 0.9]]
+    )
+    xml = (
+        "<article><front><article-meta><article-title>Mountain ecology</article-title></article-meta></front><body>"
+        + data
+        + "</body></article>"
+    )
+    compiler.compile_bytes(xml.encode(), "field.xml", tmp_path / "field.xml.edc")
+    db = tmp_path / "field.db"
+    facts.build(tmp_path, db)
+    with facts.connect(db) as con:
+        result = semantic.Parser(con).answer("In the mountain ecology study, give recall for RF.")
+        ctx = result["context"]
+        assert list(ctx["condition_labels"].values()) == ["Error (training)", "Error (test)"]
+        assert any("unseen data" in text for text in ctx["checks"])
+        assert len(ctx["row_context"]) == 1

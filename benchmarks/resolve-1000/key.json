@@ -1,0 +1,588 @@
+{
+  "answers": [
+    {
+      "source": "PMC11433847:3",
+      "cells": "3,2",
+      "value": "154.8"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "4,3",
+      "value": "60.5"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "5,2",
+      "value": "26.5"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "6,3",
+      "value": "-3.3"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "4,2-4,3",
+      "value": "3.2"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "3,2-3,3",
+      "value": "2.3"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "5,2-5,3",
+      "value": "0.6"
+    },
+    {
+      "source": "PMC11433847:3",
+      "cells": "1,3",
+      "value": "72.3"
+    },
+    {
+      "source": "PMC11472820:2",
+      "cells": "1,2",
+      "value": "8.6"
+    },
+    {
+      "source": "PMC11472820:2",
+      "cells": "2,3",
+      "value": "5.8"
+    },
+    {
+      "source": "PMC11472820:2",
+      "cells": "3,2-3,3",
+      "value": "1.1"
+    },
+    {
+      "source": "PMC11472820:2",
+      "cells": "4,2-4,3",
+      "value": "8.1"
+    },
+    {
+      "source": "PMC11472820:2",
+      "cells": "2,2-2,3",
+      "value": "0.6"
+    },
+    {
+      "source": "PMC11472820:2",
+      "cells": "1,2+2,2",
+      "value": "15"
+    },
+    {
+      "source": "PMC11602058:5",
+      "cells": "2,4",
+      "value": "100"
+    },
+    {
+      "source": "PMC11602058:5",
+      "cells": "1,2",
+      "value": "99.83"
+    },
+    {
+      "source": "PMC11602058:5",
+      "cells": "4,3",
+      "value": "98.73"
+    },
+    {
+      "source": "PMC11602058:5",
+      "cells": "2,4-3,4",
+      "value": "1.26"
+    },
+    {
+      "source": "PMC11602058:6",
+      "cells": "3,3",
+      "value": "96.69"
+    },
+    {
+      "source": "PMC11602058:6",
+      "cells": "4,5",
+      "value": "0.97"
+    },
+    {
+      "source": "PMC11602058:6",
+      "cells": "5,2-1,2",
+      "value": "0.09"
+    },
+    {
+      "source": "PMC11602058:6",
+      "cells": "6,4-3,4",
+      "value": "1.79"
+    },
+    {
+      "source": "PMC11564271:4",
+      "cells": "3,5",
+      "value": "146"
+    },
+    {
+      "source": "PMC11564271:4",
+      "cells": "2,7",
+      "value": "3582.6"
+    },
+    {
+      "source": "PMC11564271:4",
+      "cells": "4,9",
+      "value": "201.8"
+    },
+    {
+      "source": "PMC11564271:4",
+      "cells": "3,7-3,5",
+      "value": "1989.4"
+    },
+    {
+      "source": "PMC11564271:4",
+      "cells": "1,5",
+      "value": "79.8"
+    },
+    {
+      "source": "PMC11564271:4",
+      "cells": "2,9-1,9",
+      "value": "663.7"
+    },
+    {
+      "source": "PMC11651544:1",
+      "cells": "1,2",
+      "value": "-0.30"
+    },
+    {
+      "source": "PMC11651544:1",
+      "cells": "2,4.spread",
+      "value": "0.06"
+    },
+    {
+      "source": "PMC11651544:1",
+      "cells": "3,4-3,2",
+      "value": "0.05"
+    },
+    {
+      "source": "PMC11651544:1",
+      "cells": "4,8",
+      "value": "0.969"
+    },
+    {
+      "source": "PMC11651544:1",
+      "cells": "6,5",
+      "value": "0.56"
+    },
+    {
+      "source": "PMC11651544:1",
+      "cells": "6,2-3,2",
+      "value": "0.06"
+    },
+    {
+      "source": "PMC11493293:2",
+      "cells": "2,2",
+      "value": "0.035"
+    },
+    {
+      "source": "PMC11493293:2",
+      "cells": "1,3",
+      "value": "94.1"
+    },
+    {
+      "source": "PMC11493293:2",
+      "cells": "3,4",
+      "value": "97.7"
+    },
+    {
+      "source": "PMC11493293:2",
+      "cells": "2,5-1,5",
+      "value": "2.8"
+    },
+    {
+      "source": "PMC11493293:2",
+      "cells": "1,2-2,2",
+      "value": "0.077"
+    },
+    {
+      "source": "PMC11493293:2",
+      "cells": "2,4-3,4",
+      "value": "0.4"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "3,3",
+      "value": "0.9872"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "8,4",
+      "value": "0.9776"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "7,6",
+      "value": "0.9582"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "1,7",
+      "value": "0.9385"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "2,3-1,3",
+      "value": "0.0184"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "3,2-7,2",
+      "value": "0.0075"
+    },
+    {
+      "source": "PMC11611116:4",
+      "cells": "8,8-9,8",
+      "value": "0"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "1,2",
+      "value": "0.902"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "2,3",
+      "value": "0.735"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "3,2.spread",
+      "value": "0.020"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "4,3.spread",
+      "value": "0.027"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "4,2-1,2",
+      "value": "0.037"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "1,3-3,3",
+      "value": "0.161"
+    },
+    {
+      "source": "PMC10821710:1",
+      "cells": "1,4-4,4",
+      "value": "0.923"
+    },
+    {
+      "source": "PMC11432823:1",
+      "cells": "1,2",
+      "value": "20000"
+    },
+    {
+      "source": "PMC11432823:1",
+      "cells": "2,2",
+      "value": "2000"
+    },
+    {
+      "source": "PMC11432823:1",
+      "cells": "4,2/1,2",
+      "value": "10"
+    },
+    {
+      "source": "PMC11432823:1",
+      "cells": "1,2-2,2",
+      "value": "18000"
+    },
+    {
+      "source": "PMC11685971:1",
+      "cells": "1,2",
+      "value": "3.44"
+    },
+    {
+      "source": "PMC11685971:1",
+      "cells": "6,5",
+      "value": "4.49"
+    },
+    {
+      "source": "PMC11685971:1",
+      "cells": "7,6",
+      "value": "0.225"
+    },
+    {
+      "source": "PMC11685971:1",
+      "cells": "1,2-6,2",
+      "value": "3.42"
+    },
+    {
+      "source": "PMC11501059:1",
+      "cells": "1,5",
+      "value": "47"
+    },
+    {
+      "source": "PMC11501059:1",
+      "cells": "2,5",
+      "value": "65"
+    },
+    {
+      "source": "PMC11501059:1",
+      "cells": "2,5-1,5",
+      "value": "18"
+    },
+    {
+      "source": "PMC11501059:1",
+      "cells": "1,2-1,5",
+      "value": "13"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "1,3.spread",
+      "value": "20.1"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "9,4.spread",
+      "value": "12.1"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "10,5.spread",
+      "value": "10.8"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "3,3.spread",
+      "value": "25.2"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "2,4.spread",
+      "value": "1.2"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "9,3.spread-9,5.spread",
+      "value": "13.2"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "10,4.spread-10,5.spread",
+      "value": "4.4"
+    },
+    {
+      "source": "PMC11677457:8",
+      "cells": "1,4.spread-1,5.spread",
+      "value": "0.7"
+    },
+    {
+      "source": "PMC11315914:2",
+      "cells": "1,4",
+      "value": "0.0464"
+    },
+    {
+      "source": "PMC11315914:2",
+      "cells": "5,3",
+      "value": "0.0104"
+    },
+    {
+      "source": "PMC11315914:2",
+      "cells": "4,2",
+      "value": "0.9878"
+    },
+    {
+      "source": "PMC11315914:2",
+      "cells": "1,4-5,4",
+      "value": "0.0281"
+    },
+    {
+      "source": "PMC11315914:3",
+      "cells": "4,4",
+      "value": "0.0123"
+    },
+    {
+      "source": "PMC11315914:3",
+      "cells": "2,2",
+      "value": "0.992"
+    },
+    {
+      "source": "PMC11315914:3",
+      "cells": "1,3-4,3",
+      "value": "0.0118"
+    },
+    {
+      "source": "PMC11315914:3",
+      "cells": "5,4-4,4",
+      "value": "0.0003"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "1,3",
+      "value": "22"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "2,5",
+      "value": "13"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "4,6",
+      "value": "1.58"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "1,3-1,4",
+      "value": "16"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "2,5-2,6",
+      "value": "3"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "4,5-4,6",
+      "value": "1.07"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "3,5-3,6",
+      "value": "82"
+    },
+    {
+      "source": "PMC11500213:3",
+      "cells": "1,2",
+      "value": "16"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "3,5",
+      "value": "0.955"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "4,4",
+      "value": "0.890"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "2,3",
+      "value": "0.914"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "1,5-2,5",
+      "value": "0.046"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "5,2",
+      "value": "0.928"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "6,5-6,4",
+      "value": "0.070"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "3,2-4,2",
+      "value": "0.173"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "2,5-2,2",
+      "value": "0.131"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "6,3",
+      "value": "0.907"
+    },
+    {
+      "source": "PMC11448074:1",
+      "cells": "3,4",
+      "value": "0.917"
+    }
+  ],
+  "caveats": {
+    "PMC11433847:3": [
+      "N = 38",
+      "CBE = combination balance exercise group",
+      "solely of female patients"
+    ],
+    "PMC11472820:2": [
+      "per 30-min therapy session",
+      "average counts (SD)"
+    ],
+    "PMC11602058:5": [
+      "recognition performance of subject 1",
+      "cannot establish causation"
+    ],
+    "PMC11602058:6": [
+      "recognition performance of subject 2",
+      "cannot establish causation"
+    ],
+    "PMC11564271:4": [
+      "duration and score of the games",
+      "limitations should be considered",
+      "lack of previous research"
+    ],
+    "PMC11651544:1": [
+      "no weight",
+      "bilateral arm weights",
+      "small sample size"
+    ],
+    "PMC11493293:2": [
+      "Network training results",
+      "statistical significance"
+    ],
+    "PMC11611116:4": [
+      "Results of machine learning algorithm",
+      "cannot establish causation"
+    ],
+    "PMC10821710:1": [
+      "final 3D label-free models",
+      "4 different nuclear structures",
+      "many practical challenges"
+    ],
+    "PMC11432823:1": [
+      "Material parameters",
+      "only calculated the initial displacement",
+      "clinical application of power arms"
+    ],
+    "PMC11685971:1": [
+      "log-scale",
+      "95% confidence interval",
+      "cannot be openly shared"
+    ],
+    "PMC11501059:1": [
+      "Optimization process",
+      "statistical significance"
+    ],
+    "PMC11677457:8": [
+      "average ± standard deviation",
+      "adjusted for age and sex",
+      "log-transformed data",
+      "retrospective"
+    ],
+    "PMC11315914:2": [
+      "male crayfish",
+      "total weight",
+      "root mean square error",
+      "70% was used for training"
+    ],
+    "PMC11315914:3": [
+      "female crayfish",
+      "total weight",
+      "mean absolute error",
+      "30% for testing"
+    ],
+    "PMC11500213:3": [
+      "three forest types",
+      "3400–3700 m",
+      "Z‐scores"
+    ],
+    "PMC11448074:1": [
+      "Accuracy (training)",
+      "Accuracy (test)",
+      "cannot establish causation"
+    ]
+  }
+}
