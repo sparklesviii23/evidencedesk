@@ -1,0 +1,552 @@
+[
+  {
+    "pmcid": "PMC2871795",
+    "figure": 4,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        133,
+        105,
+        495,
+        188
+      ],
+      [
+        133,
+        185,
+        495,
+        268
+      ]
+    ],
+    "colored_pixels": 0,
+    "gray_corr": 0.727,
+    "chroma_detail_corr": null
+  },
+  {
+    "pmcid": "PMC3247249",
+    "figure": 2,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        264,
+        422,
+        366,
+        518
+      ],
+      [
+        265,
+        628,
+        368,
+        725
+      ]
+    ],
+    "colored_pixels": 6302,
+    "gray_corr": 0.597,
+    "chroma_detail_corr": 0.328
+  },
+  {
+    "pmcid": "PMC3995674",
+    "figure": 5,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        28,
+        68,
+        142,
+        341
+      ],
+      [
+        580,
+        37,
+        694,
+        310
+      ]
+    ],
+    "colored_pixels": 4067,
+    "gray_corr": 0.871,
+    "chroma_detail_corr": -0.166
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        200,
+        154,
+        341,
+        256
+      ],
+      [
+        200,
+        617,
+        341,
+        718
+      ]
+    ],
+    "colored_pixels": 7905,
+    "gray_corr": 0.93,
+    "chroma_detail_corr": 0.743
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        606,
+        26,
+        740,
+        127
+      ],
+      [
+        608,
+        622,
+        742,
+        723
+      ]
+    ],
+    "colored_pixels": 8780,
+    "gray_corr": 0.855,
+    "chroma_detail_corr": 0.527
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        200,
+        25,
+        327,
+        122
+      ],
+      [
+        455,
+        154,
+        581,
+        251
+      ]
+    ],
+    "colored_pixels": 11064,
+    "gray_corr": 0.923,
+    "chroma_detail_corr": 0.693
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "channel-repeat",
+    "boxes": [
+      [
+        195,
+        30,
+        326,
+        128
+      ],
+      [
+        449,
+        159,
+        580,
+        257
+      ]
+    ],
+    "colored_pixels": 11486,
+    "gray_corr": 0.883,
+    "chroma_detail_corr": 0.573
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "channel-repeat",
+    "boxes": [
+      [
+        188,
+        138,
+        354,
+        258
+      ],
+      [
+        188,
+        601,
+        354,
+        721
+      ]
+    ],
+    "colored_pixels": 8188,
+    "gray_corr": 0.715,
+    "chroma_detail_corr": 0.733
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "channel-repeat",
+    "boxes": [
+      [
+        596,
+        24,
+        742,
+        126
+      ],
+      [
+        597,
+        619,
+        744,
+        721
+      ]
+    ],
+    "colored_pixels": 8787,
+    "gray_corr": 0.903,
+    "chroma_detail_corr": 0.551
+  },
+  {
+    "pmcid": "PMC4632727",
+    "figure": 8,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        191,
+        27,
+        331,
+        139
+      ],
+      [
+        446,
+        155,
+        586,
+        267
+      ]
+    ],
+    "colored_pixels": 13004,
+    "gray_corr": 0.9,
+    "chroma_detail_corr": 0.629
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        92,
+        89,
+        175,
+        172
+      ],
+      [
+        493,
+        87,
+        576,
+        170
+      ]
+    ],
+    "colored_pixels": 4100,
+    "gray_corr": 0.989,
+    "chroma_detail_corr": 0.664
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        90,
+        181,
+        176,
+        259
+      ],
+      [
+        491,
+        5,
+        577,
+        84
+      ]
+    ],
+    "colored_pixels": 2884,
+    "gray_corr": 0.984,
+    "chroma_detail_corr": 0.631
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        91,
+        5,
+        175,
+        83
+      ],
+      [
+        493,
+        176,
+        577,
+        254
+      ]
+    ],
+    "colored_pixels": 2862,
+    "gray_corr": 0.987,
+    "chroma_detail_corr": 0.625
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "region-repeat",
+    "boxes": [
+      [
+        185,
+        181,
+        261,
+        245
+      ],
+      [
+        407,
+        6,
+        484,
+        70
+      ]
+    ],
+    "colored_pixels": 2829,
+    "gray_corr": 0.963,
+    "chroma_detail_corr": 0.546
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "channel-repeat",
+    "boxes": [
+      [
+        76,
+        60,
+        192,
+        181
+      ],
+      [
+        477,
+        58,
+        593,
+        179
+      ]
+    ],
+    "colored_pixels": 6517,
+    "gray_corr": 0.86,
+    "chroma_detail_corr": 0.285
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "channel-repeat",
+    "boxes": [
+      [
+        182,
+        77,
+        268,
+        180
+      ],
+      [
+        405,
+        76,
+        492,
+        180
+      ]
+    ],
+    "colored_pixels": 2257,
+    "gray_corr": 0.946,
+    "chroma_detail_corr": 0.813
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 10,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        82,
+        69,
+        175,
+        204
+      ],
+      [
+        483,
+        67,
+        576,
+        202
+      ]
+    ],
+    "colored_pixels": 6389,
+    "gray_corr": 0.874,
+    "chroma_detail_corr": 0.366
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 3,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        386,
+        23,
+        552,
+        219
+      ],
+      [
+        574,
+        23,
+        741,
+        219
+      ]
+    ],
+    "colored_pixels": 0,
+    "gray_corr": 0.961,
+    "chroma_detail_corr": null
+  },
+  {
+    "pmcid": "PMC4829832",
+    "figure": 7,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        37,
+        71,
+        577,
+        178
+      ],
+      [
+        38,
+        309,
+        578,
+        415
+      ]
+    ],
+    "colored_pixels": 3545,
+    "gray_corr": 0.957,
+    "chroma_detail_corr": 0.461
+  },
+  {
+    "pmcid": "PMC5342511",
+    "figure": 5,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        421,
+        264,
+        583,
+        324
+      ],
+      [
+        421,
+        361,
+        583,
+        420
+      ]
+    ],
+    "colored_pixels": 0,
+    "gray_corr": 0.951,
+    "chroma_detail_corr": null
+  },
+  {
+    "pmcid": "PMC5585406",
+    "figure": 4,
+    "rule": "channel-repeat",
+    "boxes": [
+      [
+        481,
+        13,
+        587,
+        255
+      ],
+      [
+        586,
+        13,
+        693,
+        255
+      ]
+    ],
+    "colored_pixels": 8127,
+    "gray_corr": 0.927,
+    "chroma_detail_corr": 0.329
+  },
+  {
+    "pmcid": "PMC5585406",
+    "figure": 4,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        73,
+        253,
+        218,
+        302
+      ],
+      [
+        462,
+        470,
+        607,
+        519
+      ]
+    ],
+    "colored_pixels": 0,
+    "gray_corr": 0.791,
+    "chroma_detail_corr": null
+  },
+  {
+    "pmcid": "PMC6917643",
+    "figure": 4,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        101,
+        388,
+        166,
+        1045
+      ],
+      [
+        319,
+        388,
+        384,
+        1045
+      ]
+    ],
+    "colored_pixels": 5229,
+    "gray_corr": 0.7,
+    "chroma_detail_corr": 0.191
+  },
+  {
+    "pmcid": "PMC6917643",
+    "figure": 5,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        231,
+        375,
+        280,
+        648
+      ],
+      [
+        541,
+        375,
+        591,
+        648
+      ]
+    ],
+    "colored_pixels": 1736,
+    "gray_corr": 0.835,
+    "chroma_detail_corr": 0.477
+  },
+  {
+    "pmcid": "PMC6917643",
+    "figure": 9,
+    "rule": "texture-repeat",
+    "boxes": [
+      [
+        116,
+        151,
+        362,
+        472
+      ],
+      [
+        325,
+        151,
+        571,
+        472
+      ]
+    ],
+    "colored_pixels": 4584,
+    "gray_corr": 0.733,
+    "chroma_detail_corr": 0.237
+  }
+]

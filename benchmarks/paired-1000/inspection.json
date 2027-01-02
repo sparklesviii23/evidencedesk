@@ -1,0 +1,18 @@
+{
+  "PMC2871795": "Figure 4 is named in the notice. The new boxes span repeated labels and the right-hand grid. They do not isolate the reported splicing or the comparison of Figure 4A with Figure 6C.",
+  "PMC3052388": "The original alert connects a fluorescence channel to its composite in Figure 6. The notice identifies Figure 5C.",
+  "PMC3247249": "Both screens mark the two Nanog images in Figure 2B under 20% oxygen, matching the comparison in the notice. The investigation described negligence here. Its separate misconduct finding concerns Figure 2A.",
+  "PMC3986092": "The original boxes follow chart axes in Figure 2. The notice names Figures 4 through 7.",
+  "PMC3995674": "Both screens connect the two sample images in Figure 5A. The journal describes this specific reuse as an error. The intentional alteration involved Figures 4B and 4C, which were missed.",
+  "PMC4632727": "Both screens identify overlapping fields within Figure 8 across panels with different labels. This fits the notice, which identifies duplication within Figure 8 without specifying every pair.",
+  "PMC4729910": "Several new hits involve plots or labels. The two rows of flow plots in Figure 8 deserve inspection. The notice provides no exact numbered target. No cross-paper image link was reported for this case.",
+  "PMC4829832": "Figure 10 shows matching cell fields under different cell-line labels and treatments. Both versions marked this figure. The notice names it among several figures without specifying the precise pair. The new Figure 3 match also spans chart layouts.",
+  "PMC5041909": "The old flags concern stain channels and combined views in Figures 3 and 4. The new run retained weak evidence on Figure 8 below the referral threshold. It did not link the specific loading-control bands mentioned in the notice.",
+  "PMC5342511": "The new Figure 5 boxes land in the bar charts in panel C. The notice concerns a blot in panel B. This is a match on figure number only.",
+  "PMC5585406": "The original and upgraded boxes in Figure 4 include shared staining in panel C. The additional match is a schematic. Neither establishes the reported experimental selection or manipulation.",
+  "PMC6600170": "The new boxes mark a repeated fill pattern within a bar in Figure 2. The notice identifies Figure 5B and 5C.",
+  "PMC6917643": "The upgrade marked flow-cytometry plots in Figures 4, 5 and 9. These are the figures identified in the notice. The Figure 5 comparison crosses YVAD and MCC950 columns. The notice does not specify the exact pair and the boxes include axes. Treat this as a relevant lead.",
+  "PMC7463966": "The 14 identical table entries are ANOVA degrees of freedom in both papers. The notice concerns Figure 7B. Shared experimental design can produce the same degrees of freedom.",
+  "PMC8798038": "The new boxes include repeated bar-chart features. The notice reports image problems without identifying these plotted regions. The specific finding is unresolved.",
+  "PMC9089811": "The original warnings mark the legend of Figure 10. The upgrade discounted those and found weak evidence in the Figure 4 instrument labels. Neither screen located the reported diffraction data in Figures 2 and 13b. The notice records disagreement with the finding."
+}

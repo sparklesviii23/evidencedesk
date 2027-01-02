@@ -1,0 +1,442 @@
+{
+  "metrics": {
+    "all_cases": {
+      "added": 6,
+      "baseline": {
+        "flagged": 10,
+        "fraction": 0.153846,
+        "papers": 65,
+        "wilson95": [
+          0.085771,
+          0.260553
+        ]
+      },
+      "both": 6,
+      "delta_percentage_points": 3.077,
+      "neither": 49,
+      "net": 2,
+      "paired_exact_p": 0.75390625,
+      "removed": 4,
+      "upgraded": {
+        "flagged": 12,
+        "fraction": 0.184615,
+        "papers": 65,
+        "wilson95": [
+          0.108889,
+          0.29554
+        ]
+      }
+    },
+    "all_cases_other": {
+      "added": 6,
+      "baseline": {
+        "flagged": 10,
+        "fraction": 0.181818,
+        "papers": 55,
+        "wilson95": [
+          0.101877,
+          0.303305
+        ]
+      },
+      "both": 6,
+      "delta_percentage_points": 3.636,
+      "neither": 39,
+      "net": 2,
+      "paired_exact_p": 0.75390625,
+      "removed": 4,
+      "upgraded": {
+        "flagged": 12,
+        "fraction": 0.218182,
+        "papers": 55,
+        "wilson95": [
+          0.12946,
+          0.3437
+        ]
+      }
+    },
+    "fabrication": {
+      "added": 0,
+      "baseline": {
+        "flagged": 1,
+        "fraction": 0.066667,
+        "papers": 15,
+        "wilson95": [
+          0.011867,
+          0.298165
+        ]
+      },
+      "both": 0,
+      "delta_percentage_points": -6.667,
+      "neither": 14,
+      "net": -1,
+      "paired_exact_p": 1,
+      "removed": 1,
+      "upgraded": {
+        "flagged": 0,
+        "fraction": 0.0,
+        "papers": 15,
+        "wilson95": [
+          0.0,
+          0.203883
+        ]
+      }
+    },
+    "fabrication_or_mixed": {
+      "added": 2,
+      "baseline": {
+        "flagged": 3,
+        "fraction": 0.096774,
+        "papers": 31,
+        "wilson95": [
+          0.033465,
+          0.248999
+        ]
+      },
+      "both": 2,
+      "delta_percentage_points": 3.226,
+      "neither": 26,
+      "net": 1,
+      "paired_exact_p": 1,
+      "removed": 1,
+      "upgraded": {
+        "flagged": 4,
+        "fraction": 0.129032,
+        "papers": 31,
+        "wilson95": [
+          0.051343,
+          0.288524
+        ]
+      }
+    },
+    "fabrication_other": {
+      "added": 0,
+      "baseline": {
+        "flagged": 1,
+        "fraction": 0.2,
+        "papers": 5,
+        "wilson95": [
+          0.036224,
+          0.624465
+        ]
+      },
+      "both": 0,
+      "delta_percentage_points": -20.0,
+      "neither": 4,
+      "net": -1,
+      "paired_exact_p": 1,
+      "removed": 1,
+      "upgraded": {
+        "flagged": 0,
+        "fraction": 0.0,
+        "papers": 5,
+        "wilson95": [
+          0.0,
+          0.434482
+        ]
+      }
+    },
+    "falsification_or_mixed": {
+      "added": 2,
+      "baseline": {
+        "flagged": 2,
+        "fraction": 0.125,
+        "papers": 16,
+        "wilson95": [
+          0.034977,
+          0.360228
+        ]
+      },
+      "both": 2,
+      "delta_percentage_points": 12.5,
+      "neither": 12,
+      "net": 2,
+      "paired_exact_p": 0.5,
+      "removed": 0,
+      "upgraded": {
+        "flagged": 4,
+        "fraction": 0.25,
+        "papers": 16,
+        "wilson95": [
+          0.101821,
+          0.494983
+        ]
+      }
+    },
+    "image_findings": {
+      "added": 4,
+      "baseline": {
+        "flagged": 7,
+        "fraction": 0.205882,
+        "papers": 34,
+        "wilson95": [
+          0.103495,
+          0.367984
+        ]
+      },
+      "both": 4,
+      "delta_percentage_points": 2.941,
+      "neither": 23,
+      "net": 1,
+      "paired_exact_p": 1,
+      "removed": 3,
+      "upgraded": {
+        "flagged": 8,
+        "fraction": 0.235294,
+        "papers": 34,
+        "wilson95": [
+          0.12437,
+          0.399961
+        ]
+      }
+    },
+    "mapped_cases": {
+      "added": 4,
+      "baseline": {
+        "flagged": 10,
+        "fraction": 0.222222,
+        "papers": 45,
+        "wilson95": [
+          0.125447,
+          0.362693
+        ]
+      },
+      "both": 6,
+      "delta_percentage_points": 0.0,
+      "neither": 31,
+      "net": 0,
+      "paired_exact_p": 1,
+      "removed": 4,
+      "upgraded": {
+        "flagged": 10,
+        "fraction": 0.222222,
+        "papers": 45,
+        "wilson95": [
+          0.125447,
+          0.362693
+        ]
+      }
+    },
+    "overlap_mapped_figure": {
+      "added": 3,
+      "baseline": {
+        "flagged": 5,
+        "fraction": 0.111111,
+        "papers": 45,
+        "wilson95": [
+          0.048405,
+          0.234991
+        ]
+      },
+      "both": 5,
+      "delta_percentage_points": 6.667,
+      "neither": 37,
+      "net": 3,
+      "paired_exact_p": 0.25,
+      "removed": 0,
+      "upgraded": {
+        "flagged": 8,
+        "fraction": 0.177778,
+        "papers": 45,
+        "wilson95": [
+          0.092944,
+          0.313298
+        ]
+      }
+    },
+    "reference": {
+      "added": 50,
+      "baseline": {
+        "flagged": 129,
+        "fraction": 0.137968,
+        "papers": 935,
+        "wilson95": [
+          0.11734,
+          0.161559
+        ]
+      },
+      "both": 53,
+      "delta_percentage_points": -2.781,
+      "neither": 756,
+      "net": -26,
+      "paired_exact_p": 0.025543364,
+      "removed": 76,
+      "upgraded": {
+        "flagged": 103,
+        "fraction": 0.11016,
+        "papers": 935,
+        "wilson95": [
+          0.091665,
+          0.131846
+        ]
+      }
+    },
+    "reference_same_journal_year": {
+      "added": 50,
+      "baseline": {
+        "flagged": 129,
+        "fraction": 0.139762,
+        "papers": 923,
+        "wilson95": [
+          0.118882,
+          0.163627
+        ]
+      },
+      "both": 53,
+      "delta_percentage_points": -2.817,
+      "neither": 744,
+      "net": -26,
+      "paired_exact_p": 0.025543364,
+      "removed": 76,
+      "upgraded": {
+        "flagged": 103,
+        "fraction": 0.111593,
+        "papers": 923,
+        "wilson95": [
+          0.092868,
+          0.133537
+        ]
+      }
+    },
+    "shared_notice": {
+      "added": 0,
+      "baseline": {
+        "flagged": 0,
+        "fraction": 0.0,
+        "papers": 10,
+        "wilson95": [
+          0.0,
+          0.277533
+        ]
+      },
+      "both": 0,
+      "delta_percentage_points": 0.0,
+      "neither": 10,
+      "net": 0,
+      "paired_exact_p": 1,
+      "removed": 0,
+      "upgraded": {
+        "flagged": 0,
+        "fraction": 0.0,
+        "papers": 10,
+        "wilson95": [
+          0.0,
+          0.277533
+        ]
+      }
+    }
+  },
+  "runs": {
+    "baseline": {
+      "comparisons": {
+        "common_word_buckets": 324,
+        "order_independent_runs": 1228,
+        "partial_comparisons": 489,
+        "whole_comparisons": 2
+      },
+      "coverage": {
+        "accession": 128,
+        "count-percent": 80,
+        "dataset-name": 2,
+        "fingerprinted": 5733,
+        "interval-order": 238,
+        "linked": 5735,
+        "local_features": 3758,
+        "monotone_windows": 2133,
+        "numeric_cells": 39726,
+        "p-value-range": 2272,
+        "runs": 3602,
+        "skipped_tables": 675,
+        "small_or_flat": 2,
+        "tables": 1766,
+        "usable_tables": 1091,
+        "windows": 14475,
+        "within_scanned": 5733,
+        "xml": 1000
+      },
+      "model_calls": 0,
+      "model_tokens": 0,
+      "network_guard": true,
+      "papers_with_support_by_rule": {
+        "all_cases": {
+          "channel-repeat": 6,
+          "equal-values": 1,
+          "region-repeat": 6
+        },
+        "reference": {
+          "channel-repeat": 66,
+          "equal-values": 1,
+          "region-repeat": 96
+        }
+      },
+      "processing_seconds": 762.001,
+      "sha256": "81d083851745bcfdafc77e88171eadd1a02ad2d5de2af18a055cf1221dc44d70",
+      "wall_seconds": 762.421,
+      "workers": 4
+    },
+    "upgraded": {
+      "baseline_sha256": "81d083851745bcfdafc77e88171eadd1a02ad2d5de2af18a055cf1221dc44d70",
+      "coverage": {
+        "accession": 128,
+        "additional_texture_checks": 2593,
+        "count-percent": 80,
+        "dataset-name": 2,
+        "distribution_checks": 9,
+        "interval-order": 238,
+        "linked": 5735,
+        "monotone_windows": 2133,
+        "numeric_cells": 39726,
+        "ocr_images": 409,
+        "p-value-range": 2272,
+        "recognized_labels": 588,
+        "rounded_templates": 14036,
+        "runs": 3602,
+        "scale_candidates": 11,
+        "scanned_images": 5733,
+        "seed_templates": 35090,
+        "seed_windows": 6889,
+        "series": 3602,
+        "skipped_tables": 675,
+        "small_or_flat": 2,
+        "tables": 1766,
+        "usable_tables": 1091,
+        "windows": 14475,
+        "xml": 1000
+      },
+      "interpretation": "Review signals are leads. Check the original panels, independent observations and disclosures.",
+      "model_calls": 0,
+      "model_tokens": 0,
+      "network_guard": true,
+      "papers": 1000,
+      "papers_with_support_by_rule": {
+        "all_cases": {
+          "channel-repeat": 3,
+          "equal-values": 1,
+          "region-repeat": 4,
+          "texture-repeat": 10
+        },
+        "reference": {
+          "channel-repeat": 28,
+          "equal-run": 1,
+          "equal-values": 1,
+          "figure-link": 3,
+          "region-repeat": 27,
+          "shared-summaries": 5,
+          "texture-repeat": 78
+        }
+      },
+      "review": 115,
+      "sha256": "f6601261ed641293f8de179a195903555c8e8ba9678627d88f10524239b12da9",
+      "stats": {
+        "added": 1000,
+        "distinct_summary_pairs": 2994,
+        "indexed_images": 5733,
+        "landmark_comparisons": 3815,
+        "order_independent_runs": 1228,
+        "postings": 2535783
+      },
+      "threshold": 3,
+      "wall_seconds": 2047.604,
+      "workers": 4
+    }
+  }
+}

@@ -253,8 +253,18 @@ def build(source, index, jobs=1, baseline=None, progress=None, initializer=None)
         return finish(db, stats)
 
 
+def _worker_messages():
+    """Spawned workers do not inherit the CLI's MuPDF message stream."""
+    import sys
+
+    import pymupdf
+
+    if hasattr(pymupdf, "set_messages"):
+        pymupdf.set_messages(stream=sys.stderr)
+
+
 def run(args):
     with compiler._create(Path(args.out)) as f:
-        report = build(args.source, args.index, args.jobs)
+        report = build(args.source, args.index, args.jobs, initializer=_worker_messages)
         f.write(compiler.compact(report).encode())
     return {k: v for k, v in report.items() if k != "records"}

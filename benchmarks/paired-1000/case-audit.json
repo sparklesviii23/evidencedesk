@@ -1,0 +1,812 @@
+[
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC10216417",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC10270619",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC10384278",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC2156135",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC2661595",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC2871795",
+    "upgraded": {
+      "matched": [
+        4
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC3052388",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3108612",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [
+        2
+      ],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC3247249",
+    "upgraded": {
+      "matched": [
+        2
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3408049",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3581775",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC3844227",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC3865184",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC3950448",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC3966261",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC3986092",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [
+        5
+      ],
+      "review": true
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC3995674",
+    "upgraded": {
+      "matched": [
+        5
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4024683",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4141387",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC4222912",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4236930",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4268534",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [
+        8
+      ],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC4632727",
+    "upgraded": {
+      "matched": [
+        8
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4683496",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC4729910",
+    "upgraded": {
+      "matched": [],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4760045",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4760048",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4799600",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [
+        10
+      ],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC4829832",
+    "upgraded": {
+      "matched": [
+        3,
+        7,
+        10
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC4916810",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5041909",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5095048",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5342511",
+    "upgraded": {
+      "matched": [
+        5
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5369125",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5410326",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5486031",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5581082",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [
+        4
+      ],
+      "review": true
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5585406",
+    "upgraded": {
+      "matched": [
+        4
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5601928",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5751136",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5788666",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC5789510",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC5826985",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC5965018",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "fabrication",
+    "pmcid": "PMC6180706",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC6281420",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC6382351",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC6600170",
+    "upgraded": {
+      "matched": [],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC6710034",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC6888474",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC6917643",
+    "upgraded": {
+      "matched": [
+        4,
+        5,
+        9
+      ],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC7312570",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC7394506",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": true
+    },
+    "label": "image_findings",
+    "pmcid": "PMC7463966",
+    "upgraded": {
+      "matched": [],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC7655165",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC7763304",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC8513678",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC8774715",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC8781862",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC8798038",
+    "upgraded": {
+      "matched": [],
+      "review": true
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "falsification_or_mixed",
+    "pmcid": "PMC9040802",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC9056284",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": true
+    },
+    "label": "fabrication",
+    "pmcid": "PMC9089811",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC9145203",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  },
+  {
+    "baseline": {
+      "matched": [],
+      "review": false
+    },
+    "label": "image_findings",
+    "pmcid": "PMC9181785",
+    "upgraded": {
+      "matched": [],
+      "review": false
+    }
+  }
+]

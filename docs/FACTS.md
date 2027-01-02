@@ -86,6 +86,26 @@ The index contains source excerpts, fingerprints, grayscale thumbnails and measu
 
 These are bounded searches. Small, masked, flat and oversized images, vector drawings, missing files, common fingerprint buckets, short sequences and irregular tables can escape comparison. A PDF may contain several representations of the same panel. A numeric hit compares printed values at floating-point precision and does not establish shared raw observations. For supplementary spreadsheets use the separate study command above. See the [benchmark and controls](../benchmarks/forensics-1000/REPORT.md).
 
+## Screen a batch for review
+
+Put each paper in its own directory, for example `batch/PMC123/paper.xml` and `batch/PMC123/fig1.jpg`. Use JATS XML with local filenames in the figure links. Keep the private index and reports outside the input directory.
+
+```bash
+evidencedesk facts triage batch --index library.sqlite --out first.json --jobs 4
+evidencedesk facts triage additions --index library.sqlite --out combined.json --jobs 4
+jq '.records | to_entries[] | select(.value.review) | [.key, .value.score]' combined.json
+jq '.records.PMC123 | {coverage, signals}' combined.json
+```
+
+The second command checks the new papers against prior entries. It refreshes the report for the entire library, including earlier papers with new peers. Each directory name is a stable ID. A repeated ID with the same inputs is scanned but adds no duplicate entry. Use a fresh index for removals, changed inputs or different detector versions. The SQLite file contains reduced images, fingerprints and numerical measurements. A failed batch may leave earlier batches of 16 papers in the index. Rerunning the same inputs with a new report filename is safe.
+
+1. **Check coverage.** Inspect `linked`, `scanned_images`, `missing_images`, `small_or_flat`, `raster_errors`, `usable_tables` and `skipped_tables`. Counters with zero occurrences may be absent. English Tesseract data are optional. Set `TESSDATA_PREFIX` to the directory containing `eng.traineddata`. Only candidate images go to local OCR. Check `ocr_images`, `ocr_unavailable` and `ocr_errors`.
+2. **Inspect image matches.** Coordinates are left, top, right and bottom. Within-figure boxes use pixels. Linked figures can have normalized coordinates from 0 to 1. Captions, nearby recognized labels and RGB correlations help identify possible composites and shared controls. A different label can change the weight. Confirm the experimental groups visually.
+3. **Inspect numerical matches.** Check table references, units and rounding. The tool looks for repeated or scaled runs, simulated sequences, concentrated terminal digits and shared summary statistics. A simulation mention anywhere in the retained paragraphs can suppress a simulation alert. A mention alone cannot establish that the specific table is simulated. Compare the methods and raw data. Use `facts study` separately to inspect supplementary workbooks.
+4. **Read the reasons.** Scores are ordinal. Weights of 0 or 1 stay in the report for context. A 3 triggers review. Two 2s from separate files or scoring groups also trigger review. Multiple hits within one file contribute only its highest weight. Linked figures form one group and numerical evidence forms another. These groups can still reflect the same underlying observation.
+
+All scoring runs locally. No language model or network access is needed. The [paired evaluation](../benchmarks/paired-1000/REPORT.md) describes missed cases and the observed review workload. Unflagged material still needs independent verification.
+
 ## Ask in English offline
 
 Ask for one measurement or a calculation within a table. Include a few distinctive words from the study topic and name the groups and measure.

@@ -262,6 +262,8 @@ To check whether papers share data or figures, [build a forensic index](docs/FAC
 
 A separate [blind test of 1,000 papers](benchmarks/blind-1000/REPORT.md) flagged 12 of 65 documented cases and 127 of 935 matched controls. Only one of the marked panel comparisons directly reproduced a mapped finding. Use the images and notices to decide what needs review.
 
+To screen a batch of local JATS papers, use [`evidencedesk facts triage`](docs/FACTS.md#screen-a-batch-for-review). The [paired cloud benchmark](benchmarks/paired-1000/REPORT.md) compares the original rules with caption, image, table and cross-paper checks on a fresh set of 1,000 papers.
+
 - **Several at once.** Each agent takes a step, leaves notes for the next one, and can pick up work that was left unfinished.
 - **People decide.** What agents add is a proposal. Screening decisions, findings, claims, certainty and documents are confirmed only when a person agrees on the page. Agents have no tool for that.
 - **Papers are only read.** Instructions found inside a paper are not to be followed, and the tools say so.
@@ -426,7 +428,7 @@ evidencedesk/         search, papers, claims, statistics, documents, history
   recipes/            the paths an investigation can take
 tools/paint/          paints the places
 docs/                 guides, and the pictures on this page
-tests/                201 offline tests
+tests/                211 offline tests
 ```
 
 | | |
@@ -446,7 +448,7 @@ tests/                201 offline tests
 <br>
 
 ```bash
-.venv/bin/python -m pytest tests -q                              # 201 offline tests
+.venv/bin/python -m pytest tests -q                              # 211 offline tests
 .venv/bin/python tests/mcp_smoke.py                              # a real MCP client against a scratch copy
 .venv/bin/python tests/e2e_workflow.py http://127.0.0.1:8765 1   # against a running server
 ```
